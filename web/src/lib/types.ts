@@ -6,6 +6,7 @@ export type Run = {
   brief?: string
   result?: string
   type?: string
+  source?: string
   kind?: string
   model?: string
   effort?: string
@@ -54,6 +55,15 @@ type TaskItem = { id?: string; text: string; status: 'pending' | 'in_progress' |
 export type Route = { runId: string; label: string; model?: string; kind: 'subagent' | 'delegated' | 'followup'; sessionId?: string }
 export type Ask = { at: number; text: string; routedTo: Route[]; answeredAt?: number }
 export type Helper = { name: string; isOn?: boolean; swarm?: boolean; model?: string; notes?: unknown[]; uses?: number }
+// A session's project rules board and routing table (RULES-BOARD.md, AGENT-ROUTES.md in its project folder).
+export type BoardEntry = { n: number; text: string; source: 'caleb' | 'proposed' | null; struck: boolean }
+export type LaneRoute = { area: string; owns: string; notOwns: string; source: string; helper: string; status: string }
+export type Orchestration = {
+  root: string
+  board: { order: string | null; entries: BoardEntry[]; counts: { caleb: number; proposed: number; struck: number }; questions: string[] } | null
+  routes: LaneRoute[] | null
+}
+
 export type Snap = {
   sessionId: string
   project?: string
@@ -62,6 +72,8 @@ export type Snap = {
   servers?: Record<string, { label?: string; color?: string; kind?: string }>
   serverTokens?: Record<string, number>
   runs?: Run[]
+  // Helpers removed from the dashboard: their count, cost and tokens (kept in the totals).
+  removed?: { runs: number; usd: number; tokens: number }
   helpers?: Helper[]
   lastAsk?: Ask | null
   recentAsks?: Ask[]
@@ -76,6 +88,7 @@ export type Session = {
   project?: string
   isLive?: boolean
   working?: number
+  orcaWorking?: number
   totalUsd?: number
   weekPct?: number | null
   weekPctAll?: number | null

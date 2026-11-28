@@ -13,6 +13,7 @@ export const api = {
   chats: (w: string) => get('/api/chats?' + w.slice(1)),
   mcpHistory: (id: string) => get('/api/mcp-history' + q(id)),
   memory: (id: string) => get('/api/memory' + q(id)),
+  orchestration: (id: string) => get('/api/orchestration' + q(id)),
   grades: () => get('/api/grades'),
   titles: () => get('/api/titles'),
   done: () => get('/api/done'),
@@ -20,6 +21,9 @@ export const api = {
     post('/api/action', { sessionId, ...body }).catch(() => {}),
   hide: (id: string, unhide = false) =>
     post('/api/hide', { id, unhide }).catch(() => {}),
+  // Hide one helper run of a session (Remove). true when the server stored it.
+  hideRun: (sessionId: string, runId: string) =>
+    post('/api/hide', { id: sessionId, runId }).then(r => r.ok, () => false),
   // true when the server stored it
   resolve: (sessionId: string, runId: string) =>
     post('/api/resolve', { sessionId, runId }).then(r => r.ok, () => false),

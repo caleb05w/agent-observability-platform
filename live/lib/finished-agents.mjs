@@ -2,6 +2,7 @@
 // transcripts, and T3 helpers from the session that delegated them. Ids match the All view's live rows
 // ("<session>:<run>"), so the page can de-duplicate.
 import { sessionHistory } from './history.mjs'
+import { orcaRunsBySession } from './orca-workers.mjs'
 import { listSessions, listSessionsWeek, readSessionFile } from './sessions.mjs'
 import { isResolved } from './resolved.mjs'
 import { DAY, SECOND, yieldToEventLoop } from './time.mjs'
@@ -37,8 +38,9 @@ function cacheMs(ms) {
 }
 
 export function finishedAgents(ms = DAY) {
+  const orca = orcaRunsBySession()
   const hit = cache.get(ms)
-  if (hit && Date.now() - hit.at < cacheMs(ms)) return hit.rows
+  if (hit && hit.orca === orca && Date.now() - hit.at < cacheMs(ms)) return hit.rows
   const from = Date.now() - ms
   const all = ms > DAY ? listSessionsWeek() : listSessions()
   const where = id => {
@@ -60,13 +62,19 @@ export function finishedAgents(ms = DAY) {
     const d = readSessionFile(parent.id)
     if (!d) continue
     for (const r of d.runs ?? []) {
-      if (r.type !== 'delegated') continue
+      if (r.type !== 'delegated' || r.source === 'orca') continue
       const row = finishedHelper(parent, r, all, from, where)
       if (row) rows.push(row)
     }
   }
+  for (const [sid, workers] of orca) {
+    for (const run of workers) {
+      if (run.now !== 'done' || run.endedAt < from) continue
+      rows.push({ ...run, id: `${sid}:${run.id}`, sessionOf: sid, where: where(sid) })
+    }
+  }
   rows.sort((a, b) => (b.endedAt || b.startedAt) - (a.endedAt || a.startedAt))
-  cache.set(ms, { at: Date.now(), rows })
+  cache.set(ms, { at: Date.now(), rows, orca })
   return rows
 }
 

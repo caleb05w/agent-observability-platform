@@ -27,10 +27,9 @@ export function AskList({ asks, runKey, runDone, failed, part = 'current' }: { a
   const pastOpen = deck.askOpen.get(pastKey) ?? false
   const shown = part === 'current' ? current : pastOpen ? past : []
   if (part === 'past' && !past.length) return null
-  return <>
-    {part === 'past' && <button className={'tk ask-h ask-past' + (pastOpen ? ' open' : '')} aria-expanded={pastOpen} onClick={() => deck.toggleAsk(pastKey, pastOpen)}>
-      <span className="tk-t">Past requests</span><span className="tk-n">{past.length}</span>
-      <span className="dchev" aria-hidden="true"><Icon name="dchev" /></span>
+  return <div className={part === 'past' ? 'd-sec' : 'd-asks'}>
+    {part === 'past' && <button className="hist-h d-fold ask-past" aria-expanded={pastOpen} onClick={() => deck.toggleAsk(pastKey, pastOpen)}>
+      <span className="cv"><Icon name="chev" /></span>Past requests <em>{past.length}</em>
     </button>}
     {shown.length > 0 && <ul className="tasks asks">{shown.map(i => {
     const a = asks[i]
@@ -56,5 +55,5 @@ export function AskList({ asks, runKey, runDone, failed, part = 'current' }: { a
       })}</ul>}
     </li>
   })}</ul>}
-  </>
+  </div>
 }

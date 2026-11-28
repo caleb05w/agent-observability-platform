@@ -2,6 +2,7 @@
 // readSessionFile serves them corrected: T3 helpers that already finished are done, resolved agents need no attention.
 import { existsSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { orcaRunsBySession } from './orca-workers.mjs'
 import { livePath, sessionPath, SESSIONS_DIR } from './paths.mjs'
 import { DAY, MINUTE, SECOND } from './time.mjs'
 import { delegatedTitles, displayTitle, safeTranscriptTitle } from './titles.mjs'
@@ -31,7 +32,12 @@ function parseSessionFile(path, st = statSync(path)) {
 
 // A session file's data, corrected for the dashboard (a fresh top-level copy; runs are shared).
 export function readSessionFile(id) {
-  try { return applyResolved(applyT3Finished({ ...parseSessionFile(sessionPath(id)) })) } catch { return null }
+  try {
+    const data = applyResolved(applyT3Finished({ ...parseSessionFile(sessionPath(id)) }))
+    const workers = orcaRunsBySession().get(id)
+    if (workers?.length) data.runs = [...(data.runs ?? []), ...workers]
+    return withoutHiddenRuns(data)
+  } catch { return null }
 }
 
 // Session files are deleted a week after their last write.
@@ -90,7 +96,7 @@ export const hiddenVersion = () => hiddenChanges // changes whenever the hidden 
 export function trimHidden() {
   let changed = false
   for (const [id, at] of Object.entries(hidden)) {
-    if (Date.now() - at > STORE_KEEP_MS && !existsSync(sessionPath(id))) { delete hidden[id]; changed = true }
+    if (Date.now() - at > STORE_KEEP_MS && !existsSync(sessionPath(sessionOfKey(id)))) { delete hidden[id]; changed = true }
   }
   if (changed) { saveHidden(); hiddenChanges++ }
 }
@@ -100,6 +106,38 @@ export function setHidden(id, hide) {
   hiddenChanges++
   saveHidden()
 }
+
+// Single helper runs hidden the same way, kept in the same file as "<sessionId>:<runId>" (session ids have no ":").
+// A hidden run shows again if it works again after it was hidden. Its cost stays in the session's totals.
+const MAX_RUN_ID = 200
+const runKey = (sessionId, runId) => `${sessionId}:${runId}`
+const sessionOfKey = key => key.split(':')[0]
+const lastWork = r => Math.max(Number(r.startedAt) || 0, Number(r.endedAt) || 0, Number(r.nowAt) || 0, ...(r.segments ?? []).map(s => Number(s.end) || 0))
+export function setRunHidden(sessionId, runId, hide) {
+  if (!runId || runId === 'main' || runId.length > MAX_RUN_ID) return false
+  setHidden(runKey(sessionId, runId), hide)
+  return true
+}
+export const isRunHidden = (sessionId, run) => {
+  const at = hidden[runKey(sessionId, run.id)]
+  return !!at && lastWork(run) <= at
+}
+const hasHiddenRuns = sessionId => Object.keys(hidden).some(k => k.startsWith(sessionId + ':'))
+// A session's data without its hidden runs (and any agents they started). Their cost and tokens are kept as `removed`.
+function withoutHiddenRuns(data) {
+  if (!data?.sessionId || !Array.isArray(data.runs) || !hasHiddenRuns(data.sessionId)) return data
+  const gone = new Set(data.runs.filter(r => r.id !== 'main' && isRunHidden(data.sessionId, r)).map(r => r.id))
+  if (!gone.size) return data
+  for (let more = true; more;) {
+    more = false
+    for (const r of data.runs) if (!gone.has(r.id) && gone.has(r.parentId)) { gone.add(r.id); more = true }
+  }
+  const out = data.runs.filter(r => gone.has(r.id))
+  data.runs = data.runs.filter(r => !gone.has(r.id))
+  data.removed = { runs: out.length, usd: out.reduce((a, r) => a + (r.usd ?? 0), 0), tokens: out.reduce((a, r) => a + (r.tokens ?? 0), 0) }
+  return data
+}
+
 function unhideIfActive(data) {
   const hiddenAt = hidden[data.sessionId]
   if (!hiddenAt) return
@@ -107,7 +145,7 @@ function unhideIfActive(data) {
   if (active) setHidden(data.sessionId, false)
 }
 
-function sessionRow(data, st, day) {
+function sessionRow(data, st, day, workers, orcaWorking) {
   const runs = data.runs ?? []
   const mtime = st.mtimeMs
   return {
@@ -122,8 +160,9 @@ function sessionRow(data, st, day) {
     // Files rewritten by rename (Codex helpers) carry their own start; otherwise the file's birth time.
     startedAt: Number(data.startedAt) || st.birthtimeMs,
     isLive: Date.now() - mtime < LIVE_WITHIN_MS,
-    agents: runs.filter(r => r.id !== 'main').length,
-    working: runs.filter(r => r.now !== 'done').length,
+    agents: runs.filter(r => r.id !== 'main').length + workers.length,
+    working: runs.filter(r => r.now !== 'done').length + orcaWorking,
+    ...(orcaWorking ? { orcaWorking } : {}),
     totalUsd: data.totalUsd ?? 0,
     // For the All view's idle chats: the main conversation's model, and the session's tokens.
     model: runs.find(r => r.id === 'main')?.model ?? lastModelOf(data.sessionId),
@@ -136,17 +175,18 @@ function sessionRow(data, st, day) {
 
 // Session files written within `maxAge`, newest-started first. Each row carries its share of this week's limit,
 // and a T3 helper's session is marked with the session that delegated it (parentId).
-const listCache = new Map() // maxAge -> { at, list }
+const listCache = new Map() // maxAge -> { at, list, orca }
 // Drops the cached listings now (a session file just changed), so the next request reads them fresh.
 export const forgetSessionLists = () => { listCache.clear(); weekList = null }
 export function listSessions(maxAge = DAY) {
+  const orca = orcaRunsBySession()
   const hit = listCache.get(maxAge)
-  if (hit && Date.now() - hit.at < LIST_CACHE_MS) return hit.list
-  const list = readSessionList(maxAge)
-  listCache.set(maxAge, { at: Date.now(), list })
+  if (hit && hit.orca === orca && Date.now() - hit.at < LIST_CACHE_MS) return hit.list
+  const list = readSessionList(maxAge, orca)
+  listCache.set(maxAge, { at: Date.now(), list, orca })
   return list
 }
-function readSessionList(maxAge) {
+function readSessionList(maxAge, orca) {
   const out = []
   const day = usageWindow(DAY).bySession
   let names = []
@@ -156,11 +196,13 @@ function readSessionList(maxAge) {
     const path = join(SESSIONS_DIR, name)
     try {
       const st = statSync(path)
-      if (Date.now() - st.mtimeMs > maxAge) continue
+      const workers = orca.get(name.slice(0, -5)) ?? []
+      const orcaWorking = workers.filter(r => r.now === 'running').length
+      if (!orcaWorking && Date.now() - st.mtimeMs > maxAge) continue
       const data = parseSessionFile(path, st)
       noteLimits(data, st.mtimeMs)
       unhideIfActive(data)
-      out.push(sessionRow(data, st, day))
+      out.push(sessionRow(withoutHiddenRuns({ ...data }), st, day, workers, orcaWorking))
     } catch {}
   }
   addWeekShares(out)

@@ -37,8 +37,8 @@
 /* Finished subagents step back so the ones still working stand out. */
 .row.done.sub { opacity: 0.5; }
 .row.done.sub:hover, .row.done.sub.sel, .row.done.sub:focus-visible { opacity: 0.85; }
-/* Earlier agents: when it started. */
-.mid .kids { color: var(--fg2); font-size: 12px; white-space: nowrap; flex: none; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* Earlier agents: when it started, a fixed right-aligned column before Tokens ("12:50 PM" measures 50px at 12px). */
+.mid .kids { color: var(--fg2); font-size: 12px; white-space: nowrap; flex: none; width: 56px; margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
 /* Model short name right after the logo, before the title: grey, one line, always whole. The title gives way first. */
 .mid .mdl { flex: none; color: var(--fg2); font-weight: 400; white-space: nowrap; }
 /* Subagent count beside a parent's name, e.g. "(3)". */
@@ -68,15 +68,17 @@
 .row.triage .c-usd { color: var(--fg2); }
 
 /* Earlier agents */
-.hist-h { display: flex; align-items: center; gap: 6px; height: 32px; margin: 8px 0 0 -4px; padding: 0 6px 0 2px; border-radius: 6px; color: var(--fg2); font-size: 12px; }
+/* The fold line (also "+N more" under every cut list, and the folds inside an opened panel): on the row grid, its
+   chevron in the avatar column and its label on the model column. */
+.hist-h { display: flex; align-items: center; gap: 10px; height: 32px; margin: 8px 0 0 -8px; padding: 0 8px; border-radius: 6px; color: var(--fg2); font-size: 12px; }
 .hist-h:hover { color: var(--fg); background: var(--hover); }
 .hist-h em { font-style: normal; color: var(--fg2); }
-.hist-h .cv { width: 16px; height: 16px; display: grid; place-items: center; }
+.hist-h .cv { width: 18px; height: 16px; display: grid; place-items: center; }
 .hist-h .cv svg { width: 14px; height: 14px; transition: transform 0.15s var(--ease-fast); }
 .hist-h[aria-expanded="true"] .cv svg { transform: rotate(90deg); }
-.row.past { opacity: 0.55; }
-.row.past:hover, .row.past:focus-visible, .row.past.sel { opacity: 0.8; }
-.row.past .name { font-weight: 400; }
+/* Finished rows (Earlier agents, Previous orchestrators) step back in grey text; avatars and role badges stay full strength. */
+.row.past .name { font-weight: 400; color: var(--fg2); }
+.row.past .c-usd { color: var(--fg2); }
 @container (max-width: 240px) { .mid .kids { display: none; } }
 /* In rows the model name is a fixed-width column (sized to the common short names: "Haiku 5.5", "Codex 5.1", "Ember 1.0"), so every title starts at the same x. Longer names are cut (the opened agent shows the full name). */
 .mid .mdl.col { width: var(--mdl-w); flex: none; overflow: hidden; text-overflow: ellipsis; }
@@ -134,3 +136,8 @@
   position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
   background: linear-gradient(90deg, color-mix(in srgb, var(--working) 92%, transparent), color-mix(in srgb, var(--working) 58%, transparent) 20%, color-mix(in srgb, var(--working) 22%, transparent) 50%, transparent 86%);
 }
+/* A helper's role icon stacked on its logo's bottom-right corner (board #18), cut out of the logo by a ring of the
+   page colour so it reads on any logo and at dimmed row opacity. */
+.logo.has-role { position: relative; }
+.logo .role { position: absolute; right: -5px; bottom: -5px; width: 14px; height: 14px; display: grid; place-items: center; border-radius: 4px; background: color-mix(in srgb, var(--rc) 14%, var(--bg)); box-shadow: 0 0 0 1.5px var(--bg); color: var(--rc); }
+.logo .role svg { width: 11px; height: 11px; }

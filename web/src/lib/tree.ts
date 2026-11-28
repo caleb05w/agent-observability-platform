@@ -6,7 +6,7 @@ import type { Run, Snap, Win } from './types'
 
 // A T3 delegated task runs as its own session: find it by title and show its live state and cost.
 function linkTask(r: Run): Run {
-  if (r.type !== 'delegated') return r
+  if (r.type !== 'delegated' || r.source === 'orca') return r
   const s = (r.session && deck.sessions.find(x => x.id === r.session)) || deck.taskSession(r.label)
   // No session of its own (helpers on other providers never load the mod): the server's state decides,
   // which it corrects from T3's run records once the helper finished.
@@ -44,6 +44,15 @@ function withoutResolved(r: Run): Run {
   return deck.resolving.has(sessionId + ':' + runId) ? { ...r, attention: undefined } : r
 }
 
+// Removed on this page but still in the server's data: left out now, with the agents it started.
+function isRemoving(r: Run, depth = 0): boolean {
+  if (!deck.removing.size || depth > 20) return false
+  const { sessionId, runId } = runRef(r)
+  if (deck.removing.has(sessionId + ':' + runId)) return true
+  const p = r.parentId && (deck.snap?.runs ?? []).find(x => x.id === r.parentId)
+  return !!p && isRemoving(p, depth + 1)
+}
+
 // All sessions: an open T3 helper its chat has no row for (the chat's mod reloaded and lost its delegated runs) gets
 // one, linked to its session by id. So a chat between turns whose helpers still work stays active, helpers shown.
 function helperRows(snap: Snap, runs: Run[]): Run[] {
@@ -59,12 +68,19 @@ function helperRows(snap: Snap, runs: Run[]): Run[] {
 }
 
 // `snap` is the session data the sections draw from (the last good one while the page fades it out).
-export type Model = { snap: Snap; runs: Run[]; tree: Run[]; triage?: Run; kids: Map<string, Run[]>; roots: Run[] }
+// `removed`: cost and tokens of helpers removed from the dashboard (the server's count, plus ones removed here just now),
+// kept in the totals because they were really spent.
+export type Model = { snap: Snap; runs: Run[]; tree: Run[]; triage?: Run; kids: Map<string, Run[]>; roots: Run[]; removed: { usd: number; tokens: number } }
 export function buildModel(snap: Snap): Model {
   const byId = new Map<string, Run>()
   // All sessions groups chats under a row per folder only when Settings → Folders is on; off, every chat is a top row.
   const folders = deck.prefs.folders
-  for (const r of snap.runs ?? []) if (folders || r.type !== 'project') byId.set(r.id, linkTask(withoutResolved(r))) // the same id can appear twice; keep one
+  const removed = { usd: snap.removed?.usd ?? 0, tokens: snap.removed?.tokens ?? 0 }
+  for (const r of snap.runs ?? []) {
+    if (!folders && r.type === 'project') continue
+    if (isRemoving(r)) { if (!byId.has(r.id)) { removed.usd += r.costKnown === false ? 0 : r.usd ?? 0; removed.tokens += r.tokens ?? 0 } continue }
+    byId.set(r.id, linkTask(withoutResolved(r))) // the same id can appear twice; keep one
+  }
   const runs = [...byId.values()]
   runs.push(...helperRows(snap, runs))
   const triage = runs.find(r => r.id === 'triage' || r.type === 'triage')
@@ -83,7 +99,7 @@ export function buildModel(snap: Snap): Model {
   const byStart = (a: Run, b: Run) => rank(a) - rank(b) || (a.startedAt ?? 0) - (b.startedAt ?? 0)
   roots.sort((a, b) => Number(b.id === 'main') - Number(a.id === 'main') || byStart(a, b))
   for (const list of kids.values()) list.sort(byStart)
-  return { snap, runs, tree, triage, kids, roots }
+  return { snap, runs, tree, triage, kids, roots, removed }
 }
 
 // Finished agents stay in Agents this long (full green ring), then move to Earlier agents.

@@ -1,7 +1,7 @@
 // Small rules about one agent: its state, name, ids, steps and checklist. Shared by every area that shows agents.
 import { deck } from '../data/store'
 import type { Run } from './types'
-import { cleanMsg, DAY } from './format'
+import { cleanMsg, DAY, MINUTE } from './format'
 import { localId } from './ids'
 
 // Kinds of work, in lane order. Each has a colour token (--a-<act>) and an icon of the same name.
@@ -13,6 +13,11 @@ export const ENDED_BADLY = ['failed', 'stopped', 'error']
 export const needsYou = (r: Run) => !!ATTN[r.attention ?? '']
 // A finished agent that stopped, failed or errored: you can mark it resolved.
 export const canResolve = (r: Run) => r.now === 'done' && ENDED_BADLY.includes(r.attention ?? '')
+// Not done, yet nothing new for this long: it died without its end being recorded (e.g. interrupted mid-thought).
+const STUCK_MS = 30 * MINUTE
+export const isStuck = (r: Run) => r.now !== 'done' && Date.now() - Math.max(lastActivity(r), Number(r.nowAt) || 0) > STUCK_MS
+// A helper that isn't working (finished, stopped, failed or stuck) can be removed from the dashboard. Never a main chat.
+export const canRemove = (r: Run) => !isMainRow(r) && r.type !== 'project' && r.type !== 'triage' && !String(r.id).includes(':helper:') && (r.now === 'done' || isStuck(r))
 // The session and run id the server knows a row by (All sessions prefixes ids with "<session>:").
 export const runRef = (r: Run) => ({ sessionId: r.sessionOf ?? deck.snap?.sessionId ?? '', runId: localId(r) })
 
@@ -20,7 +25,7 @@ export const runRef = (r: Run) => ({ sessionId: r.sessionOf ?? deck.snap?.sessio
 const STATE_WORDS = new Set<string>([...ACTS, 'done', 'pending', 'working', 'idle'])
 export const isStateWord = (w: string) => STATE_WORDS.has(w)
 
-type Named = { id: string; label?: string; kind?: string; type?: string; sessionOf?: string; short?: string }
+type Named = { id: string; label?: string; kind?: string; type?: string; source?: string; sessionOf?: string; short?: string }
 export const isMainRow = (r: Named) => r.id === 'main' || String(r.id).endsWith(':main') || String(r.id).startsWith('main:') || r.kind === 'main'
 
 // Queued: it exists but hasn't started working yet. A mod run still "pending", a T3 task whose session isn't there
@@ -28,7 +33,7 @@ export const isMainRow = (r: Named) => r.id === 'main' || String(r.id).endsWith(
 export const isQueued = (r: Run) => {
   if (r.now === 'done' || isMainRow(r) || r.type === 'project' || r.type === 'triage') return false
   if (r.status === 'pending') return true
-  if (r.type === 'delegated') return !r.session || !!r.queued
+  if (r.type === 'delegated') return r.source !== 'orca' && (!r.session || !!r.queued)
   return !(r.segments ?? []).some(s => s.end > s.start) && !r.tokens
 }
 export const isWorking = (r: Run) => r.now !== 'done' && !isQueued(r)
@@ -115,8 +120,39 @@ export const titleKey = (r: Named) => {
 }
 // Main conversations, projects and the background helper keep their own name as plain text; agents get a
 // two-tone short title ("Build: timeline lanes UI") from the mod.
-export const plainName = (r: Named) => r.type === 'project' || r.type === 'triage' || isMainRow(r)
+export const plainName = (r: Named) => r.type === 'project' || r.type === 'triage' || r.source === 'orca' || isMainRow(r)
 export const shortOf = (r: Named): string => plainName(r) ? cleanMsg(r.label) : r.short || deck.titles?.[titleKey(r)] || cleanMsg(r.label)
+// A helper's role from its title's action word ("Design: stage ring icons" → design), as the icon and colour token
+// of its avatar badge. Roles that match a kind of work use that work's icon (the opened panel's lanes); the rest
+// have their own. Main chats, folders, the background helper and titles with no role word have none.
+const ROLES: Record<string, { icon: string; c: string }> = {
+  design: { icon: 'designing', c: 'var(--a-designing)' }, paper: { icon: 'designing', c: 'var(--a-designing)' },
+  build: { icon: 'building', c: 'var(--a-building)' }, fix: { icon: 'building', c: 'var(--a-building)' }, app: { icon: 'building', c: 'var(--a-building)' },
+  check: { icon: 'checking', c: 'var(--a-checking)' }, review: { icon: 'checking', c: 'var(--a-checking)' }, grade: { icon: 'checking', c: 'var(--a-checking)' },
+  research: { icon: 'researching', c: 'var(--a-researching)' },
+  plan: { icon: 'thinking', c: 'var(--a-thinking)' },
+  write: { icon: 'r_write', c: 'var(--fg2)' }, sort: { icon: 'r_sort', c: 'var(--fg2)' }, cleanup: { icon: 'r_cleanup', c: 'var(--fg2)' },
+}
+// The role a word names ("App", "Paper", "QA", "fixes"), for a routes lane with no live owner (board #19).
+const ROLE_ALIASES: Record<string, string> = { qa: 'check' }
+export function roleOfWord(text: string): { name: string; icon: string; c: string } | null {
+  for (const w of String(text).toLowerCase().match(/[a-z]+/g) ?? []) {
+    const k = ROLE_ALIASES[w] ?? (ROLES[w] ? w : ROLES[w.replace(/e?s$/, '')] ? w.replace(/e?s$/, '') : null)
+    if (k) return { name: k, ...ROLES[k] }
+  }
+  return null
+}
+export function roleOf(r: Named): { name: string; icon: string; c: string } | null {
+  if (r.type === 'project' || r.type === 'triage' || isMainRow(r)) return null
+  const title = shortOf(r)
+  const m = /^(\w+):/.exec(title)
+  const role = m && ROLES[m[1].toLowerCase()]
+  if (role) return { name: m![1], ...role }
+  // No leading role word: the first known role word anywhere in the title, as a whole word ("Fable design pass" →
+  // Design). A title with no role word gets no badge; nothing is guessed (board #23).
+  for (const w of title.toLowerCase().match(/[a-z]+/g) ?? []) if (Object.hasOwn(ROLES, w)) return { name: w[0].toUpperCase() + w.slice(1), ...ROLES[w] }
+  return null
+}
 export type TitleItem = Named & { brief?: string; endedAt?: number; startedAt?: number }
 
 // The id the project memory knows an agent by.
@@ -124,6 +160,6 @@ export function memId(r: Run) {
   const sid = r.sessionOf ?? deck.snap?.sessionId ?? ''
   const raw = localId(r)
   if (raw === 'main') return { id: `main:${sid}`, kind: 'main', sid }
-  if (r.type === 'delegated') return { id: `task:${r.label}`, kind: 'delegated', sid }
+  if (r.type === 'delegated' && r.source !== 'orca') return { id: `task:${r.label}`, kind: 'delegated', sid }
   return { id: raw, kind: 'subagent', sid }
 }

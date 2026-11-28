@@ -17,3 +17,19 @@
 .srv.past:hover { opacity: 0.8; }
 .srv .when { margin-left: 8px; color: var(--fg2); font-size: 12px; white-space: nowrap; flex: none; }
 .srv .share:empty { visibility: hidden; }
+/* A server with tool records opens (click or Enter) to list its tools by calls; its icon turns into the fold chevron on hover, as agent rows do. */
+.srv .who { align-self: stretch; }
+.srv .lead { height: 100%; }
+.srv.parent { cursor: pointer; }
+.srv:focus-visible { outline: 1px solid var(--line-strong); outline-offset: -1px; border-radius: 6px; }
+.srv .lg > :not(.cv) { grid-area: 1 / 1; transition: opacity 0.15s var(--ease-fast), transform 0.15s var(--ease-fast); }
+.srv:hover .lg > :not(.cv), .srv:focus-visible .lg > :not(.cv) { opacity: 0; transform: scale(0.8); }
+.srv:hover .lg .cv, .srv:focus-visible .lg .cv { opacity: 1; transform: none; }
+.srv.open .lg .cv svg { transform: rotate(90deg); }
+.srv.open .lead::after { content: ''; position: absolute; left: 8.5px; top: 27px; bottom: 0; width: 1px; background: var(--line-strong); }
+/* Tool rows and their "+N more" step in one level under the server, on the same columns. */
+.srv-more { display: flex; align-items: stretch; height: 36px; border-bottom: 1px solid var(--line); }
+.srv-more .hist-h { gap: 8px; margin: 2px 0 2px -8px; height: auto; }
+#servers > .fold:last-child > .srv-more { border-bottom: 0; }
+/* No icon on a tool row: its name sits where a child row's name would (one step plus the empty icon slot). */
+.srv.tool .g { margin-right: 18px; }

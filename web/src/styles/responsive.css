@@ -22,7 +22,8 @@
   #sw-usd { display: none; }
   /* Narrow: the name gets the room. Tokens move into the opened row's details; secondary words drop. */
   #agents .c-tok, #hist .c-tok, #chats .c-tok, .sec:has(#agents) > .head .c-tok, #sec-chats > .head .c-tok { display: none; }
-  .d-meta .m-tok { display: inline; }
+  .d-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .d-meta .m-tok { display: block; }
   .act span { display: none; }
   .act { padding: 0 5px; }
   .wk .wk-x, .menu .ofw { display: none; }
@@ -36,9 +37,10 @@
 @media (max-width: 380px) {
   /* Narrowest: the titles get the model column's room. */
   .mid .mdl { display: none; }
+  .d-meta .m-mdl { display: block; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lg .cv svg, .lg .logo, .lg .cv, .tog, .tog::after, .dchev svg, .hist-h .cv svg { transition: none; }
+  .lg .cv svg, .lg .logo, .lg .cv, .srv .lg > *, .tog, .tog::after, .dchev svg, .hist-h .cv svg { transition: none; }
   /* Reduced motion: fades only, nothing moves. (Height and scale are switched off in components/motion.tsx.) */
   #body.intro > * { animation-name: fade-in; animation-delay: 0s; }
 }

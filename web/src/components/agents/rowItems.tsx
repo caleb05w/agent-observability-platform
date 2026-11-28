@@ -13,7 +13,7 @@ import type { Model, Visible } from '../../lib/tree'
 import type { Chat, Run } from '../../lib/types'
 
 const detailKey = (key: string) => key + '\u0000detail'
-const plainLead = (r: { type?: string; model?: string }) => <div className="lead"><Logo r={r} /></div>
+const plainLead = (r: Run) => <div className="lead"><Logo r={r} role /></div>
 const costOf = (r: Run) => r.costKnown === false ? '—' : usd(r.usd ?? 0)
 
 // The live tree: every shown agent in order, children under their parent while it is unfolded.
@@ -42,8 +42,8 @@ export function liveRowItems({ m, v, isAll, now, mainUsd, earlierFor }: {
       lead={<div className="lead" style={depthStyle}>
         {Array.from({ length: depth }, (_, i) => <span key={i} className="g" />)}
         {fold
-          ? <button className="lg" style={depthStyle} data-toggle={r.id} aria-expanded={open} aria-label={`${open ? 'Hide' : 'Show'} subagents`}><Logo r={r} /><span className="cv"><Icon name="chev" /></span></button>
-          : <Logo r={r} />}
+          ? <button className="lg" style={depthStyle} data-toggle={r.id} aria-expanded={open} aria-label={`${open ? 'Hide' : 'Show'} subagents`}><Logo r={r} role /><span className="cv"><Icon name="chev" /></span></button>
+          : <Logo r={r} role />}
       </div>}
       mid={<>
         {r.type === 'project' ? null : <ModelName model={r.model} col />}<TitleNote r={r} note={note} />{cnt ? <Count n={r.type === 'project' ? kidsShown.length : cnt} /> : null}<StepRing r={r} /><Marks r={r} />

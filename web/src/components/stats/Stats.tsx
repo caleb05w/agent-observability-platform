@@ -38,7 +38,7 @@ export function Stats({ m, show }: { m: Model; show: boolean }) {
           {exp && <span className="exp">saved copy expires in {Math.ceil(left / MINUTE)}m</span>}
         </div>}</Appear>
       </div>
-      <div className="stat"><div className="k">{day ? 'Tokens · ' + lbl : 'Tokens'}</div><div className="v" id="s-tok" key={'t' + (day?.win ?? '')}>{tok(day ? day.tokens : m.runs.reduce((a, r) => a + (r.tokens ?? 0), 0))}</div></div>
+      <div className="stat"><div className="k">{day ? 'Tokens · ' + lbl : 'Tokens'}</div><div className="v" id="s-tok" key={'t' + (day?.win ?? '')}>{tok(day ? day.tokens : m.runs.reduce((a, r) => a + (r.tokens ?? 0), m.removed.tokens))}</div></div>
     </div>
   </Appear>
 }

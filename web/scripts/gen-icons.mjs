@@ -20,6 +20,8 @@ const icons = {
   checking: central('IconEyeOpen'), delegating: central('IconArrowSplitRight'), asking: central('IconBubbleQuestion'),
   settings: central('IconSettingsSliderThree'), hide: central('IconCrossSmall'),
   task_ok: roundFilled('IconCircleCheck'), task_fail: roundFilled('IconCircleX'),
+  // Helper roles with no activity icon of their own (role badges on avatars).
+  r_write: central('IconPencil'), r_sort: central('IconSortArrowUpDown'), r_cleanup: central('IconBroom'),
 }
 for (const k of ['thinking', 'researching', 'designing', 'building', 'running', 'done', 'save', 'check', 'figma', 'github', 'notion', 'linear', 'google', 'chrome', 'plugin']) icons[k] = lib[k]
 const out = {}

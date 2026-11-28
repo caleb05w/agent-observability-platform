@@ -32,9 +32,10 @@ const RECENT_ASKS = 5
 // Each open session's main conversation becomes a row named after the session, its agents nested under it,
 // and sessions are grouped under their project (the folder they run in).
 export function allSessions(win = '24h', only = null) {
-  const list = listSessions().filter(x => x.isLive && !x.parentId)
+  const list = listSessions().filter(x => (x.isLive || x.orcaWorking) && !x.parentId)
   const runs = [], servers = {}, serverTokens = {}
   const recentAsks = {} // { [sessionId]: RoutedAsk[] }, newest first, for the My input section
+  const removed = new Map() // sessionId -> { usd, tokens } of helpers removed from the dashboard (still in the folder's totals)
   let totalUsd = 0, rateLimits
   for (const s of list) {
     const d = readSessionFile(s.id)
@@ -45,6 +46,7 @@ export function allSessions(win = '24h', only = null) {
     if (s.hidden) continue // hidden from the dashboard: still counted in the totals above
     for (const [k, v] of Object.entries(d.serverTokens ?? {})) serverTokens[k] = (serverTokens[k] ?? 0) + v
     if (d.recentAsks?.length) recentAsks[s.id] = d.recentAsks.slice(0, RECENT_ASKS)
+    if (d.removed) removed.set(s.id, d.removed)
     for (const r of d.runs ?? []) {
       if (r.id === 'triage') continue
       const id = `${s.id}:${r.id}`
@@ -56,7 +58,8 @@ export function allSessions(win = '24h', only = null) {
       }
     }
   }
-  const projectOf = r => list.find(x => x.id === r.sessionOf)?.project
+  const byId = new Map(list.map(s => [s.id, s]))
+  const projectOf = r => byId.get(r.sessionOf)?.project
   const projects = new Map()
   for (const r of runs) {
     if (!r.id.endsWith(':main')) continue
@@ -67,12 +70,16 @@ export function allSessions(win = '24h', only = null) {
     r.parentId = key
     pr.usd += r.usd ?? 0
     pr.startedAt = Math.min(pr.startedAt ?? Infinity, r.startedAt ?? Infinity)
-    if (r.now !== 'done') pr.now = 'running'
+    if (r.now !== 'done' || byId.get(r.sessionOf)?.orcaWorking) pr.now = 'running'
   }
   for (const r of runs) {
     const pr = r.sessionOf && projects.get(projectKey(projectOf(r)))
     if (pr) pr.tokens += r.tokens ?? 0
     if (pr && !r.id.endsWith(':main')) pr.usd += r.usd ?? 0
+  }
+  for (const [sid, x] of removed) {
+    const pr = projects.get(projectKey(projectOf({ sessionOf: sid })))
+    if (pr) { pr.usd += x.usd; pr.tokens += x.tokens }
   }
   const d = usageFor(win, only)
   const day = { win, usd: d.usd, tokens: d.tokens, mainUsd: d.mainUsd, subUsd: d.subUsd, chats: d.chats, subs: d.subs, pace: d.pace }

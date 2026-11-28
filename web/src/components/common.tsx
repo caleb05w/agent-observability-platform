@@ -1,16 +1,19 @@
 // Small pieces used in several areas: model logo, model name, two-tone names, status markers, thumbs, "+N more".
 import { Icon, AppIcon } from '../icons/Icon'
 import { modelInfo } from '../lib/models'
-import { ATTN, ctxPct, shortOf, plainName } from '../lib/agents'
+import { ATTN, ctxPct, shortOf, plainName, roleOf } from '../lib/agents'
 import { useDeck } from '../data/store'
 import type { Run } from '../lib/types'
 
-export function Logo({ r }: { r: { type?: string; model?: string } }) {
+// With `role` (agent rows), a helper's role icon is stacked on the logo's corner (board #18).
+export function Logo({ r, role }: { r: { id?: string; type?: string; model?: string; label?: string; short?: string; sessionOf?: string }; role?: boolean }) {
   if (r.type === 'project') return <span className="logo none folder"><Icon name="folder" /></span>
   const mi = modelInfo(r.model)
+  const ro = role && r.id ? roleOf(r as { id: string }) : null
+  const badge = ro ? <span className="role" style={{ '--rc': ro.c } as React.CSSProperties} data-tip={ro.name}><Icon name={ro.icon} /></span> : null
   const cls = !mi.color ? ' none' : mi.color === 'light' ? ' light' : mi.color === 'app' ? ' app' : ''
   const style = mi.color && mi.color !== 'light' && mi.color !== 'app' ? ({ '--c': mi.color } as React.CSSProperties) : undefined
-  return <span className={'logo' + cls} style={style}>{mi.icon === 'app_muse' ? <AppIcon app="muse" /> : <Icon name={mi.icon} />}</span>
+  return <span className={'logo' + cls + (badge ? ' has-role' : '')} style={style}>{mi.icon === 'app_muse' ? <AppIcon app="muse" /> : <Icon name={mi.icon} />}{badge}</span>
 }
 
 // The model's short name ("Opus 5.5") right after the logo, before the title, grey; hidden at ≤380px.
@@ -34,7 +37,7 @@ export function Name({ r }: { r: Run }) {
 // Markers beside the name: needs attention, memory nearly full, did really well.
 // Only the attention marker has a tooltip (why it needs you); the others say it in their label.
 function Mk({ cls, icon, label, why }: { cls: string; icon: string; label: string; why?: string }) {
-  return <span className={'mk ' + cls} role="img" aria-label={label + (why ? ': ' + why : '')} data-tip={why === undefined ? undefined : label} data-sub={why || undefined}><Icon name={icon} /></span>
+  return <span className={'mk ' + cls} role="img" aria-label={label + (why ? ': ' + why : '')} data-tip={label} data-sub={why || undefined}><Icon name={icon} /></span>
 }
 // Why it needs attention, in 7 words or fewer.
 const WHY: Record<string, string> = {

@@ -24,6 +24,7 @@ export function Lanes({ r, end }: { r: Run; end: number }) {
     l.tokens += s.tokens ?? 0
     l.bars.push(s)
   }
+  if (!lanes.size) return null
   return <div className="d-time">
     {ACTS.filter(a => lanes.has(a)).map(a => lanes.get(a)!).map(l => (
       <div key={l.act} className="lane" style={{ '--c': `var(--a-${l.act})` } as React.CSSProperties}>

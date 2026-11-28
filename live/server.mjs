@@ -15,7 +15,8 @@ import { handleAction } from './lib/inbox.mjs'
 import { backfill, EMPTY_MEMORY, readMemory, recordVote } from './lib/memory.mjs'
 import { isId, PAGE_PATH, PORT, SESSIONS_DIR } from './lib/paths.mjs'
 import { setResolved, trimResolved } from './lib/resolved.mjs'
-import { deleteOldSessionFiles, forgetSessionLists, hiddenVersion, isHidden, trimHidden, listSessions, rateLimits, rateLimitsAt, readSessionFile, setHidden } from './lib/sessions.mjs'
+import { sessionOrchestration } from './lib/orchestration.mjs'
+import { deleteOldSessionFiles, forgetSessionLists, hiddenVersion, isHidden, trimHidden, listSessions, rateLimits, rateLimitsAt, readSessionFile, setHidden, setRunHidden, isRunHidden } from './lib/sessions.mjs'
 import { codexLimits } from './lib/codex-limits.mjs'
 import { createStreamHandler } from './lib/stream.mjs'
 import { refuseUpgrade } from './lib/websocket.mjs'
@@ -73,7 +74,7 @@ function visibleFinishedAgents(ms) {
   const rows = finishedAgents(ms), hidden = hiddenVersion()
   const hit = visibleCache.get(ms)
   if (hit && hit.rows === rows && hit.hidden === hidden) return hit.list
-  const list = rows.filter(r => !isHidden(r.sessionOf))
+  const list = rows.filter(r => !isHidden(r.sessionOf) && !(r.sessionOf && isRunHidden(r.sessionOf, { ...r, id: String(r.id).slice(r.sessionOf.length + 1) })))
   visibleCache.set(ms, { rows, hidden, list })
   return list
 }
@@ -111,7 +112,7 @@ const routes = {
     const id = param(url, 'id') ?? ''
     if (id === 'all') return sendJsonOr(res, '[]', () => visibleFinishedAgents(windowMs(knownWin(param(url, 'win')))))
     if (!isId(id)) return send(res, 200, 'application/json', '[]')
-    sendJsonOr(res, '[]', () => sessionHistory(id))
+    sendJsonOr(res, '[]', () => sessionHistory(id).filter(h => !isRunHidden(id, h)))
   },
 
   // The All view's "Previous orchestrators" for a timeframe.
@@ -122,6 +123,14 @@ const routes = {
     if (id === 'all') return sendJson(res, allMcpHistory())
     if (!isId(id)) return send(res, 200, 'application/json', '[]')
     sendJsonOr(res, '[]', () => sessionMcp(id))
+  },
+
+  // A session's project routing table (AGENT-ROUTES.md), or null when it has none. The rules board parser stays
+  // (sessionOrchestration without options) but the page shows only routes for now (board #16).
+  '/api/orchestration': (res, url) => {
+    const id = param(url, 'id') ?? ''
+    if (!isId(id)) return send(res, 200, 'application/json', 'null')
+    sendJsonOr(res, 'null', () => sessionOrchestration(id, { board: false }))
   },
 
   '/api/memory': (res, url) => {
@@ -170,10 +179,16 @@ const postRoutes = {
   },
 
   // Hide a session from the dashboard, or show it again with { unhide: true }. Never touches its files.
+  // With { runId } it hides one helper run of that session instead (Remove in an opened helper).
   '/api/hide': (res, url, a) => {
     try {
-      const id = String(a?.id ?? '')
+      const id = String(a?.id ?? ''), runId = a?.runId == null ? null : String(a.runId)
       if (!isId(id) || id === 'all') return send(res, 400, 'text/plain', '')
+      if (runId != null) {
+        if (!setRunHidden(id, runId, !a.unhide)) return send(res, 400, 'text/plain', '')
+        forgetSessionLists(); forgetShared()
+        return sendJson(res, { id, runId, hidden: !a.unhide })
+      }
       setHidden(id, !a.unhide)
       sendJson(res, { id, hidden: !a.unhide })
     } catch {

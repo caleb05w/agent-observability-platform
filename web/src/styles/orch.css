@@ -1,0 +1,19 @@
+/* An opened orchestrator's routes: one line per lane on the panel's grid (18px icon slot, then text), hairlines between.
+   Left: the lane, what it owns in grey underneath. Right: its helper (a link to that row), status in grey underneath. */
+.orch-h { color: var(--fg2); font-size: 12px; line-height: 20px; }
+.orch-routes { list-style: none; margin: 4px 0 0; padding: 0; }
+.orch-routes li { display: grid; grid-template-columns: 18px minmax(0, 1fr) fit-content(48%); column-gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.orch-routes li:last-child { border-bottom: 0; }
+.orch-area, .orch-side { display: flex; flex-direction: column; min-width: 0; }
+.orch-area > span, .orch-area small, .orch-helper { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.orch-area small, .orch-status { color: var(--fg2); font-size: 12px; line-height: 20px; }
+.orch-side { align-items: flex-end; padding-left: 6px; text-align: right; }
+.orch-helper { max-width: 100%; color: var(--fg2); }
+button.orch-helper { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+button.orch-helper:hover { text-decoration-color: var(--fg2); }
+/* A lane with no helper has both lines for its status; with one, the status keeps to its line. */
+.orch-status { font-style: normal; overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; text-wrap: balance; }
+.orch-helper + .orch-status { -webkit-line-clamp: 1; line-clamp: 1; }
+/* The lane's icon in the icon slot, on the lane-name line: its owner's avatar, or an empty dashed square when no agent owns it (board #19, #21). */
+.orch-ic { width: 18px; height: 18px; margin-top: 1px; display: grid; place-items: center; }
+.orch .logo.no-owner { width: 16px; height: 16px; background: none; box-shadow: none; border: 1px dashed var(--fg3); }

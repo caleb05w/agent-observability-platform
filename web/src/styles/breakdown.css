@@ -1,11 +1,19 @@
-/* Opened agent (breakdown): heading, current requests or checklist, result; then "More details" (past requests, prompt, meta, lanes timeline). */
+/* Opened agent (breakdown): heading, current requests or checklist, result; then "More details" (facts grid, lanes
+   timeline, past requests, prompt, actions).
+   One grid: the panel's left edge is the row's model column; then the row's own step again, an 18px icon slot and
+   text 28px in (checks, fold chevrons, lane icons, route avatars), so rows nested in a panel line up with it too. Its right edge is the row's Cost column: counts and durations end there, and
+   only a request's own chevron sits in the row's chevron column.
+   One rhythm: lines are 24px; 8px separates blocks in the panel, 12px separates blocks under "More details".
+   Two text styles: 13px (--fg, or --fg2 for finished/secondary) and 12px --fg2 for labels, counts and folds. */
 .detail { display: grid; grid-template-columns: auto minmax(0, 1fr); padding: 0 8px; }
 .d-lead { grid-row: 1 / span 4; display: flex; }
 .d-lead .pad { flex: none; }
-.d-text { padding-top: 10px; max-width: 680px; }
-.d-text h3 { margin: 0; font-size: 14px; line-height: 20px; font-weight: 500; }
+/* No width cap on the panel itself, so its right edge stays on the Cost column at any width; only running text and the facts keep a readable measure. */
+.d-text { padding: 8px 20px 4px 0; }
+.d-text > :first-child { margin-top: 0; }
+.d-text h3 { margin: 0; font-size: 13px; line-height: 20px; font-weight: 500; }
 .brief {
-  margin: 4px 0 0; color: var(--fg2); overflow: hidden; overflow-wrap: anywhere;
+  margin: 4px 0 0; max-width: 680px; color: var(--fg2); overflow: hidden; overflow-wrap: anywhere;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3;
 }
 .brief.all { display: block; white-space: pre-wrap; }
@@ -13,39 +21,46 @@
 .brief.res.all { white-space: pre-line; }
 .brief b { font-weight: 500; }
 .brief code { font-family: var(--mono); font-size: 12px; }
-.more { margin-top: 2px; font-size: 12px; color: var(--fg2); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.more { margin-top: 4px; font-size: 12px; color: var(--fg2); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 .more:hover { color: var(--fg); }
 .more[hidden] { display: none; }
-.d-meta { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; row-gap: 2px; margin-top: 8px; font-size: 12px; color: var(--fg2); font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
-.d-meta span { white-space: nowrap; }
-.d-meta .d-info { min-width: 0; white-space: normal; }
-.d-meta .d-act { display: inline-flex; align-items: center; gap: 8px; }
-.d-meta .d-act .thumbs { margin-left: 0; }
-.d-meta .m-tok { display: none; }
+/* Every fold inside a panel ("More details", "Past requests", "Prompt"): the page's chevron line (.hist-h), with its
+   chevron in the panel's icon slot and its label on the text edge. */
+.hist-h.d-fold { height: 28px; margin-top: 0; }
+.d-text > .d-fold { margin-top: 8px; }
+/* Facts: label over value, five to a line. */
+.d-meta { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px 12px; margin: 0; max-width: 680px; }
+.d-meta dt { font-size: 12px; line-height: 16px; color: var(--fg2); white-space: nowrap; }
+.d-meta dd { margin: 0; line-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
+.d-meta .m-tok, .d-meta .m-mdl { display: none; }
+/* Actions on this agent: quiet outlined buttons (the row action's look), then the thumbs. */
+.d-act { display: flex; align-items: center; gap: 8px; }
+.d-act .thumbs { margin-left: 0; }
+/* With no button before them, the thumbs' glyph (5px inside its 24px button) sits on the panel's left edge. */
+.d-act > .thumbs:first-child { margin-left: -5px; }
+.d-btn { height: 24px; padding: 0 8px; border-radius: 5px; font-size: 12px; color: var(--fg2); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.d-btn:hover { color: var(--fg); background: var(--hover); }
 .d-time {
   display: grid; grid-template-columns: 112px minmax(0, 1fr) minmax(52px, max-content) minmax(44px, max-content); column-gap: 12px;
-  align-items: center; margin-top: 12px; max-width: 880px;
+  align-items: center;
 }
-.d-time:empty { margin-top: 0; }
 .lane { display: contents; }
-.lane > * { height: 28px; display: flex; align-items: center; }
-.lane .who { gap: 8px; max-width: 132px; min-width: 0; }
-.lane .who svg { flex: none; color: var(--c); }
+.lane > * { height: 24px; display: flex; align-items: center; }
+.lane .who { gap: 10px; max-width: 132px; min-width: 0; }
+.lane .who svg { flex: none; margin: 0 1px; color: var(--c); }
 .lane .who b { font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lane .track { position: relative; min-width: 0; }
 .lane .track::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 12px; margin-top: -6px; border-radius: 3px; background: var(--hover); }
 .lane .track i { position: absolute; top: 50%; height: 12px; margin-top: -6px; min-width: 3px; border-radius: 3px; background: var(--c); }
-.lane .track i::before { content: ''; position: absolute; inset: -8px -4px; }
+.lane .track i::before { content: ''; position: absolute; inset: -6px -4px; }
 .lane .track i:hover { height: 16px; margin-top: -8px; }
-.lane .track i:hover::before { inset: -6px -4px; }
+.lane .track i:hover::before { inset: -4px -4px; }
 .lane .num { justify-content: flex-end; color: var(--fg2); }
 .lane .l-tok { color: var(--fg2); }
-/* No extra space at the panel's foot: its last line ("More details", the lanes, or Earlier agents) brings its own
-   4–6px, which with that line's own inset matches the space above the heading. */
 /* The agent's checklist (the prompt sits behind "Show prompt"). */
-.tasks { list-style: none; margin: 6px 0 2px; padding: 0; }
-.tk { display: flex; align-items: flex-start; gap: 8px; padding: 2px 0; line-height: 20px; }
-.tk-m { flex: none; width: 16px; height: 20px; display: grid; place-items: center; }
+.tasks { list-style: none; margin: 4px 0 0; padding: 0; }
+.tk { display: flex; align-items: flex-start; gap: 10px; padding: 2px 0; line-height: 20px; }
+.tk-m { flex: none; width: 18px; height: 20px; display: grid; place-items: center; }
 .tk-m svg { width: 16px; height: 16px; }
 .tk-t { min-width: 0; overflow-wrap: anywhere; }
 .tk-n { flex: none; margin-left: auto; padding-left: 12px; font-size: 12px; color: var(--fg2); font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
@@ -63,28 +78,23 @@
 .tk.planned .tk-t { color: var(--fg2); }
 .tk.planned .tk-m svg circle { stroke-dasharray: 2.5 2.5; }
 .tasks + .more { display: block; }
-/* Your requests: one line each (state, title, steps done, chevron), opening to the steps taken for it. */
-.ask-h { text-align: left; margin: 0 -6px; padding: 2px 6px; width: calc(100% + 12px); border-radius: 5px; }
+/* Your requests: one line each (state, title, steps done, chevron), opening to the steps taken for it. The line's
+   hover fill and chevron run out to the row's own edge and chevron column; its count stays on the Cost column. */
+.ask-h { text-align: left; margin: 0 -28px 0 -8px; padding: 2px 8px; width: calc(100% + 36px); border-radius: 6px; }
 .ask-h:hover:not(:disabled) { background: var(--hover); }
-.ask-h:disabled { color: inherit; cursor: default; }
+.ask-h:disabled { color: inherit; cursor: default; padding-right: 28px; }
 .ask-h:focus-visible { outline: 1px solid var(--line-strong); outline-offset: -1px; }
 .ask-h.done .tk-t { color: var(--fg2); }
-.ask-h .dchev { flex: none; width: 16px; height: 20px; margin-left: 4px; color: var(--fg3); }
+.ask-h .dchev { flex: none; margin-left: -10px; }
 .ask-h:hover .dchev, .ask.open .dchev { color: var(--fg); }
 .ask.open .dchev svg { transform: rotate(180deg); }
-.tasks.steps { margin: 0 0 4px 24px; }
-/* The fold for finished requests. */
-.ask-past { margin-top: 6px; }
-.ask-past .tk-t { color: var(--fg2); }
-.ask-past.open .dchev svg { transform: rotate(180deg); }
-.ask-past + .tasks { margin-top: 2px; }
+.tasks.steps { margin: 0 0 4px 28px; }
+.d-sec > .tasks { margin-top: 0; }
 
 /* All sessions: an orchestrator's Earlier agents, at the end of its breakdown. */
-.d-after { grid-column: 2; padding-bottom: 6px; }
-.d-after .hist-h { margin-top: 4px; }
-/* "More details": closed until clicked. */
-.d-more { margin: 6px 0 4px -4px; }
+.d-after { grid-column: 2; padding-bottom: 8px; }
+.d-after .hist-h { margin-top: 0; }
+/* "More details": closed until clicked. Its blocks sit 12px apart; a fold's line brings 4px of its own. */
 .detail > .fold { grid-column: 2; }
-.d-extra { padding-bottom: 6px; }
-.d-extra > .more { display: block; margin-top: 6px; }
-.d-extra > .ask-past:first-child { margin-top: 0; }
+.d-extra { display: flex; flex-direction: column; gap: 12px; padding: 4px 20px 8px 0; }
+.d-extra > .d-sec { margin: -4px 0; }

@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react'
 import { api } from './api'
 import { readJSON, writeJSON, readSession, writeSession } from './storage'
 import { localId } from '../lib/ids'
-import { WINS, type Chat, type CodexLimits, type Subscription, type CostMath, type DoneEntry, type Grade, type Limit, type McpRow, type Memory, type Run, type Session, type Snap, type Win } from '../lib/types'
+import { WINS, type Chat, type CodexLimits, type Subscription, type CostMath, type DoneEntry, type Grade, type Limit, type McpRow, type Orchestration, type Memory, type Run, type Session, type Snap, type Win } from '../lib/types'
 
 type Prefs = { stats: boolean; agents: boolean; tasks: boolean; chats: boolean; mcp: boolean; memory: boolean; msgAnim: boolean; folders: boolean }
 // The settings menu, in groups: sections shown on the page, then how the agent list behaves. (Light mode follows, apart.)
@@ -39,6 +39,7 @@ const LONG_HISTORY_MS = 60_000 // All sessions' 7d/30d Earlier agents (megabytes
 const UNCHANGED_REFRESH_MS = 5000
 const TITLE_WAIT_MS = 1500 // rows wait this long for short titles on first load, then show full ones
 const HIDE_SETTLE_MS = 4000 // a hidden session stays out this long after the server answered, until its list agrees
+const REMOVE_SETTLE_MS = 15_000 // a removed helper stays out this long, past the next history refresh (SIDE_DATA_MS)
 
 class Deck {
   // ----- from the server -----
@@ -53,6 +54,7 @@ class Deck {
   mathAt = 0
   mcpHist: { id: string; rows: McpRow[] } | null = null
   memory: Memory | null = null
+  orch = new Map<string, { at: number; data: Orchestration | null }>() // session id → its rules board and routes
   agentHist: { id: string; rows: Run[] } | null = null
   titles: Record<string, string> | null = null
   grades: Record<string, Grade> | null = null
@@ -87,6 +89,7 @@ class Deck {
   activeIds: string[] = []
   chats: { win: Win; rows: Chat[] } | null = null
   hiding = new Set<string>() // sessions just hidden here, kept out until the server's list agrees
+  removing = new Set<string>() // "<sessionId>:<runId>" helpers removed here; kept out at once, before the server agrees
   resolving = new Set<string>() // "<sessionId>:<runId>" marked resolved here; shown resolved at once, before the server agrees
 
   // ----- subscription -----
@@ -98,7 +101,10 @@ class Deck {
 
   // ----- reading -----
   // Finished agents and MCP history of the shown session (empty while another session's are still loaded).
-  get agentRows(): Run[] { return this.agentHist?.id === this.snap?.sessionId ? this.agentHist!.rows : [] }
+  get agentRows(): Run[] {
+    const rows = this.agentHist?.id === this.snap?.sessionId ? this.agentHist!.rows : []
+    return this.removing.size ? rows.filter(h => !this.removing.has((h.sessionOf ?? this.snap?.sessionId) + ':' + localId(h))) : rows
+  }
   get mcpRows(): McpRow[] { return this.mcpHist?.id === this.snap?.sessionId ? this.mcpHist!.rows : [] }
   // The session a T3 delegated task runs in: the newest other session titled like the task.
   taskSession(label?: string) {
@@ -107,6 +113,19 @@ class Deck {
   // A T3 helper's own main run: from All sessions' helperMains when it has it, else from the helper's fetched session.
   helperMain(sessionId: string): Run | undefined {
     return this.snap?.helperMains?.[sessionId]?.main ?? this.childSnaps.get(sessionId)?.runs?.find(x => x.id === 'main')
+  }
+  // A session's rules board and routes (refetched at most every SIDE_DATA_MS; the server re-reads the files when they change).
+  orchestrationOf(sessionId: string): Orchestration | null {
+    const hit = this.orch.get(sessionId)
+    if (!hit || Date.now() - hit.at > SIDE_DATA_MS) {
+      this.orch.set(sessionId, { at: Date.now(), data: hit?.data ?? null })
+      api.orchestration(sessionId).then(d => {
+        const was = JSON.stringify(this.orch.get(sessionId)?.data ?? null)
+        this.orch.set(sessionId, { at: Date.now(), data: d ?? null })
+        if (JSON.stringify(d ?? null) !== was) this.render()
+      }).catch(() => {})
+    }
+    return hit?.data ?? null
   }
   // Load a session's snapshot into childSnaps once (Previous orchestrators open with it).
   ensureChildSnap(id: string) {
@@ -232,7 +251,7 @@ class Deck {
   private loadTaskSessions() {
     const asked = new Set<string>()
     for (const r of this.snap?.runs ?? []) {
-      if (r.type !== 'delegated') continue
+      if (r.type !== 'delegated' || r.source === 'orca') continue
       const s = this.taskSession(r.label)
       if (!s || asked.has(s.id) || this.snap?.helperMains?.[s.id]) continue
       const key = 'child:' + s.id
@@ -343,6 +362,18 @@ class Deck {
     this.render()
     api.resolve(sessionId, runId).then(ok => { if (!ok) { this.resolving.delete(key); this.render() } })
   }
+  // Remove a helper from the dashboard (hidden, never deleted; its cost stays in the totals). Gone at once;
+  // put back if the server didn't store it.
+  removeRun(sessionId: string, runId: string) {
+    const key = sessionId + ':' + runId
+    this.removing.add(key)
+    this.render()
+    api.hideRun(sessionId, runId).then(ok => {
+      if (!ok) { this.removing.delete(key); this.render(); return }
+      this.mathAt = 0 // refetch the earlier agents soon, without it
+      setTimeout(() => this.removing.delete(key), REMOVE_SETTLE_MS)
+    })
+  }
   // Resolved runs the server now sends without attention no longer need the local override.
   private settleResolving() {
     if (!this.resolving.size || !this.snap) return
@@ -381,7 +412,7 @@ class Deck {
 
 // "All sessions": every open session at once, listed first in the menu.
 function allSessionsRow(every: Session[]): Session {
-  const open = every.filter(s => s.isLive && !s.parentId)
+  const open = every.filter(s => (s.isLive || s.orcaWorking) && !s.parentId)
   const sum = (k: keyof Session) => open.reduce((n, s) => n + (Number(s[k]) || 0), 0)
   return {
     id: 'all', title: 'All sessions', isLive: open.length > 0, working: sum('working'), totalUsd: sum('totalUsd'),
