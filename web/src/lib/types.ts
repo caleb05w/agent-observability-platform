@@ -99,7 +99,7 @@ export type Session = {
   costKnown?: boolean // false for Codex (GPT) helpers: no price list, so cost shows as "—"
   model?: string
   tokens?: number
-  day?: { usd: number; tokens: number; mainUsd: number; mainTokens: number } // this chat's last 24 hours
+  day?: { usd: number; tokens: number; mainUsd: number; mainTokens: number; last?: number } // this chat's last 24 hours; last = its latest use
 }
 export type Limit = { kind: string; percentUsed: number; resetsAt?: string }
 export type Subscription = 'claude' | 'chatgpt'

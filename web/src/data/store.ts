@@ -4,6 +4,7 @@ import { useSyncExternalStore } from 'react'
 import { api } from './api'
 import { readJSON, writeJSON, readSession, writeSession } from './storage'
 import { localId } from '../lib/ids'
+import { defaultSession } from '../lib/defaultSession'
 import { WINS, type Chat, type CodexLimits, type Subscription, type CostMath, type DoneEntry, type Grade, type Limit, type McpRow, type Orchestration, type Memory, type Run, type Session, type Snap, type Win } from '../lib/types'
 
 type Prefs = { stats: boolean; agents: boolean; tasks: boolean; chats: boolean; mcp: boolean; memory: boolean; msgAnim: boolean; folders: boolean }
@@ -226,8 +227,10 @@ class Deck {
       // A helper's own session opens only from "View details": a reload never lands inside one.
       const asked = this.chosen && sessions.find(s => s.id === this.chosen)
       if (asked && asked.parentId) { this.chosen = asked.parentId; history.replaceState(null, '', '#' + this.chosen) }
-      const pick = (this.viewChild && sessions.find(s => s.id === this.viewChild)) ||
-        (this.chosen && sessions.find(s => s.id === this.chosen)) || [...sessions].filter(s => !s.parentId).sort((a, b) => b.updatedAt - a.updatedAt)[0]
+      let pick = (this.viewChild && sessions.find(s => s.id === this.viewChild)) || (this.chosen && sessions.find(s => s.id === this.chosen))
+      // No session in the link: open the chat that last did work, and keep it (in the link too) so the page never
+      // switches to another chat by itself.
+      if (!pick && (pick = defaultSession(sessions))) { this.chosen = pick.id; history.replaceState(null, '', '#' + pick.id) }
       const w = pick?.id === 'all' ? this.winQuery() : '', askedWin = this.win
       // Unchanged since the last fetch: keep the snap we have. All sessions changes when any session does.
       const snapKey = 'snap:' + (pick?.id ?? '') + w
