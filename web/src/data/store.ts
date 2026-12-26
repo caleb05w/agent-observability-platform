@@ -5,7 +5,7 @@ import { api } from './api'
 import { readJSON, writeJSON, readSession, writeSession } from './storage'
 import { localId } from '../lib/ids'
 import { defaultSession } from '../lib/defaultSession'
-import { WINS, type Chat, type CodexLimits, type Subscription, type CostMath, type DoneEntry, type Grade, type Limit, type McpRow, type Orchestration, type Memory, type Run, type Session, type Snap, type Win } from '../lib/types'
+import { WINS, type Chat, type CodexLimits, type Subscription, type CostMath, type DoneEntry, type Grade, type Limit, type McpRow, type Orchestration, type Memory, type Run, type Session, type Snap, type Win, type Hours } from '../lib/types'
 
 type Prefs = { stats: boolean; agents: boolean; tasks: boolean; chats: boolean; mcp: boolean; memory: boolean; msgAnim: boolean; folders: boolean }
 // The settings menu, in groups: sections shown on the page, then how the agent list behaves. (Light mode follows, apart.)
@@ -18,7 +18,7 @@ const defaultPrefs: Prefs = { stats: true, agents: true, tasks: true, chats: tru
 // Browser storage keys. Session storage is per tab; prefs are remembered everywhere.
 const KEY = {
   open: 'deck-open', hist: 'deck-hist', asks: 'deck-asks', win: 'deck-win',
-  memOpen: 'deck-mem-open', memMore: 'deck-mem-more', prefs: 'deck-show', ring: 'deck-ring',
+  memOpen: 'deck-mem-open', memMore: 'deck-mem-more', prefs: 'deck-show', ring: 'deck-ring', sec: 'deck-sec',
 }
 
 const POLL_MS = 1500
@@ -52,6 +52,9 @@ class Deck {
   lastSnap: Snap | null = null // the last non-null snap, drawn while the body fades out
   childSnaps = new Map<string, Snap>() // session id → snapshot, for delegated T3 tasks
   math: CostMath | null = null
+  // The usage graph's spend per hour (board #74, #82), for this session id and timeframe. Replaced only when a figure
+  // changes, so the graph (which watches only this) redraws only then, not on every poll.
+  hours: (Hours & { key: string }) | null = null
   mathAt = 0
   mcpHist: { id: string; rows: McpRow[] } | null = null
   memory: Memory | null = null
@@ -79,6 +82,7 @@ class Deck {
   revealing: string | null = null // an agent row to scroll to (from Tasks)
   memOpen = new Set<string>(readJSON<string[]>('session', KEY.memOpen, []))
   memMore: Record<string, boolean> = readJSON('session', KEY.memMore, {})
+  secShut: Record<string, boolean> = readJSON('local', KEY.sec, {}) // section panels you collapsed (board #73), remembered everywhere
   menuOpen = false
   costOpen = false // the timeframe menu under the top bar's total cost
   settingsOpen = false
@@ -286,6 +290,15 @@ class Deck {
     api.done().then(d => { if (isMap(d)) this.done = d }).catch(() => {})
     api.grades().then(g => { if (isMap(g)) this.grades = g }).catch(() => {})
     api.math(id, w).then(m => { if (current()) this.math = m && { ...m, id } }).catch(() => {})
+    // The usage graph follows the timeframe in both views (#82): one session sends it too.
+    const hoursKey = id + '|' + askedWin
+    api.hours(id, id === 'all' ? w : '&win=' + askedWin).then((d: Hours | null) => {
+      if (askedWin !== this.win || !d || !Array.isArray(d.usd) || !Array.isArray(d.tokens)) return
+      const h = this.hours
+      if (h?.key === hoursKey && h.start === d.start && h.usd.length === d.usd.length && h.usd.every((v, i) => v === d.usd[i]) && h.tokens.every((v, i) => v === d.tokens[i])) return
+      this.hours = { ...d, key: hoursKey }
+      this.render()
+    }).catch(() => {})
   }
   start() {
     let timer = 0
@@ -412,6 +425,13 @@ class Deck {
   // Scroll to an agent's row (it is not opened: only a click on a row opens it); Agents finds the row (unfolding parents or Earlier agents) after paint.
   reveal(id: string) {
     this.revealing = id
+    this.render()
+  }
+  secOpen = (key: string) => !this.secShut[key]
+  toggleSec(key: string) {
+    if (this.secShut[key]) delete this.secShut[key]
+    else this.secShut[key] = true
+    writeJSON('local', KEY.sec, this.secShut)
     this.render()
   }
   toggleHist() { this.histOpen = !this.histOpen; writeSession(KEY.hist, this.histOpen ? '1' : '0'); this.render() }

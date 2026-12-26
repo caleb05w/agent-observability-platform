@@ -9,6 +9,7 @@ export const api = {
   sessions: () => get('/api/sessions'),
   session: (id: string, w = '') => get('/api/session' + q(id) + w),
   math: (id: string, w = '') => get('/api/math' + q(id) + w),
+  hours: (id: string, w = '') => get('/api/usage-hours' + q(id) + w),
   history: (id: string, w = '') => get('/api/history' + q(id) + w),
   chats: (w: string) => get('/api/chats?' + w.slice(1)),
   mcpHistory: (id: string) => get('/api/mcp-history' + q(id)),

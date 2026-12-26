@@ -1,16 +1,14 @@
 // The agent map's marks for one row (board #40, #41, #43, #49, #50). Each orchestrator has one straight line down the
 // left. Each helper branches off it on its own row: a dot on the line, then a short stroke to its avatar. Working:
-// dashed, in the helper's role colour, drifting. Finished: solid grey, with a check on the line instead of the dot.
+// dashed, in the helper's role colour, drifting. Finished: solid soft green, with a green check on the line instead of the dot (#63).
+// Sizes come from lib/size.ts, shared with the CSS (#64).
 // Every mark sits on a ring of the row's background (--cut) that cuts the line around it.
 import { useLayoutEffect, useRef, useState } from 'react'
 import { EASE } from '../motion'
 import { deck } from '../../data/store'
 import { SVGS } from '../../icons/svgs'
+import { AV, MID, ROW, STEP, TILE, TRUNK } from '../../lib/size'
 
-const ROW = 36, MID = 18, TRUNK = 17
-// A helper's avatar starts 36px further in per level (the .g step in agents.css), so its stroke ends there.
-export const STEP = 36
-const AV = 8 // the avatar's left edge at depth 0
 const CHECK = SVGS.check.inner.replace('stroke-width="1.5"', 'stroke-width="2.6"')
 
 // Marks that appear while you watch play their entrance once (the stroke draws in, the check pops in); ones already
@@ -33,17 +31,19 @@ function Merge() {
   </g>
 }
 
-export function Gut({ depth, down, last, working, color }: {
+export function Gut({ depth, down, last, working, color, dead }: {
   depth: number // 0: an orchestrator (or folder); 1+: a helper
-  down: boolean // an orchestrator whose line runs on to helpers below
+  down: boolean // a session row with helpers below: its line drops out of its icon
+  dead?: boolean // an earlier agent in its session's box: the same line and mark, solid grey (#68)
   last: boolean // a helper with no row of its block below it: the line stops at its mark
   working: boolean
   color: string
 }) {
   const draw = useEnter<SVGGElement>([{ transform: 'scaleX(0)' }, { transform: 'none' }], 300)
-  if (depth === 0) return down ? <svg className="gut" width={60} height={ROW} aria-hidden="true"><path className="trunk" d={`M${TRUNK} ${MID} V${ROW}`} /></svg> : null
+  // The session row (a box header): the line drops straight down out of the bottom of its icon tile (#68).
+  if (depth === 0) return down ? <svg className="gut" width={60} height={ROW} aria-hidden="true"><path className="trunk" d={`M${TRUNK} ${MID + TILE / 2} V${ROW}`} /></svg> : null
   const end = AV + depth * STEP + 2
-  return <svg className="gut" width={end + 4} height={ROW} aria-hidden="true" style={{ '--c': color } as React.CSSProperties}>
+  return <svg className={'gut' + (dead ? ' dead' : '')} width={end + 4} height={ROW} aria-hidden="true" style={{ '--c': color } as React.CSSProperties}>
     <path className="trunk" d={`M${TRUNK} 0 V${last ? MID : ROW}`} />
     <g ref={draw} className="draw"><path className={'lane' + (working ? ' working' : ' fin')} d={`M${TRUNK} ${MID} H${end}`} /></g>
     <circle className="cut" cx={TRUNK} cy={MID} r={working ? 5.75 : 7.5} />

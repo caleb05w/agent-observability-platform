@@ -22,7 +22,7 @@ export const hover = {
     set({ id, blk: row.dataset.blk ?? null, card: null })
     timer = window.setTimeout(() => {
       if (state.id !== id || !row.isConnected) return
-      const box = row.closest('.rows')?.getBoundingClientRect(), r = row.getBoundingClientRect()
+      const box = (row.closest('.rows[id]') ?? row.closest('.rows'))?.getBoundingClientRect(), r = row.getBoundingClientRect()
       set({ ...state, card: { id, list, top: r.bottom - (box?.top ?? 0) + 4, inset: Number(row.dataset.inset) || 0 } })
     }, HOVER_MS)
   },

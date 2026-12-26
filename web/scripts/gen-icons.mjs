@@ -18,7 +18,7 @@ const icons = {
   m_mistral: brand('IconMistral'), m_deepseek: brand('IconDeepseek'), m_meta: brand('IconMetaAi'), m_bot: central('IconAiBotHead'),
   folder: central('IconFolder1'), tup: central('IconThumbsUp'), tdown: central('IconThumbsDown'), up: central('IconArrowUp'), down: central('IconArrowDown'),
   checking: central('IconEyeOpen'), delegating: central('IconArrowSplitRight'), asking: central('IconBubbleQuestion'),
-  settings: central('IconSettingsSliderThree'), hide: central('IconCrossSmall'),
+  settings: central('IconSettingsGear1'), settings_on: brand('IconSettingsGear1'), hide: central('IconCrossSmall'),
   task_ok: roundFilled('IconCircleCheck'), task_fail: roundFilled('IconCircleX'),
   // Helper roles with no activity icon of their own (role badges on avatars).
   r_write: central('IconPencil'), r_sort: central('IconSortArrowUpDown'), r_cleanup: central('IconBroom'),

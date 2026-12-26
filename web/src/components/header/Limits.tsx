@@ -1,5 +1,5 @@
-// Plan limits: the 5-hour limit as a bar in the session menu; at the top right, one ring for the subscription chosen in
-// the usage card (Claude's weekly limit by default, or the ChatGPT plan's). Hover, click or focus on it opens the card.
+// Plan limits: the 5-hour limit as a bar in the session menu; in the bottom bar's "Plan" fact, one ring for the subscription
+// chosen in the usage card (Claude's weekly limit by default, or the ChatGPT plan's). Hover, click or focus on it opens the card, upward.
 import { useDeck } from '../../data/store'
 import { Icon } from '../../icons/Icon'
 import { whenReset } from '../../lib/format'
@@ -38,12 +38,12 @@ export function UsageRings() {
     if (action === 'ring:claude' || action === 'ring:chatgpt') deck.setRing(action.slice(5) as Subscription)
   })
   const used = shown === 'chatgpt' ? gpt!.percentUsed : claude?.percentUsed
-  if (used == null) return <div className="wk" />
+  if (used == null) return null
   return (
-    <div className="wk" data-card="usage" data-card-align="end" tabIndex={0} aria-label="Usage limits">
+    <div className="ft-f"><dt>Plan</dt><dd className="wk" data-card="usage" data-card-place="up" tabIndex={0} aria-label="Usage limits">
       {shown === 'chatgpt' && <span className="logo light"><Icon name="m_openai" /></span>}
       <UsageRing percentUsed={used} />
       <span className="t"><b>{left(used)}% left</b>{shown === 'claude' && <span className="wk-x"> this week</span>}</span>
-    </div>
+    </dd></div>
   )
 }

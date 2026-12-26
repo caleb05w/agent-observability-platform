@@ -1,0 +1,25 @@
+/* The usage graph under the header (components/header/UsageGraph.tsx, board #74, #82): the sections' card panel (no
+   corner marks), "Cost" and the timeframe menu top left, the totals top right, then the running-total line. The line is --a-researching
+   (the info blue); the fill under it is that blue fading to transparent. Axes and labels are quiet grey. */
+.ug { margin: var(--space-4) 0 0; padding: var(--space-3) var(--space-3) var(--space-2); border: 1px solid var(--card-line); border-radius: var(--card-r); background: var(--bg); }
+.ug-t { display: flex; align-items: center; justify-content: space-between; height: 16px; font-size: 12px; line-height: 16px; color: var(--fg2); }
+.ug-t b { font-weight: 500; color: var(--fg); }
+/* The timeframe button is the header cost's button (.costb) and its menu the header's (.menu.cmenu); it hangs over the
+   16px label line without making it taller. */
+.ug-win { position: relative; display: flex; }
+.ug-win .costb { margin-block: -6px; color: var(--fg2); cursor: pointer; }
+.ug-win .costb svg { width: 16px; height: 16px; color: var(--fg3); }
+.ug-chart { position: relative; margin-top: var(--space-2); height: 88px; }
+.ug-chart svg { overflow: visible; }
+.ug-chart text { font-family: var(--mono); font-size: 10px; fill: var(--fg3); }
+.ug-grid { stroke: var(--line); stroke-width: 1; shape-rendering: crispEdges; }
+.ug-line { fill: none; stroke: var(--a-researching); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.ug-stop0 { stop-color: var(--a-researching); stop-opacity: 0.22; }
+.ug-stop1 { stop-color: var(--a-researching); stop-opacity: 0; }
+/* Hover or arrow keys: a thin guide, a dot on the line and a small readout (time, tokens, cost) beside the guide. */
+.ug-guide { stroke: var(--fg3); stroke-width: 1; shape-rendering: crispEdges; }
+.ug-dot { fill: var(--bg); stroke: var(--a-researching); stroke-width: 1.5; }
+.ug-read { position: absolute; top: 0; display: flex; gap: var(--space-2); padding: 3px 8px; border-radius: 6px; pointer-events: none; white-space: nowrap;
+  font-size: 12px; line-height: 16px; background: var(--tip-bg); color: var(--tip-fg); box-shadow: 0 0 0 1px var(--tip-line); }
+.ug-read[hidden] { display: none; }
+.ug-read b { font-weight: 500; }

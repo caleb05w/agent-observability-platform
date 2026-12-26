@@ -10,12 +10,13 @@ import { plural } from '../../lib/format'
 import { askDone, askGrades, askTitles } from '../../lib/modAsks'
 import { earlierAgents, visibleTree, type Model } from '../../lib/tree'
 import type { Run } from '../../lib/types'
-import { cards, chatRowItems, chatRun, earlierRowItems, liveRowItems, triageRowItems } from './rowItems'
+import { cards, chatRowItems, chatRun, earlierRowItems, liveRowItems, MAP_INSET, triageRowItems } from './rowItems'
 import { AgentCard } from '../card/AgentCard'
 import { hover, useHover } from './hover'
 import { onRowClick, onRowKey } from './rowEvents'
 import { useReveal } from './useReveal'
 import { ShowMore } from '../common'
+import { Section, SecHead, SecPanel } from '../Section'
 import { MEM_TOP } from '../ProjectMemory'
 
 // A folded "Earlier agents" list with its own toggle.
@@ -46,8 +47,14 @@ export function Agents({ m, mainUsd, showAgents, showChats }: { m: Model; mainUs
     </div>
   }
 
-  const items = liveRowItems({ m, v, isAll, now, mainUsd, earlierFor })
-  if (m.triage) items.push(...triageRowItems(m.triage, now))
+  // One session: its background helper and its Earlier agents go inside its box, below its helpers (#68).
+  const inBox = <Appear>{!isAll && past.length > 0 && <div>
+    <EarlierToggle open={deck.histOpen} n={past.length} onToggle={() => deck.toggleHist()} />
+    <Appear>{deck.histOpen && <div className="rows hist"><Rows key={sid}>{earlierRowItems(past, 'agents', MAP_INSET)}</Rows></div>}</Appear>
+  </div>}</Appear>
+  const boxed = !!m.roots.length
+  const items = liveRowItems({ m, v, isAll, now, mainUsd, earlierFor, triage: boxed ? m.triage : undefined, earlier: boxed && !isAll && past.length > 0 ? inBox : undefined, earlierOpen: deck.histOpen })
+  if (m.triage && !boxed) items.push(...triageRowItems(m.triage, now))
 
   // All sessions: the chats working now go with "Active" to the server; every other chat used in the timeframe
   // is a Previous orchestrator (newest first, its amounts for the timeframe). Clicking opens it while its session is listed.
@@ -83,7 +90,6 @@ export function Agents({ m, mainUsd, showAgents, showChats }: { m: Model; mainUs
   })
 
   const tops = m.roots.length, subs = m.tree.length - tops
-  const colHeads = <><span className="c-usd">Cost</span><span className="c-dchev" /></>
   // A list's hover handling and its floating card. While a card is pinned, hovering does nothing (the pinned card stays the focus).
   useHover() // the map lights the hovered row's line: re-render when it changes
   const pinned = Object.values(deck.detailState).some(Boolean)
@@ -109,19 +115,17 @@ export function Agents({ m, mainUsd, showAgents, showChats }: { m: Model; mainUs
   return <>
     <Appear>{(showAgents || (!isAll && past.length > 0)) && (
       <section className="sec">
-        <Appear>{showAgents && <div><div className="head"><h2>{isAll ? 'Session orchestrators' : 'Agents'} <em>{isAll ? `${v.active.size}` : `${m.tree.length} · ${tops} main, ${plural(subs, 'subagent', 'subagents')}`}</em></h2>
-          {colHeads}</div>
-        <div className="empty" hidden={items.length > 0}>{isAll ? 'No agents working' : 'No agents yet'}</div>
-        <div id="agents" {...listProps('agents')}><Rows key={sid}>{items}</Rows>{floating('agents')}</div></div>}</Appear>
-        {!isAll && earlier}
+        <Appear>{showAgents && <div><SecHead k="agents" title={isAll ? 'Session orchestrators' : 'Agents'} count={isAll ? `${v.active.size}` : `${m.tree.length} · ${tops} main, ${plural(subs, 'subagent', 'subagents')}`} />
+        <SecPanel k="agents"><div className="empty" hidden={items.length > 0}>{isAll ? 'No agents working' : 'No agents yet'}</div>
+        <div id="agents" {...listProps('agents')}><Rows key={sid}>{items}</Rows>{floating('agents')}</div></SecPanel></div>}</Appear>
+        {!isAll && !boxed && earlier}
       </section>
     )}</Appear>
     <Appear>{prevShown && (
-      <section className="sec" id="sec-chats">
-        <div className="head"><h2>Previous orchestrators <em>{idle.length}</em></h2>{colHeads}</div>
+      <Section k="chats" id="sec-chats" title="Previous orchestrators" count={idle.length}>
         <div id="chats" {...listProps('chats')}><Rows key={sid}>{chatItems}</Rows>{floating('chats')}</div>
         <ShowMore open={prevMore} hiddenCount={idle.length - MEM_TOP} hidden={idle.length <= MEM_TOP} onToggle={() => deck.toggleMemMore('chats')} />
-      </section>
+      </Section>
     )}</Appear>
   </>
 }

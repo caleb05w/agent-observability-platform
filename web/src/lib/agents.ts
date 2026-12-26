@@ -96,7 +96,10 @@ export function listOf(r: Run): AgentList {
   if (r.type === 'triage' || r.id === 'triage') return r.triageJobs?.length ? { kind: 'jobs', items: [...r.triageJobs].reverse() } : null
   // Your requests, each with the steps the agent took for it (agents that report them; older ones fall through).
   // Requests with no steps at all while the agent has a flat list: show the flat list rather than hide its steps.
-  if (r.asks?.length && (r.asks.some(a => a.steps?.length) || !(r.plan?.length || r.tasks?.length))) return { kind: 'asks', items: r.asks }
+  // A main conversation never shows Haiku's guessed plan (below), so a guessed plan doesn't hide its requests either:
+  // its ring keeps counting them (board #8, #72).
+  const ownPlan = !!r.plan?.length && (r.planSource === 'agent' || !isMainRow(r))
+  if (r.asks?.length && (r.asks.some(a => a.steps?.length) || !(ownPlan || r.tasks?.length))) return { kind: 'asks', items: r.asks }
   // A main conversation: only steps from its current request (see freshTasks), never an old finished list.
   if (isMainRow(r)) {
     if (r.tasks?.length && freshTasks(r)) return { kind: 'tasks', items: r.tasks }
@@ -109,6 +112,19 @@ export function listOf(r: Run): AgentList {
   if (r.now === 'done' && done?.length) return { kind: 'done', items: done }
   if (r.plan?.length && (r.now !== 'done' || r.planSource === 'agent')) return { kind: 'plan', items: r.plan }
   return null
+}
+
+// The request an agent's card leads with: the latest unfinished one you sent, else the last one.
+export function currentAsk(r: Run) {
+  const list = listOf(r)
+  const asks = list?.kind === 'asks' ? list.items : []
+  return { asks, current: asks.filter(a => !a.finishedAt).at(-1) ?? asks.at(-1) }
+}
+// What an orchestrator row shows after its name (board #81): the card's top line (request, else the step it is on)
+// while it works; nothing when idle.
+export function workingOn(r: Run): string {
+  if (r.now === 'done' || r.type === 'project') return ''
+  return currentAsk(r).current?.title || liveNow(r)
 }
 
 // The key the mod keeps an agent's short title under.
@@ -133,11 +149,20 @@ const ROLES: Record<string, { icon: string; c: string }> = {
   plan: { icon: 'thinking', c: 'var(--a-thinking)' },
   write: { icon: 'r_write', c: 'var(--fg2)' }, sort: { icon: 'r_sort', c: 'var(--fg2)' }, cleanup: { icon: 'r_cleanup', c: 'var(--fg2)' },
 }
+// Other words for a role: audits, tests and QA are checks (board #61).
+const ROLE_ALIASES: Record<string, string> = { qa: 'check', audit: 'check', verify: 'check', test: 'check' }
+// The role key a word names, also in its plural or -ing form ("fixes", "audits", "auditing", "verifies"), or null.
+function roleKey(word: string): string | null {
+  for (const w of [word, word.replace(/e?s$/, ''), word.replace(/ies$/, 'y'), word.replace(/ing$/, ''), word.replace(/ying$/, 'y')]) {
+    const k = ROLE_ALIASES[w] ?? (Object.hasOwn(ROLES, w) ? w : null)
+    if (k) return k
+  }
+  return null
+}
 // The role a word names ("App", "Paper", "QA", "fixes"), for a routes lane with no live owner (board #19).
-const ROLE_ALIASES: Record<string, string> = { qa: 'check' }
 export function roleOfWord(text: string): { name: string; icon: string; c: string } | null {
   for (const w of String(text).toLowerCase().match(/[a-z]+/g) ?? []) {
-    const k = ROLE_ALIASES[w] ?? (ROLES[w] ? w : ROLES[w.replace(/e?s$/, '')] ? w.replace(/e?s$/, '') : null)
+    const k = roleKey(w)
     if (k) return { name: k, ...ROLES[k] }
   }
   return null
@@ -146,11 +171,11 @@ export function roleOf(r: Named): { name: string; icon: string; c: string } | nu
   if (r.type === 'project' || r.type === 'triage' || isMainRow(r)) return null
   const title = shortOf(r)
   const m = /^(\w+):/.exec(title)
-  const role = m && ROLES[m[1].toLowerCase()]
-  if (role) return { name: m![1], ...role }
+  const lead = m && roleKey(m[1].toLowerCase())
+  if (lead) return { name: m![1], ...ROLES[lead] }
   // No leading role word: the first known role word anywhere in the title, as a whole word ("Fable design pass" →
   // Design). A title with no role word gets no badge; nothing is guessed (board #23).
-  for (const w of title.toLowerCase().match(/[a-z]+/g) ?? []) if (Object.hasOwn(ROLES, w)) return { name: w[0].toUpperCase() + w.slice(1), ...ROLES[w] }
+  for (const w of title.toLowerCase().match(/[a-z]+/g) ?? []) { const k = roleKey(w); if (k) return { name: w[0].toUpperCase() + w.slice(1), ...ROLES[k] } }
   return null
 }
 export type TitleItem = Named & { brief?: string; endedAt?: number; startedAt?: number }

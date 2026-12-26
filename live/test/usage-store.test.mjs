@@ -38,3 +38,21 @@ test('a 7-day window includes older hours', () => {
 test('only: limits to the given sessions', () => {
   assert.equal(usageWindow(24 * HOUR, new Set(['b'])).usd, 2)
 })
+
+test('spend per hour: the same hours as the window, oldest first, the hour now last', async () => {
+  const { usageHours } = await import('../lib/usage-store.mjs')
+  const d = usageHours(24 * HOUR)
+  const w = usageWindow(24 * HOUR)
+  assert.equal(d.usd.length, 25)
+  assert.equal(d.start, now - (now % HOUR) - 24 * HOUR)
+  assert.equal(d.usd[23], 1)
+  assert.equal(d.usd[22], 0.5)
+  assert.equal(d.usd[21], 2)
+  assert.equal(d.usd[24], 0)
+  assert.equal(d.tokens[23], 100)
+  // The hours add up to the window's totals (the header's Tokens and Cost).
+  assert.equal(d.usd.reduce((a, v) => a + v, 0), w.usd)
+  assert.equal(d.tokens.reduce((a, v) => a + v, 0), w.tokens)
+  assert.equal(usageHours(24 * HOUR, new Set(['b'])).usd[21], 2)
+  assert.equal(usageHours(24 * HOUR, new Set(['b'])).usd[23], 0)
+})

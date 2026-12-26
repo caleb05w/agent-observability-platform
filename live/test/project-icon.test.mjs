@@ -6,7 +6,7 @@ import { test } from 'node:test'
 
 const home = mkdtempSync(join(tmpdir(), 'deck-icon-'))
 process.env.HOME = home
-const { findIcon, insideImage, projectRoot } = await import('../lib/project-icon.mjs')
+const { findIcon, insideImage, projectRoot, sessionIcon } = await import('../lib/project-icon.mjs')
 const PNG = Buffer.from('89504e470d0a1a0a', 'hex')
 
 test('finds the icon in public/, from a working folder below the repo root', () => {
@@ -42,4 +42,11 @@ test('refuses a path outside the folder, through ../, a link, or a non-image', (
   assert.equal(findIcon(root), null)
   writeFileSync(join(root, 'notes.txt'), 'x')
   assert.equal(insideImage(root, join(root, 'notes.txt')), null)
+})
+
+test('All sessions gets the agent-guide project icon', () => {
+  const root = join(home, 'Documents', 'github', 'agent-guide')
+  mkdirSync(join(root, 'src', 'app'), { recursive: true })
+  writeFileSync(join(root, 'src', 'app', 'icon.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>')
+  assert.equal(sessionIcon('all')?.type, 'image/svg+xml')
 })

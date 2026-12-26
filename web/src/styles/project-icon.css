@@ -1,7 +1,7 @@
 /* A session's project icon (components/ProjectIcon.tsx; board #60), in place of the grey dot. */
 .pjic { flex: none; width: 16px; height: 16px; border-radius: 4px; object-fit: contain; }
 /* The dot keeps a 16px slot, so names start at the same x whether a row has an icon or not. */
-.switch > .dot, .menu [role="menuitem"] > .dot { margin: 0 4px; }
+.menu [role="menuitem"] > .dot { margin: 0 4px; }
 /* A folder row (Folders on): the icon fills the folder logo's slot. */
 .logo.pj { width: 18px; height: 18px; padding: 1px; background: none; box-shadow: none; }
 .logo.pj .pjic { width: 16px; height: 16px; }

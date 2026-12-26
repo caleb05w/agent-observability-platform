@@ -107,6 +107,9 @@ export type Subscription = 'claude' | 'chatgpt'
 export type CodexLimits = { plan: string | null; at: number; limits: { window: string; minutes: number | null; percentUsed: number; resetsAt: string | null }[] }
 type MathModel = { model: string; requests: number; usd: number; parts: { label: string; tokens: number; rate: number | null; usd: number | null }[] }
 export type CostMath = { id: string; win?: string; usd: number; models?: MathModel[]; pace?: { last10: number }; cache?: { until?: number; rewriteUsd?: number; rereadUsd?: number } }
+// Spend per hour for the usage graph (/api/usage-hours, board #74, #82): usd[i] and tokens[i] are the hour starting at
+// start + i * hour. The page adds them up into a running total.
+export type Hours = { start: number; hour: number; usd: number[]; tokens: number[] }
 export type McpRow = { server: string; calls: number; lastAt: number; tools: { name: string; n: number }[]; agents: unknown[] }
 export type Reaction = { id: string; score: number; label?: string; model?: string; kind?: string }
 export type MemEvent = { at: number; source?: string; quote?: string; lesson?: string; reactions?: Reaction[] }

@@ -1,0 +1,40 @@
+/* The bottom bar (board #70): fixed to the bottom of the window, on the page background with a hairline on top.
+   Its content lines up with the page's column and side padding: Plan on the left, Settings on the right. The page
+   keeps --foot-h of room at its bottom (base.css), so the bar never covers the last row. */
+.ft { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--page); border-top: 1px solid var(--card-line); }
+.ft-in { max-width: 944px; margin: 0 auto; height: var(--foot-h); padding: 0 var(--space-6); display: flex; align-items: center; gap: var(--space-4); }
+.ft-plan { margin: 0; min-width: 0; display: flex; align-items: center; }
+.ft-f { display: flex; align-items: center; gap: var(--space-2); min-width: 0; height: 28px; }
+.ft-f dt { flex: none; color: var(--fg3); }
+.ft-f dd { margin: 0; min-width: 0; display: flex; align-items: center; color: var(--fg); }
+@media (max-width: 820px) { .ft-in { padding: 0 var(--space-4); } }
+
+/* Plan: the ring for the chosen subscription; it opens the usage card. A ring for another subscription than Claude shows its logo. */
+.wk { gap: var(--space-2); border-radius: 6px; cursor: default; }
+.ring { width: 16px; height: 16px; flex: none; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 2.5; }
+.ring .bg { stroke: var(--line-strong); }
+.ring .fg { stroke: var(--fg2); stroke-linecap: round; }
+.ring .fg.hot { stroke: var(--warn); }
+.wk .t { white-space: nowrap; color: var(--fg2); }
+.wk .t b { font-weight: 500; color: var(--fg); }
+.wk .logo { width: 16px; height: 16px; margin-right: -2px; }
+.wk .logo svg { width: 11px; height: 11px; }
+.wk:focus-visible { outline: 1px solid var(--line-strong); outline-offset: 4px; }
+
+/* The usage card (in the tooltip box): one heading per subscription, one line + thin bar per limit. */
+#tip.card.usage { width: min(300px, calc(100vw - 16px)); }
+#tip.card.usage h4 { display: flex; justify-content: space-between; gap: 12px; }
+#tip.card.usage h4 em { margin-left: auto; font-style: normal; text-transform: none; letter-spacing: 0; font-weight: 400; }
+#tip.card.usage h4 .ck { flex: none; width: 16px; height: 16px; margin: -3px 0 -3px auto; color: var(--tip-fg); }
+#tip.card.usage h4 em + .ck { margin-left: 0; }
+/* Each subscription is a choice: which one the header's ring shows. */
+#tip.card.usage .sub { margin: 0 -8px; padding: 2px 8px 1px; border-radius: 6px; cursor: pointer; }
+#tip.card.usage .sub + .sub { margin-top: 4px; }
+#tip.card.usage .sub:hover { background: rgba(255, 255, 255, 0.06); }
+#tip.card.usage .sub:focus-visible { outline: 1px solid var(--tip-fg2); outline-offset: -1px; }
+#tip.card.usage .sub h4 { margin-top: 6px; }
+#tip.card.usage .ln em { font-style: normal; color: var(--tip-fg2); white-space: nowrap; }
+#tip.card.usage .ub { height: 4px; margin: 3px 0 6px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+#tip.card.usage .ub i { display: block; height: 100%; border-radius: 2px; background: var(--tip-fg2); }
+#tip.card.usage .ub i.hot { background: var(--warn); }

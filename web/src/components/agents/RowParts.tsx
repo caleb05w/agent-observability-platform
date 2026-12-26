@@ -9,7 +9,8 @@ import type { Run } from '../../lib/types'
 
 // Every row in Agents, Earlier agents and Previous orchestrators: one focusable button-like line, one line tall
 // (board #39). Hover floats its card; a click or Enter pins it in place. The click and key handling sits on the list
-// around it (see rowEvents.ts). One figure column: cost, with the tokens on hover (#44).
+// around it (see rowEvents.ts). One figure column: cost, with the tokens on hover (#44), at the right edge: no chevron, the card opens on hover
+// and a pinned row keeps its selected background (#66). The row stays focusable with aria-expanded.
 export function RowShell({ id, className, sel, gut, blk, inset, mark, lead, mid, tokens, cost }: {
   id: string; className: string; sel: boolean; gut?: React.ReactNode; blk?: string; inset?: number
   mark?: string // the colour an active agent's mark fills with (map.css, board #59); unset: --working
@@ -21,7 +22,6 @@ export function RowShell({ id, className, sel, gut, blk, inset, mark, lead, mid,
     <div className="mid">{mid}</div>
     <div className="balls" />{/* your messages this agent holds: filled in by MessageBalls, never by React */}
     <div className="num c-usd" data-tip={tokens === '—' ? undefined : tokens + ' tokens'}><Roll v={cost} /></div>
-    <div className="c-dchev"><span className="dchev" aria-hidden="true"><Icon name="dchev" /></span></div>
   </div>
 }
 

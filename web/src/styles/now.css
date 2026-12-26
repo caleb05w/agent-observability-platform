@@ -1,9 +1,0 @@
-/* Top bar: dots for the helpers working now (each in its role colour) and "N working". */
-.now { display: flex; align-items: center; gap: 8px; flex: none; font-size: 12px; line-height: 16px; color: var(--fg2); white-space: nowrap; }
-.now-dots { display: flex; gap: 4px; }
-.now-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--c); animation: now-pulse 2s var(--ease-fast) infinite; }
-/* Each dot breathes a little out of step with the one before it. */
-.now-dots i:nth-child(2n) { animation-delay: -0.5s; } .now-dots i:nth-child(3n) { animation-delay: -1s; } .now-dots i:nth-child(5n) { animation-delay: -1.5s; }
-@keyframes now-pulse { 50% { transform: scale(0.65); } }
-.now b { color: var(--fg); font-weight: 500; }
-@media (prefers-reduced-motion: reduce) { .now-dots i { animation: none; } }

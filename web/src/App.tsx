@@ -1,10 +1,12 @@
-// The page: top bar, then (once a session is loaded) agents, tasks, MCP servers, project memory and saved helpers.
+// The page: header, then (once a session is loaded) agents, tasks, MCP servers, project memory and saved helpers.
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { AnimatePresence, LazyMotion, domAnimation, m } from 'motion/react'
 import { EASE } from './components/motion'
 import { useDeck } from './data/store'
 import { buildModel } from './lib/tree'
-import { TopBar } from './components/topbar/TopBar'
+import { Header } from './components/header/Header'
+import { Footer } from './components/footer/Footer'
+import { UsageGraph } from './components/header/UsageGraph'
 import { costSplit } from './lib/cost'
 import { Agents } from './components/agents/Agents'
 import { MessageBalls } from './components/messages/MessageBalls'
@@ -50,7 +52,8 @@ export function App() {
   const fade = { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.15, ease: EASE } }
   return <LazyMotion features={domAnimation} strict>
     <div className="page">
-      <TopBar />
+      <Header />
+      <UsageGraph />
       <div className="empty" id="blank" hidden={!!deck.snap || waiting}>No sessions in the last 24 hours</div>
       <div className="stage">
         <AnimatePresence initial={false} mode="popLayout">
@@ -59,6 +62,7 @@ export function App() {
         </AnimatePresence>
       </div>
     </div>
+    <Footer />
     <Tooltip />
   </LazyMotion>
 }

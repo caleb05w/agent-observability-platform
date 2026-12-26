@@ -21,3 +21,4 @@ node_modules/
 # Large design media (kept on disk only)
 design/**/*.mp4
 design/live-map-mockup/video/
+design/live-map-mockup/build/

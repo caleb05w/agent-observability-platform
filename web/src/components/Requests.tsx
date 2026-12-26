@@ -4,6 +4,7 @@
 import { useDeck } from '../data/store'
 import { Logo, ModelName, ShowMore, Title } from './common'
 import { Appear, Fold, Rows } from './motion'
+import { Section } from './Section'
 import { cleanMsg, clock } from '../lib/format'
 import { Icon } from '../icons/Icon'
 import { Ring } from './Ring'
@@ -90,10 +91,9 @@ export function Requests({ m, show }: { m: Model; show: boolean }) {
     </div></Fold>
   }
   const more = deck.asksOpen
-  return <Appear>{show && asks.length > 0 && <section className="sec reqs">
-    <div className="head"><h2>Tasks</h2></div>
+  return <Appear>{show && asks.length > 0 && <Section k="tasks" className="reqs" title="Tasks">
     <div className="req-list"><Rows>{asks.slice(0, TOP).map(block)}</Rows></div>
     <Appear>{more && asks.length > TOP && <div className="req-list"><Rows>{asks.slice(TOP).map((a, i) => block(a, i + TOP))}</Rows></div>}</Appear>
     {asks.length > TOP && <ShowMore open={more} hiddenCount={asks.length - TOP} onToggle={() => deck.toggleAsks()} />}
-  </section>}</Appear>
+  </Section>}</Appear>
 }

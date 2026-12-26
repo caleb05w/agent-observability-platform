@@ -22,7 +22,7 @@ import { codexLimits } from './lib/codex-limits.mjs'
 import { createStreamHandler } from './lib/stream.mjs'
 import { refuseUpgrade } from './lib/websocket.mjs'
 import { HOUR, SECOND } from './lib/time.mjs'
-import { refreshUsage } from './lib/usage-store.mjs'
+import { refreshUsage, usageHours } from './lib/usage-store.mjs'
 
 const USAGE_REFRESH_MS = 15 * SECOND // also picks up new transcripts
 const WARM_START_DELAY_MS = 1 * SECOND
@@ -108,6 +108,20 @@ const routes = {
     sendJsonOr(res, 'null', () => costMath(id))
   },
 
+  // The usage graph (board #74, #82): spend per hour over the page's timeframe, which the page adds up into a running
+  // total. All sessions: "active" = the chats working now, last 24 hours. One session: with the T3 helpers it started
+  // ("active" = its last 24 hours).
+  '/api/usage-hours': (res, url) => {
+    const id = param(url, 'id') ?? ''
+    if (id === 'all') {
+      const win = knownWin(param(url, 'win'))
+      return sendJson(res, usageHours(windowMs(win), win === 'active' ? activeSessionIds(url) : null))
+    }
+    if (!isId(id)) return send(res, 200, 'application/json', 'null')
+    const only = new Set([id, ...listSessions().filter(s => s.parentId === id).map(s => s.id)])
+    sendJson(res, usageHours(windowMs(knownWin(param(url, 'win'))), only))
+  },
+
   // Earlier agents: one session's subagents, or every finished agent in a timeframe.
   '/api/history': (res, url) => {
     const id = param(url, 'id') ?? ''
@@ -135,10 +149,11 @@ const routes = {
   },
 
   // A session's project icon (its favicon or app icon, found in its project folder; board #60), or 404.
+  // "all" gets the agent-guide project's icon (board #67).
   '/api/project-icon': (res, url) => {
     const id = param(url, 'id') ?? ''
     let icon = null
-    try { if (isId(id) && id !== 'all') icon = sessionIcon(id) } catch {}
+    try { if (isId(id)) icon = sessionIcon(id) } catch {}
     if (!icon) return send(res, 404, 'text/plain', '')
     res.writeHead(200, { 'content-type': icon.type, 'cache-control': 'max-age=60', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'" })
     res.end(icon.body)

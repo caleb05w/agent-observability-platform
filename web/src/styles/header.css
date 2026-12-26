@@ -1,0 +1,86 @@
+/* Page header (board #70): the project's icon tile with the session name (the switcher) and one line of facts stacked
+   beside it, the stack as tall as the tile. The back button, when shown, sits above. Also here: the session menu.
+   Plan and Settings are in the bottom bar (footer.css). */
+.hd { position: relative; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4) 0 var(--space-2); }
+.hd-top { display: flex; align-items: center; gap: var(--space-4); min-width: 0; height: 28px; }
+.hd-top .hd-sw { min-width: 0; }
+.hd-line { display: flex; align-items: center; gap: var(--space-4); min-width: 0; height: 28px; }
+.hd-main { display: flex; align-items: stretch; gap: var(--space-4); min-width: 0; }
+/* The tile: the project's icon on a dark tile; with no icon, the name's first letter on a card tile. */
+.hd-tile {
+  width: 56px; height: 56px; flex: none; display: grid; place-items: center; border-radius: 14px;
+  background: var(--bg); box-shadow: inset 0 0 0 1px var(--card-line); color: var(--fg2); font-size: 20px; line-height: 28px; font-weight: 500;
+  transition: background-color 0.2s var(--ease-fast);
+}
+/* With no icon, the letter sits on a card tile with the panel border, so it shows on the grey page (#72). */
+.hd-tile.has { background: var(--tile); box-shadow: none; }
+.hd-tile .pjic { width: 32px; height: 32px; border-radius: 6px; }
+/* Beside the tile: the name on the top 28px, the facts on the bottom 28px (the tile's top and bottom). */
+.hd-stack { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; height: 56px; }
+/* The session name, one step up the type scale; it opens the session menu. */
+.hd-sw { position: relative; max-width: 100%; margin-left: calc(-1 * var(--space-2)); }
+.switch {
+  display: flex; align-items: center; gap: var(--space-1); height: 28px; padding: 0 var(--space-1) 0 var(--space-2);
+  border-radius: 8px; max-width: 100%; min-width: 0;
+}
+.switch:hover, .switch[aria-expanded="true"] { background: var(--hover); }
+.switch .name { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.switch .grab { color: var(--fg3); }
+/* Facts: one line, each a grey label then its dark value. */
+.hd-facts { display: flex; align-items: center; gap: var(--space-5); min-width: 0; height: 28px; margin: 0; }
+.hd-f { display: flex; align-items: center; gap: var(--space-2); min-width: 0; height: 28px; flex: none; }
+.hd-f dt { flex: none; color: var(--fg3); }
+.hd-f dd { margin: 0; min-width: 0; display: flex; align-items: center; color: var(--fg); }
+.hd-f dd.num { font-size: 13px; font-weight: 500; }
+/* First load: the tile settles, then the name and the facts rise in after it, once. Filled backwards only: a finished
+   animation that still fills would keep each block in its own layer, and the menus would open under the facts. */
+.hd-tile { animation: hd-tile 0.4s var(--ease-fast) backwards; }
+.hd-sw, .hd-f { animation: rise 0.32s var(--ease-fast) backwards; animation-delay: calc(60ms + var(--i, 0) * 40ms); }
+.hd-f:nth-child(1) { --i: 1; } .hd-f:nth-child(2) { --i: 2; } .hd-f:nth-child(3) { --i: 3; } .hd-f:nth-child(4) { --i: 4; }
+@keyframes hd-tile { from { opacity: 0; transform: scale(0.9); } }
+@media (prefers-reduced-motion: reduce) {
+  .hd-tile { animation-name: fade-in; transition: none; }
+  .hd-sw, .hd-f { animation-name: fade-in; animation-delay: 0s; }
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.dot.live { background: var(--fg3); }
+.dot.working { background: var(--live); box-shadow: 0 0 0 3px color-mix(in srgb, var(--live) 25%, transparent); animation: pulse 2s ease-in-out infinite; }
+.menu .st-l { color: var(--fg2); font-size: 12px; white-space: nowrap; }
+.dot.idle { box-shadow: inset 0 0 0 1.5px var(--fg3); }
+.menu {
+  position: absolute; top: calc(100% + var(--space-1)); left: 0; z-index: 20; min-width: 300px; max-width: min(440px, calc(100vw - 32px));
+  padding: 4px; border-radius: 8px; background: var(--panel); box-shadow: var(--menu-shadow);
+  transform-origin: top left; /* grows out of the switcher button */
+}
+.menu button {
+  display: flex; align-items: center; gap: 8px; width: 100%; height: 32px; padding: 0 8px; border-radius: 5px; text-align: left;
+}
+.menu button:hover { background: var(--hover); }
+.menu .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu .num { color: var(--fg2); min-width: 92px; text-align: right; font-size: 12px; }
+.menu .tick { width: 16px; color: var(--fg); }
+.menu .mrow { position: relative; }
+.menu .mrow:hover > [role="menuitem"] { background: var(--hover); }
+/* Hide button: sits over the week share (same spot, so the row never changes width). */
+.menu .mhide {
+  position: absolute; top: 4px; right: 32px; width: 24px; height: 24px; padding: 0; justify-content: center;
+  border-radius: 4px; color: var(--fg2); opacity: 0; pointer-events: none; transition: opacity 120ms ease;
+}
+.menu .mhide:hover { background: var(--line); color: var(--fg); }
+.menu .mrow:hover .mhide, .menu .mrow:focus-within .mhide { opacity: 1; pointer-events: auto; }
+.menu .mrow:has(.mhide):hover .num, .menu .mrow:has(.mhide):focus-within .num { visibility: hidden; }
+.lims { padding: 8px 8px 10px; margin-bottom: 4px; border-bottom: 1px solid var(--line); display: grid; gap: 10px; }
+.lim-t { display: flex; align-items: baseline; gap: 8px; font-size: 12px; }
+.lim-t span { flex: 1; color: var(--fg2); }
+.lim-t b { font-weight: 500; }
+.lim-t em { font-style: normal; color: var(--fg2); }
+.lim-bar { margin-top: 5px; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.lim-bar i { display: block; height: 100%; background: var(--fg2); border-radius: 2px; }
+.lim-bar i.hot { background: var(--warn); }
+@keyframes pulse { 50% { opacity: 0.45; } }
+/* Back to the parent session (inside a helper's own session). */
+.back { display: flex; align-items: center; gap: 4px; height: 32px; padding: 0 8px 0 4px; border-radius: 6px; color: var(--fg2); white-space: nowrap; flex: none; min-width: 0; max-width: 60%; margin: 0 0 0 calc(-1 * var(--space-1)); }
+.back span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.back:hover { color: var(--fg); background: var(--hover); }
+.back svg { width: 16px; height: 16px; transform: rotate(180deg); }
+.back[hidden] { display: none; }

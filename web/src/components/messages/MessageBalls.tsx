@@ -1,4 +1,4 @@
-// Your prompts as balls in the agents list: one blue ball per prompt you sent that is still being worked on (never
+// Your prompts as balls in the agents list: one ball (--working orange, or the agent's mark colour) per prompt you sent that is still being worked on (never
 // one per step: an agent's own subtasks belong to the prompt), stacked like avatars in the row of whoever holds it,
 // three at most then "+n". A new message first shows as your chat bubble, fixed at the bottom-right corner of the
 // window whatever is scrolled or open, and stays long enough to read (READ_MS: the one deliberate hold). Then it
@@ -6,7 +6,7 @@
 // then. The moment a prompt is routed, its ball leaves that stack and a traveller (a dot with a short trail) rides the
 // tree's own line: out of the row's logo, down the trunk, round the elbow into the helper's row, where the ball joins
 // that stack. Several routes: one traveller each down the same trunk, peeling off at its own row. A ball goes the
-// moment the prompt is answered, or for a routed one when that helper finishes it. A row flashes blue briefly when a
+// moment the prompt is answered, or for a routed one when that helper finishes it. A row flashes --working orange briefly when a
 // ball arrives. Hover or focus a ball to read its prompt.
 // The balls are a picture of the data: each refresh says where every ball should be, and motion only bridges the
 // change. A route that lands while the bubble is in the air takes the ball from where the bubble is.
@@ -68,7 +68,7 @@ const keyOf = (s: Sent) => s.sessionId + ':' + s.ask.at
 const rowEl = (id: string) => document.querySelector<HTMLElement>(`#agents [data-run="${CSS.escape(id)}"]`)
 const centre = (el: Element) => { const r = el.getBoundingClientRect(); return r.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null }
 
-// The row flashes blue from its left edge when a ball arrives. A second arrival starts it again.
+// The row flashes --working orange from its left edge when a ball arrives. A second arrival starts it again.
 function flash(row: HTMLElement | null) {
   if (!row?.isConnected) return
   row.querySelector(':scope > .mf-flash')?.remove()
@@ -172,7 +172,10 @@ function linePath(from: HTMLElement, to: HTMLElement): { d: string; len: number 
   // line straight down to the helper's mark (its ball slot), not round the elbows into an avatar.
   const onMap = to.classList.contains('map') && to.classList.contains('sub')
   const mark = (r: HTMLElement) => r.classList.contains('sub') ? r.querySelector(':scope > .balls') : null
-  const pts = (onMap ? [from, to] : chain).map(r => centre((onMap && mark(r)) || r.querySelector(':scope > .lead .logo') || r))
+  // The trunk drops out of the bottom of the session's icon (#68), so the traveller sets off from there.
+  const pts = onMap
+    ? (() => { const m = centre(mark(to) ?? to), top = (from.querySelector(':scope > .lead .logo') ?? from).getBoundingClientRect().bottom; return m && [{ x: m.x, y: top }, m] })() ?? [null]
+    : chain.map(r => centre(r.querySelector(':scope > .lead .logo') ?? r))
   if (pts.some(p => !p)) return null
   const P = pts.map(p => ({ x: p!.x - o.left, y: p!.y - o.top }))
   let d = `M${P[0].x.toFixed(1)} ${P[0].y.toFixed(1)}`, len = 0

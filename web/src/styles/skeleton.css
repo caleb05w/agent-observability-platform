@@ -5,7 +5,7 @@
 .sk.w6 { width: 6%; } .sk.w8 { width: 8%; } .sk.w15 { width: 15%; } .sk.w20 { width: 20%; } .sk.w25 { width: 25%; }
 .sk.w30 { width: 30%; } .sk.w35 { width: 35%; } .sk.w40 { width: 40%; } .sk.w45 { width: 45%; }
 .sk-head { margin-top: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-.sk-row { display: flex; align-items: center; gap: 12px; height: 36px; }
+.sk-row { display: flex; align-items: center; gap: 12px; height: var(--row-h); }
 .sk-sp { flex: 1; }
 @keyframes sk { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
 @media (prefers-reduced-motion: reduce) { .sk { animation: none; } }

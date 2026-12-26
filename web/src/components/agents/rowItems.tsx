@@ -5,13 +5,15 @@ import { deck } from '../../data/store'
 import { Logo, ModelName, Name, Marks } from '../common'
 import { AgentCard, type CardProps } from '../card/AgentCard'
 import { useLayoutEffect, useRef } from 'react'
-import { EASE, Fold } from '../motion'
+import { EASE, Fold, Rows } from '../motion'
+import { ProjectIcon } from '../ProjectIcon'
 import { Count, Prog, RowAction, RowShell, SPIN_FRAC, StepRing, TitleNote } from './RowParts'
-import { Gut, STEP, TrunkOn } from './Gut'
+import { Gut, TrunkOn } from './Gut'
+import { AV, STEP } from '../../lib/size'
 import { hover } from './hover'
 import { Ring } from '../Ring'
 import { usd, tok, clock } from '../../lib/format'
-import { isMainRow, isQueued, lastActivity, roleOf } from '../../lib/agents'
+import { isMainRow, isQueued, lastActivity, roleOf, workingOn } from '../../lib/agents'
 import type { Model, Visible } from '../../lib/tree'
 import type { Chat, Run } from '../../lib/types'
 
@@ -22,23 +24,50 @@ const costOf = (r: Run) => r.costKnown === false ? '—' : usd(r.usd ?? 0)
 // Every row's card, by row id, with the list it sits in (a hover card shows inside that list).
 export const cards = new Map<string, CardProps & { list: string }>()
 
-// A card pinned under its row, in place: it pushes the rows below down (board #53). In the map it sits in from the
-// line (its avatar on the helpers' avatar column), and the block's line carries on past it when rows follow.
+// A row's details, pinned under it in place: a nested section on the list's own surface, not a floating card (board
+// #71). It pushes the rows below down (#53). Its content starts on the row's name column (measured, so it follows the
+// row at every width and depth) and ends on the row's cost column. In the map the block's line carries on past it.
 function Pinned({ p, inset, trunk }: { p: CardProps; inset: number; trunk: boolean }) {
-  // The card grows open from its row, once, when it is pinned (#55).
   const ref = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) ref.current?.querySelector(':scope > .card')?.animate([{ opacity: 0, transform: 'translateY(-4px) scale(0.98)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: `cubic-bezier(${EASE.join(',')})` })
+    const slot = ref.current
+    const row = slot?.parentElement?.previousElementSibling?.querySelector<HTMLElement>(':scope > .row')
+    if (!slot || !row) return
+    const place = () => {
+      const mid = row.querySelector('.mid'), first = mid?.firstElementChild
+      const name = first?.matches('.mdl.col') ? first.nextElementSibling : first
+      const cost = row.querySelector('.c-usd')
+      if (!name || !cost) return
+      const box = slot.getBoundingClientRect()
+      slot.style.paddingLeft = Math.round(name.getBoundingClientRect().left - box.left) + 'px'
+      slot.style.paddingRight = Math.round(box.right - cost.getBoundingClientRect().right) + 'px'
+    }
+    place()
+    const ro = new ResizeObserver(place)
+    ro.observe(row)
+    return () => ro.disconnect()
   }, [])
-  return <div ref={ref} className="pin-slot" style={{ paddingLeft: inset }}>{trunk && <TrunkOn />}<AgentCard {...p} /></div>
+  // The section opens from its row, once, when it is pinned (#55).
+  useLayoutEffect(() => {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) ref.current?.querySelector(':scope > .card')?.animate([{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: `cubic-bezier(${EASE.join(',')})` })
+  }, [])
+  return <div ref={ref} className="pin-slot" style={{ paddingLeft: inset }}>{trunk && <TrunkOn />}<AgentCard {...p} nested /></div>
 }
 
 // The card's left edge in the map: on the helpers' avatar column, 12px out (the card's own padding).
-export const MAP_INSET = 8 + STEP - 12
+export const MAP_INSET = AV + STEP - 12
 
-// The live tree as the agent map: each orchestrator, then every helper under it on its own row (board #43).
-export function liveRowItems({ m, v, isAll, now, mainUsd, earlierFor }: {
+// A session's mark in its box header: its project icon on a small dark tile (board #68); with no icon, its avatar.
+const SessionTile = ({ id, fallback }: { id?: string; fallback: React.ReactNode }) =>
+  <ProjectIcon id={id} fallback={fallback} wrap="logo stile" />
+
+// The live tree as the agent map: each orchestrator, then every helper under it on its own row (board #43). Each
+// session (each block) is its own bordered box, its orchestrator row the box header (board #68).
+// One session's own extra rows go in its box, below its helpers (#68): the background helper on the trunk like any
+// helper, then the "Earlier agents" fold.
+export function liveRowItems({ m, v, isAll, now, mainUsd, earlierFor, triage, earlier, earlierOpen }: {
   m: Model; v: Visible; isAll: boolean; now: number; mainUsd: number; earlierFor: (sessionId: string) => React.ReactNode
+  triage?: Run; earlier?: React.ReactNode; earlierOpen?: boolean
 }): JSX.Element[] {
   const t0 = Math.min(now - 1000, ...m.tree.map(r => r.startedAt ?? now))
   // All sessions: an orchestrator's "(N)" counts its agents still working (its finished ones are inside it).
@@ -60,32 +89,60 @@ export function liveRowItems({ m, v, isAll, now, mainUsd, earlierFor }: {
   // An orchestrator lit (hovered, or pinned) lights its whole tree: every helper row in its block (board #56).
   const litId = seq.find(x => deck.detailOpen(x.r.id))?.r.id ?? hv.id
   const wholeTree = !!litBlk && litId === litBlk
-  const items: JSX.Element[] = []
+  // The box the extra rows join: the main conversation's, else the first.
+  const tailBlk = seq.find(x => x.depth === 0 && isMainRow(x.r))?.blk ?? seq[0]?.blk
+  const boxes = new Map<string, JSX.Element[]>()
   seq.forEach(({ r, depth, blk, kids }, i) => {
+    const items = boxes.get(blk) ?? boxes.set(blk, []).get(blk)!
     const working = r.now !== 'done'
     const segs = (r.segments ?? []).filter(s => s.end > s.start)
     const end = working ? now : Math.max(r.startedAt ?? t0, Number(r.endedAt) || 0, ...segs.map(s => s.end))
     const sel = deck.detailOpen(r.id)
     const cnt = isAll && isMainRow(r) ? busy(r) : v.below.get(r.id)!
     const sub = depth > 0
-    const blockGoesOn = seq[i + 1]?.blk === blk
+    const wk = sub ? '' : workingOn(r) // what an orchestrator is on, after its name (#81)
+    // The line runs on past the last helper to the background helper, or (open) down to the earlier agents.
+    const lineOn = !!triage || (!!earlier && !!earlierOpen)
+    const blockGoesOn = seq[i + 1]?.blk === blk || (lineOn && blk === tailBlk)
     const cls = 'row map' + (working ? ' working' : ' done') + (isQueued(r) ? ' queued' : '') + (sub ? ' sub' : ' orch') +
       (kids ? ' parent open' : '') + (sel ? ' sel' : '') + (sel || (!selBlk && hv.id === r.id) || (wholeTree && blk === litBlk) ? ' hov' : '') + (blk === litBlk ? ' blk-on' : '')
     const p: CardProps = { r, end, after: isAll && isMainRow(r) ? earlierFor(String(r.sessionOf)) : undefined }
     cards.set(r.id, { ...p, list: 'agents' })
-    const color = roleOf(r)?.c ?? 'var(--fg3)'
+    const color = roleOf(r)?.c ?? (working ? 'var(--working)' : 'var(--fg3)') // no role: orange while working (#62)
     items.push(<Fold key={r.id} slide><RowShell id={r.id} className={cls} sel={sel} blk={blk} inset={MAP_INSET} mark={sub ? color : undefined}
       gut={<Gut depth={depth} down={kids > 0} last={!blockGoesOn} working={working} color={color} />}
-      lead={<div className="lead">{Array.from({ length: depth }, (_, k) => <span key={k} className="g" />)}<Logo r={r} role iconOf={r.type === 'project' ? m.kids.get(r.id)?.find(k => k.sessionOf)?.sessionOf : undefined} /></div>}
+      // The session row's tile sits in the gutter on the trunk: the root the block's line drops out of (#68).
+      lead={<div className="lead">{Array.from({ length: depth }, (_, k) => <span key={k} className="g" />)}{sub
+        ? <Logo r={r} role />
+        : <SessionTile id={r.type === 'project' ? m.kids.get(r.id)?.find(k => k.sessionOf)?.sessionOf : r.sessionOf ?? deck.snap?.sessionId} fallback={<Logo r={r} role />} />}</div>}
       mid={<>
-        {r.type === 'project' ? null : <ModelName model={r.model} col />}<TitleNote r={r} note="" />{cnt ? <Count n={r.type === 'project' ? kids : cnt} /> : null}<StepRing r={r} /><Marks r={r} />
+        {r.type === 'project' ? null : <ModelName model={r.model} col />}<TitleNote r={r} note="" />{cnt ? <Count n={r.type === 'project' ? kids : cnt} /> : null}{wk ? <span className="orch-now">{wk}</span> : null}<StepRing r={r} /><Marks r={r} />
         {!isMainRow(r) && r.type !== 'project' && !working ? <RowAction r={r} /> : null}
       </>}
       tokens={r.type === 'delegated' && !r.tokens ? '—' : tok(r.tokens ?? 0)}
       cost={r.id === 'main' ? usd(mainUsd) : costOf(r)} /></Fold>)
     if (sel) items.push(<Fold key={detailKey(r.id)}><Pinned p={p} inset={MAP_INSET} trunk={blockGoesOn} /></Fold>)
   })
-  return items
+  if (tailBlk) {
+    const tail = boxes.get(tailBlk)!
+    if (triage) {
+      const r = triage, sel = deck.detailOpen(r.id), working = !!r.doing
+      const named: Run = { ...r, label: 'Background helper', short: 'Background helper' }
+      const p: CardProps = { r: named, end: working ? now : lastActivity(r) }
+      cards.set(r.id, { ...p, list: 'agents' })
+      const cls = 'row map sub triage' + (working ? ' working' : ' done') + (sel ? ' sel' : '') +
+        (sel || (!selBlk && hv.id === r.id) || (wholeTree && tailBlk === litBlk) ? ' hov' : '') + (tailBlk === litBlk ? ' blk-on' : '')
+      tail.push(<Fold key={r.id} slide><RowShell id={r.id} className={cls} sel={sel} blk={tailBlk} inset={MAP_INSET} mark={working ? 'var(--working)' : undefined}
+        gut={<Gut depth={1} down={false} last={!(earlier && earlierOpen)} working={working} color={working ? 'var(--working)' : 'var(--fg3)'} />}
+        lead={<div className="lead"><span className="g" /><Logo r={r} role /></div>}
+        mid={<><ModelName model={r.model} col /><TitleNote r={named} note="" />
+          {working ? <span className="rx spin"><Ring className="pr" frac={SPIN_FRAC} hideEmpty /></span> : null}</>}
+        tokens={tok(r.tokens ?? 0)} cost={costOf(r)} /></Fold>)
+      if (sel) tail.push(<Fold key={detailKey(r.id)}><Pinned p={p} inset={MAP_INSET} trunk={false} /></Fold>)
+    }
+    if (earlier) tail.push(<Fold key="earlier"><div className={'sbox-more' + (earlierOpen ? ' on' : '')}>{earlier}</div></Fold>)
+  }
+  return [...boxes].map(([blk, items]) => <Fold key={'box:' + blk}><div className="sbox"><Rows>{items}</Rows></div></Fold>)
 }
 
 // The background helper: openable like any agent (its card lists the jobs it has done).
@@ -104,19 +161,21 @@ export function triageRowItems(r: Run, now: number): JSX.Element[] {
 }
 
 // Earlier agents: finished rows (grey text), each with its card.
-export function earlierRowItems(list: Run[], listName = 'hist'): JSX.Element[] {
+// In a session's box (inset set) each one also gets the map's line and mark, greyed out (#68).
+export function earlierRowItems(list: Run[], listName = 'hist', inset = 0): JSX.Element[] {
   const out: JSX.Element[] = []
-  for (const h0 of list) {
+  list.forEach((h0, i) => {
     const h: Run = { ...h0, now: 'done', past: !h0.live }
     const sel = deck.detailOpen(h.id)
     const p: CardProps = { r: h, end: h.endedAt ?? h.startedAt! }
     cards.set(h.id, { ...p, list: listName })
-    out.push(<Fold key={h.id} slide><RowShell id={h.id} className={'row done past' + (sel ? ' sel' : '')} sel={sel}
-      lead={plainLead(h)}
+    out.push(<Fold key={h.id} slide><RowShell id={h.id} className={'row done past' + (sel ? ' sel' : '')} sel={sel} inset={inset || undefined}
+      gut={inset ? <Gut depth={1} down={false} last={i === list.length - 1} working={false} color="var(--fg3)" dead /> : undefined}
+      lead={inset ? <div className="lead"><span className="g" /><Logo r={h} role /></div> : plainLead(h)}
       mid={<><ModelName model={h.model} col /><Name r={h} /><Prog r={h} /><Marks r={h} /><span className="kids">{clock(h.startedAt!)}</span></>}
       tokens={h.tokens ? tok(h.tokens) : '—'} cost={costOf(h)} /></Fold>)
-    if (sel) out.push(<Fold key={detailKey(h.id)}><Pinned p={p} inset={0} trunk={false} /></Fold>)
-  }
+    if (sel) out.push(<Fold key={detailKey(h.id)}><Pinned p={p} inset={inset} trunk={false} /></Fold>)
+  })
   return out
 }
 

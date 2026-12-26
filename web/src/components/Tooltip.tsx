@@ -4,7 +4,7 @@
 // A card opens from an element with data-card="<name>" (its HTML comes from setCard) on hover, click/tap or keyboard
 // focus. A card may hold choices: elements with data-action="…" (tabindex 0) run the card's onAction on click,
 // Enter or Space; Tab from the trigger moves into them.
-// Tips sit above their anchor, or below when there is no room; cards open below. Nothing leaves the window.
+// Tips sit above their anchor, or below when there is no room; cards open below (or above, data-card-place="up"). Nothing leaves the window.
 // Kept imperative on purpose: it follows the mouse and must not re-render the app.
 import { useEffect, useRef } from 'react'
 import { escapeHtml as esc } from '../lib/format'
@@ -65,6 +65,7 @@ function showTip(el: Element | null, x = mouse.x) {
 }
 // A card opens under its trigger and stays while the pointer is on the trigger or the card, so it can be scrolled.
 // The cost card lines up with its stat box's left edge; a trigger with data-card-align="end" lines up its right edge.
+// A trigger with data-card-place="up" (the bottom bar's Plan) opens its card above it.
 function drawCard() {
   const s = cardEl
   if (!tip || !s || !s.isConnected) return hideTip()
@@ -77,11 +78,12 @@ function drawCard() {
   if (focused) tip.querySelector<HTMLElement>(`[data-action="${CSS.escape(focused)}"]`)?.focus()
   redrawing = false
   unhide()
-  const r = (s.closest('.stat') ?? s).getBoundingClientRect(), top = r.bottom + GAP
-  tip.style.maxHeight = Math.max(CARD_MIN_HEIGHT, innerHeight - top - EDGE) + 'px'
+  const r = (s.closest('.stat') ?? s).getBoundingClientRect()
+  const up = s.dataset.cardPlace === 'up', top = r.bottom + GAP
+  tip.style.maxHeight = Math.max(CARD_MIN_HEIGHT, up ? r.top - GAP - EDGE : innerHeight - top - EDGE) + 'px'
   const left = s.dataset.cardAlign === 'end' ? r.right - tip.offsetWidth : r.left + 12
   tip.style.left = Math.max(EDGE, Math.min(innerWidth - tip.offsetWidth - EDGE, left)) + 'px'
-  tip.style.top = top + 'px'
+  tip.style.top = (up ? Math.max(EDGE, r.top - GAP - tip.offsetHeight) : top) + 'px'
 }
 function showCard(trigger: HTMLElement | null) { clearTimeout(cardTimer); cardTimer = 0; cardOn = true; if (trigger) cardEl = trigger; drawCard() }
 function hover(el: Element | null) {

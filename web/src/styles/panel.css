@@ -1,0 +1,56 @@
+/* Section panels (components/Section.tsx; board #72, #73), in the Vercel manner: on the grey page each section is one
+   white card panel with a light border and --card-r corners; its title sits above it as a plain label with a leading
+   chevron (› closed, ⌄ open) that collapses the panel. Rows inside sit --space-3 in from the panel edge; hairlines
+   (--line) only between top-level rows, never between helpers. A section's "+N more" is the panel's last row. */
+.sec-t { display: inline-flex; align-items: center; gap: var(--space-1); max-width: 100%; height: 28px; margin-left: calc(-1 * var(--space-1));
+  padding: 0 var(--space-2) 0 0; border-radius: 6px; color: var(--fg); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sec-t:hover { background: var(--hover); }
+.sec-cv { width: 20px; height: 20px; flex: none; display: grid; place-items: center; color: var(--fg3); }
+.sec-cv svg { width: 16px; height: 16px; }
+.sec-t:hover .sec-cv { color: var(--fg); }
+.panel { position: relative; border: 1px solid var(--card-line); border-radius: var(--card-r); background: var(--bg); }
+/* Lists inside a panel run edge to edge; panels without a floating card clip their rows' hover to the corners. */
+.panel > .rows, .panel > #servers, .panel > #mem-agents { margin: 0; }
+.panel:not(:has(> .rows)) { overflow: hidden; }
+.panel > .empty { padding: var(--space-3); }
+/* Rows that sit on the panel edge round with it, so a hover fill never pokes past the corners. */
+.panel > .rows > .fold:first-child > :is(.row, .sbox) { border-top-left-radius: calc(var(--card-r) - 1px); border-top-right-radius: calc(var(--card-r) - 1px); }
+.panel:not(:has(> .hist-h:not([hidden]))) > .rows > .fold:last-child > :is(.row, .sbox, .pin-slot) { border-bottom-left-radius: calc(var(--card-r) - 1px); border-bottom-right-radius: calc(var(--card-r) - 1px); }
+/* The "+N more" fold line as the panel's last row: a --card-line hairline on top, chevron on the avatar column, the
+   label right after it (#32, #80; "Earlier agents" in sbox.css matches it). */
+.panel > .hist-h { width: 100%; height: 40px; margin: 0; padding-inline: var(--space-3); border-radius: 0 0 calc(var(--card-r) - 1px) calc(var(--card-r) - 1px); border-top: 1px solid var(--card-line); }
+.panel > .hist-h:hover { background: var(--hover-solid); }
+
+/* Session orchestrators / Agents: each orchestrator and its helpers is one block, no box of its own; a hairline only
+   between orchestrators. The orchestrator row is plain (no header shade): its name dark, its ring and cost on the
+   shared columns. */
+.panel #agents .sbox { margin: 0; border: 0; border-radius: 0; }
+.panel #agents > .fold + .fold > .sbox { border-top: 1px solid var(--line); }
+.panel #agents .sbox .row.map.orch { background: transparent; --cut: var(--bg); box-shadow: none; }
+.panel #agents .sbox .row.map.orch:hover, .panel #agents .sbox .row.map.orch.sel { background: var(--hover-solid); --cut: var(--hover-solid); }
+.panel #agents .sbox .row.map.orch .mid .name { color: var(--fg); font-weight: 500; }
+.panel #agents > .fold:first-child > .sbox > .fold:first-child > .row { border-radius: calc(var(--card-r) - 1px) calc(var(--card-r) - 1px) 0 0; }
+.panel #agents > .fold:last-child > .sbox > .fold:last-child > :is(.row, .pin-slot, .sbox-more), .panel #agents > .fold:last-child > .sbox > .fold:last-child .sbox-more .hist-h:last-child { border-radius: 0 0 calc(var(--card-r) - 1px) calc(var(--card-r) - 1px); }
+
+/* Flat lists (Previous orchestrators, MCP servers, Project memory, Tasks, Rules learned, Saved helpers): rows
+   --space-3 in from the panel edge, a hairline between them. */
+.panel #chats > .fold > .row { padding-inline: var(--space-3); border-radius: 0; }
+.panel #chats > .fold + .fold > .row { border-top: 1px solid var(--line); }
+.panel #servers > .fold > :is(.srv, .srv-more) { padding-inline: var(--space-3); }
+.panel #servers > .fold + .fold > .srv:not(.tool) { border-top: 1px solid var(--line); }
+.panel #servers .srv-more .hist-h { margin-left: 0; }
+.panel #mem-agents > .fold > .mem { margin: 0; padding-inline: var(--space-3); border-radius: 0; }
+.panel #mem-agents > .fold + .fold > .mem { border-top: 1px solid var(--line); }
+.panel .mem-det { padding-inline: calc(var(--space-3) + 28px) var(--space-3); }
+.panel > .req-list { margin: 0; }
+.panel > .req-list .req { padding-inline: var(--space-3); }
+.panel > .req-list + .req-list > .fold:first-child > .req { border-top: 1px solid var(--line); }
+.panel .lessons { margin: 0; }
+.panel .lessons li { padding-inline: var(--space-3); }
+.panel .lessons li + li, .panel .lessons + .fold .lessons.rest > li:first-child { border-top: 1px solid var(--line); }
+.panel .hlp { padding-inline: var(--space-3); }
+.panel .hlp:last-child { border-bottom: 0; }
+/* Rules learned: its own titled panel under Project memory's. */
+.mem-rules { margin-top: var(--space-8); }
+/* Column labels (MCP servers) end on the panel rows' figures, --space-3 in from the panel edge. */
+.head:has(> span) { padding-right: calc(var(--space-3) + 1px); }

@@ -72,9 +72,12 @@ export function iconForRoot(root) {
   return file
 }
 
+// All sessions ("all") shows the agent-guide project's icon (board #67). DECK_ALL_ICON_DIR points it at another folder.
+const allRoot = () => process.env.DECK_ALL_ICON_DIR || join(homedir(), 'Documents', 'github', 'agent-guide')
+
 // The icon to serve for a session: { body, type }, or null.
 export function sessionIcon(sessionId) {
-  const root = projectRoot(sessionCwd(sessionId))
+  const root = sessionId === 'all' ? allRoot() : projectRoot(sessionCwd(sessionId))
   const file = iconForRoot(root)
   if (!file || !insideImage(root, file)) return null
   try { return { body: readFileSync(file), type: TYPES[extname(file).toLowerCase()] } } catch { return null }

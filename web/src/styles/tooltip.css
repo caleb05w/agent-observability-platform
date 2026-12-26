@@ -13,7 +13,7 @@
 #tip:not(.card) span { white-space: normal; }
 #tip:not(.card) { flex-wrap: wrap; max-height: 40vh; overflow: hidden; }
 #tip.long { flex-direction: column; align-items: flex-start; gap: 2px; }
-/* Cards in the tooltip box (the usage card; its own lines are in topbar.css). */
+/* Cards in the tooltip box (the usage card; its own lines are in header.css). */
 #tip.card, #tip.card[hidden] { display: block; }
 #tip.card { white-space: normal; width: min(380px, calc(100vw - 16px)); max-width: none; padding: 10px 12px; pointer-events: auto; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
 #tip.card h4 { margin: 10px 0 4px; font-size: 11px; font-weight: 500; color: var(--tip-fg2); text-transform: uppercase; letter-spacing: 0.04em; }

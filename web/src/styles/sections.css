@@ -1,11 +1,11 @@
 /* Section heads and column widths shared by Agents, MCP servers and Project memory. */
-.sec { margin-top: 28px; }
-#body > .fold:first-child > .sec { margin-top: 12px; }
+.sec { margin-top: var(--space-10); }
+#body > .fold:first-child > .sec { margin-top: var(--space-4); }
 .head {
-  display: flex; align-items: center; height: 32px; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; height: 28px; margin-bottom: var(--space-2);
   color: var(--fg2); font-size: 12px;
 }
-.head h2 { margin: 0; flex: 1; min-width: 0; font-size: 13px; font-weight: 500; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.head h2 { margin: 0; flex: 1; min-width: 0; font-size: 13px; font-weight: 500; color: var(--fg); white-space: nowrap; overflow: hidden; }
 .head h2 em { font-style: normal; font-weight: 400; color: var(--fg2); margin-left: 6px; }
 .head span { text-align: right; }
 .empty { color: var(--fg2); padding: 10px 0; }

@@ -227,3 +227,24 @@ export function usageWindow(ms, only = null) {
   if (windowCache.size > WINDOW_CACHE_SIZE) windowCache.delete(windowCache.keys().next().value)
   return res
 }
+
+// Spend per clock hour for the page's usage graph (board #74, #82), oldest first, the last one the hour now under way.
+// It takes the same hours and the same replies as usageWindow, so the hours add up to the header's Tokens and Cost
+// for that window. `ms`: how far back; `only`: limit to these session ids.
+export function usageHours(ms, only = null) {
+  catchUp()
+  const now = Date.now()
+  const from = now - ms
+  const start = from - (from % HOUR)
+  const n = Math.floor((now - start) / HOUR) + 1
+  const usd = new Array(n).fill(0), tokens = new Array(n).fill(0)
+  for (const f of Object.values(files)) {
+    if (only && !only.has(f.s)) continue
+    for (const [h, models] of Object.entries(f.h)) {
+      const i = (Number(h) - start) / HOUR
+      if (i < 0 || i >= n) continue
+      for (const b of Object.values(models)) if (b[REPLIES]) { usd[i] += b[USD]; tokens[i] += b[TOKENS] }
+    }
+  }
+  return { start, hour: HOUR, usd, tokens }
+}

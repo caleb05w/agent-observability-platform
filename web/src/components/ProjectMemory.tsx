@@ -11,6 +11,7 @@ import { sessionName } from '../lib/sessions'
 import type { Model } from '../lib/tree'
 import type { MemAgent, MemEvent, Reaction } from '../lib/types'
 import { Appear, Fold, Rows } from './motion'
+import { SecHead, SecPanel } from './Section'
 
 const kindName: Record<string, string> = { main: 'Main chat', subagent: 'Subagent', delegated: 'T3 helper' }
 const signed = (n: number) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n)
@@ -93,7 +94,6 @@ export function ProjectMemory({ m, show }: { m: Model; show: boolean }) {
         <div className="kind">{[kindName[a.kind ?? ''], modelInfo(a.model).name].filter(Boolean).join(' · ')}</div>
         <div className="quote">{a.last?.quote ? <span>“{a.last.quote}”</span> : null}</div>
         <div className={'score ' + dir}><span>{dir === 'up' ? <Icon name="up" /> : dir === 'down' ? <Icon name="down" /> : null}{a.score > 0 ? '+' : ''}{a.score}</span></div>
-        <div className="c-dchev">{det ? <span className="dchev" aria-hidden="true"><Icon name="dchev" /></span> : null}</div>
       </div></Fold>,
     )
     if (sel) rows.push(<Fold key={'det:' + a.id}><div className="mem-det"><div className="md">{det}</div></div></Fold>)
@@ -112,13 +112,19 @@ export function ProjectMemory({ m, show }: { m: Model; show: boolean }) {
   const moreRules = !!deck.memMore.rules && lessons.length > MEM_TOP
   return <Appear>
     <section className="sec" id="sec-mem">
-      <div className="head"><h2>Project memory <em>{n ? plural(n, 'reaction', 'reactions') : ''}</em></h2><span className="c-score">Score</span><span className="c-dchev" /></div>
-      <div id="mem-agents"><Rows key={snap.sessionId}>{rows}</Rows></div>
-      {more('agents', memRows.length)}
-      <div className="mem-h" hidden={!mem.lessons.length}>Rules learned</div>
-      <ul className="lessons">{lessons.slice(0, MEM_TOP)}</ul>
-      <Appear>{moreRules && <ul className="lessons rest">{lessons.slice(MEM_TOP)}</ul>}</Appear>
-      {more('rules', mem.lessons.length)}
+      <SecHead k="memory" title="Project memory" count={n ? plural(n, 'reaction', 'reactions') : ''} />
+      <SecPanel k="memory">
+        <div id="mem-agents"><Rows key={snap.sessionId}>{rows}</Rows></div>
+        {more('agents', memRows.length)}
+      </SecPanel>
+      <Appear>{mem.lessons.length > 0 && <div className="mem-rules">
+        <SecHead k="rules" title="Rules learned" />
+        <SecPanel k="rules">
+          <ul className="lessons">{lessons.slice(0, MEM_TOP)}</ul>
+          <Appear>{moreRules && <ul className="lessons rest">{lessons.slice(MEM_TOP)}</ul>}</Appear>
+          {more('rules', mem.lessons.length)}
+        </SecPanel>
+      </div>}</Appear>
     </section>
   </Appear>
 }

@@ -1,3 +1,4 @@
+// The bottom bar's Settings: a gear (Central IconSettingsGear1, outlined; filled while the menu is open; board #79).
 // Show/hide sections, folder rows in All sessions, and the light/dark switch; a hairline between each kind. Remembered in localStorage.
 import { Fragment } from 'react'
 import { useDeck, PREF_GROUPS } from '../../data/store'
@@ -11,7 +12,7 @@ export function SettingsMenu() {
   const dark = isDark()
   return <>
     <button className="setb" id="setb" aria-haspopup="menu" aria-expanded={open} aria-label="Show or hide sections"
-      onClick={() => { deck.setMenu(false); deck.setCost(false); deck.setSettings(!open) }}><Icon name="settings" /></button>
+      onClick={() => { deck.setMenu(false); deck.setCost(false); deck.setSettings(!open) }}><Icon name={open ? 'settings_on' : 'settings'} /></button>
     <Pop open={open} className="menu smenu" role="menu">
       {PREF_GROUPS.map((group, i) => <Fragment key={i}>
         {group.map(([k, label]) => (

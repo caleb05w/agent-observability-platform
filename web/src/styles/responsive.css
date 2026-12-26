@@ -1,6 +1,6 @@
 /* Narrow-width rules (820/600/480/420/380) and reduced motion. Imported last so they win. */
 @media (max-width: 820px) {
-  .page { padding: 12px 16px 56px; }
+  .page { padding: 12px 16px calc(var(--foot-h) + var(--space-6)); }
   #mf-corner { right: 16px; }
   .mf { max-width: min(calc(100vw - 32px), 360px); }
   :root { --share-w: 96px; }
@@ -9,8 +9,6 @@
 }
 @media (max-width: 600px) {
   .menu .st-l { display: none; }
-  /* The top bar keeps one line: the words its neighbours already say give way ("N working" sits beside the switcher). */
-  #sw-usd, .wk .wk-x { display: none; }
   .srv .share { display: none; }
   .head .c-share { width: 40px; margin-left: 0; display: flex; justify-content: flex-end; }
   .c-calls { width: 56px; }
@@ -18,11 +16,10 @@
   .act.keep { padding: 0 5px; }
 }
 @media (max-width: 480px) {
-  #sw-usd { display: none; }
   /* Narrow: secondary words drop. */
   .act span { display: none; }
   .act { padding: 0 5px; }
-  .wk .wk-x, .menu .ofw { display: none; }
+  .menu .ofw { display: none; }
   .menu .num { min-width: 48px; }
   .back span { display: none; }
 }

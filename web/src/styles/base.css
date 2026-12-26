@@ -1,21 +1,32 @@
 /* Tokens (light/dark) and page-wide basics. */
 :root {
+  /* Surfaces (board #72), from design-harness tools/surfaces.py: the page is its "inset" grey, each section one card
+     panel. --bg is the card: every row, mark ring (--cut) and fill sits on a panel. */
+  --page: #f5f5f5;
   --bg: #ffffff;
   --panel: #ffffff;
   --hover: rgba(0, 0, 0, 0.04);
-  /* The hover fill as a solid colour, for rows whose marks cut the map's lines with their own background. */
-  --hover-solid: #f6f6f6;
+  /* The hover fill as a solid colour (the surface map's card hover), for rows whose marks cut the map's lines with their own background. */
+  --hover-solid: #f3f3f3;
   --line: #ebebeb;
   --line-strong: #dcdcdc;
+  --card-line: #e3e3e3; /* a panel's outer border: between the card and --line-strong, a step lighter (Caleb, "border colors seem a BIT dark") */
+  --card-r: 6px; /* a panel's corners */
   --fg: #171717;
   --fg2: #666666;
   --fg3: #767676;
-  --working: #1f6bff; /* blue = thinking: in-progress rings and marks, the flash on the row a message went to */
+  /* Spacing on a 4px scale (board #64). */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  --foot-h: 44px; /* the bottom bar's height (footer.css); the page keeps this much room under its last row */
+  --working: #f04d00; /* orange = working (board #62): in-progress rings, the active orchestrator's dot, the message traveller,
+     the Tasks "Working" status, a working helper's stroke when it has no role. A vivid red-orange, kept apart from
+     --a-building (burnt orange), --warn (amber) and the Claude avatar (soft coral); 3:1 on --bg in both themes. */
   --warn: #a86b00; /* amber: warnings and running-hot marks only, never "in progress" */
   --alert: #d93025;
   --task-ok: #5cc664;
   --task-fail: #ca383c;
   --bad: #d93036; /* thumbs down and falling scores, both themes */
+  --tile: #171717; /* the header's project icon tile (board #67): dark in both themes */
   --share-w: 160px;
   /* The model column fits the widest short name in full ("Sonnet 5.5" measures 64.7px at 13px), at every depth. */
   --mdl-w: 68px;
@@ -42,16 +53,19 @@
 :root { color-scheme: light; }
 :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #0e0f10;
+    --page: #0e0f10;
+    --bg: #121315;
     --panel: #17181a;
     --hover: rgba(255, 255, 255, 0.045);
-    --hover-solid: #191a1a;
+    --hover-solid: #1e1f20;
+    --tile: #1f2023;
     --line: #232528;
     --line-strong: #303236;
+    --card-line: #26282b;
     --fg: #f7f8f8;
     --fg2: #a8adb5;
     --fg3: #80848b;
-    --working: #4d8dff;
+    --working: #ff6a2b;
     --warn: #f2c94c;
     --alert: #ff6b63;
     --task-ok: #5cc664;
@@ -72,10 +86,10 @@
     --menu-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 0 1px #2a2c30;
 }
 * { box-sizing: border-box; }
-html { background: var(--bg); }
+html { background: var(--page); }
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--page);
   color: var(--fg);
   font: 400 13px/20px var(--sans);
   -webkit-font-smoothing: antialiased;
@@ -87,7 +101,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 svg { display: block; flex: none; }
 .num { font-family: var(--sans); font-size: 12px; font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; white-space: nowrap; }
 
-.page { max-width: 944px; margin: 0 auto; padding: 14px 24px 72px; }
+.page { max-width: 944px; margin: 0 auto; padding: 14px 24px calc(var(--foot-h) + var(--space-8)); }
 
 /* Motion (see components/motion.tsx). Skeleton and content swap inside .stage; the one leaving is lifted out of the flow while it fades. */
 .stage { position: relative; }
