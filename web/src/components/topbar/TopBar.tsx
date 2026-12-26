@@ -10,6 +10,7 @@ import { SessionLimit, UsageRings } from './Limits'
 import { SettingsMenu } from './SettingsMenu'
 import { NowDots } from './NowDots'
 import { CostButton } from './CostButton'
+import { ProjectIcon } from '../ProjectIcon'
 
 // A session is Working (something is running), Idle (open, waiting on you) or Closed: [dot class, word].
 const stateOf = (s?: Session | null): [string, string] => !s ? ['idle', ''] : !s.isLive ? ['idle', 'Closed'] : (s.working ?? 0) > 0 ? ['working', 'Working'] : ['live', 'Idle']
@@ -52,7 +53,7 @@ export function TopBar() {
       </button>
       <button ref={sw} className="switch" aria-haspopup="menu" aria-expanded={deck.menuOpen}
         onClick={() => { if (sessions.length) { deck.setSettings(false); deck.setCost(false); deck.setMenu(!deck.menuOpen) } }}>
-        <span className={'dot ' + stateOf(curSess)[0]} />
+        <ProjectIcon id={curSess?.id} fallback={<span className={'dot ' + stateOf(curSess)[0]} />} />
         <span className="name">{name}</span>
         <span className="num" id="sw-usd">{snap ? stateOf(curSess)[1] : ''}</span>
         <span className="grab">{sessions.length ? <Icon name="grabber" /> : null}</span>
@@ -62,7 +63,7 @@ export function TopBar() {
         <Rows>{sessions.filter(s => !s.parentId || s.id === snap?.sessionId).map(s => (
           <Fold key={s.id}><div className="mrow">
             <button role="menuitem" data-sid={s.id} onClick={() => deck.choose(s.id)}>
-              <span className={'dot ' + stateOf(s)[0]} />
+              <ProjectIcon id={s.id} fallback={<span className={'dot ' + stateOf(s)[0]} />} />
               <span className="name">{nameOf(s)}</span><span className="st-l">{stateOf(s)[1]}</span>
               <span className="num">{weekOf(s) ? <>{weekOf(s)}<span className="ofw"> of week</span></> : '—'}</span>
               <span className="tick">{s.id === snap?.sessionId ? <Icon name="check" /> : null}</span>

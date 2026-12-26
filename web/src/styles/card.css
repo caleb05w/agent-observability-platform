@@ -1,29 +1,18 @@
-/* An agent's card (components/card/AgentCard.tsx; board #51–#54): one flat panel, no folds. It floats under the
-   hovered row, or opens in place under a pinned row. Header (avatar, title, "<model> · started <time>", Close), then
-   a body indented to the title: the request and its step, the activity rows, the facts in two columns, the quiet
-   links. Lines are 24px; hairlines separate the blocks. Text is 13px, or 12px grey for labels and figures. */
-.card { position: relative; padding: 12px; border-radius: 8px; background: var(--panel); box-shadow: var(--menu-shadow); cursor: default; text-align: left; }
+/* An agent's card (components/card/AgentCard.tsx; board #51–#54, #57, #58): one flat panel. It floats under the
+   hovered row, or opens in place under a pinned row. No header and no Close (the row above already names the agent):
+   it starts with what the agent is doing now and "started <time>" in grey, then the activity rows, then one
+   "More details" fold holding the facts and the quiet links. Lines are 24px; hairlines separate the blocks. */
+.card { position: relative; padding: 8px 12px 12px; border-radius: 8px; background: var(--panel); box-shadow: var(--menu-shadow); cursor: default; text-align: left; }
 .card-float { position: absolute; z-index: 5; right: 8px; }
-.card-h { display: flex; align-items: flex-start; gap: 8px; }
-.card-h > .logo { margin-top: 1px; }
-.card-tt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.card-name { color: var(--fg2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.card-name .aw { color: var(--fg); }
-.card-name .desc { color: var(--fg2); }
-.card-name.main { color: var(--fg); font-weight: 500; }
-.card-sub { font-size: 12px; line-height: 16px; color: var(--fg3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.card-close { flex: none; height: 24px; padding: 0 8px; border-radius: 6px; font-size: 12px; line-height: 24px; color: var(--fg2); box-shadow: inset 0 0 0 1px var(--line-strong); }
-.card-close:hover { color: var(--fg); background: var(--hover); }
-.card-b { margin-left: 26px; }
-.card-b > * + * { margin-top: 0; }
-.card-b > :not(:first-child):is(.d-time, .card-facts, .orch) { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line); }
-.card-req { margin-top: 8px; }
-.card-req p { margin: 0; overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+.card > :is(.d-time, .orch) { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+.card-req p { margin: 0; line-height: 24px; overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 .card-q { color: var(--fg); }
 .card-step { color: var(--fg2); }
 .card-step b { font-weight: 500; }
 .card-step code { font-family: var(--mono); font-size: 12px; }
-.card-b > .d-time:first-child, .card-b > .card-facts:first-child { margin-top: 12px; }
+.card-sub { display: block; font-size: 12px; line-height: 16px; color: var(--fg3); }
+.card-more { width: calc(100% + 16px); margin: 8px -8px 0; }
+.card-extra .card-facts { margin-top: 4px; }
 /* Activity rows: icon and name, a thin bar on the agent's own time axis, time, tokens (the lanes' colours and icons). */
 .d-time { display: grid; grid-template-columns: 116px minmax(0, 1fr) minmax(48px, max-content) minmax(40px, max-content); column-gap: 12px; align-items: center; font-size: 12px; }
 .d-time .lane { display: contents; }

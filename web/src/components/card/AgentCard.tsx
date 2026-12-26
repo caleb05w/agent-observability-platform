@@ -1,29 +1,29 @@
-// An agent's details as one flat card (board #51): avatar, title and "<model> · started <time>", Close; the current
-// request with the step it is on (or, finished, what it handed back); its activity rows; the facts in two columns;
-// then quiet links to its past requests and its prompt, and Remove for a helper that can be removed (#11).
+// An agent's details as one flat card (board #51, #57, #58). It does not repeat its row (no avatar, title, model or
+// Close): it starts with what the agent is doing now (your request, the step it is on, or what it handed back) and
+// "started <time>" in grey; then its activity rows; then one "More details" fold (closed) holding the facts in two
+// columns, the quiet links to its past requests and prompt, and Remove for a helper that can be removed (#11).
 // An orchestrator's card also holds its project's routes (#15, #16, #28) and, in All sessions, its earlier agents.
-// The same card floats under a row on hover and opens in place when the row is clicked (#52, #53).
+// The same card floats under a row on hover and opens in place when the row is clicked; Esc or a second click on
+// the row closes it (#52, #53).
 import { useDeck } from '../../data/store'
-import { Logo, Title } from '../common'
+import { Icon } from '../../icons/Icon'
+import { Appear } from '../motion'
 import { AskList } from '../breakdown/AskList'
 import { Lanes } from '../breakdown/Lanes'
 import { MdLite } from '../breakdown/MdLite'
 import { Orchestration } from '../breakdown/Orchestration'
 import { StepRing } from '../agents/RowParts'
 import { clock, dur } from '../../lib/format'
-import { modelInfo } from '../../lib/models'
-import { canRemove, ctxPct, effortOf, isMainRow, listOf, liveNow, plainName, runRef, shortOf } from '../../lib/agents'
+import { canRemove, ctxPct, effortOf, isMainRow, listOf, liveNow, runRef } from '../../lib/agents'
 import type { Run } from '../../lib/types'
 
 export type CardProps = { r: Run; end: number; after?: React.ReactNode }
 
-export function AgentCard({ r, end, after, onClose }: CardProps & { onClose: () => void }) {
+export function AgentCard({ r, end, after }: CardProps) {
   const deck = useDeck()
   const main = isMainRow(r)
   const working = r.now !== 'done'
-  const title = shortOf(r)
-  const mi = modelInfo(r.model)
-  const sub = [mi.full, r.startedAt && 'started ' + clock(r.startedAt)].filter(Boolean).join(' · ')
+  const started = r.startedAt ? 'started ' + clock(r.startedAt) : ''
   // The request: the latest unfinished one you sent (or the last one). Then the step it is on, or what it handed back.
   const list = listOf(r)
   const asks = list?.kind === 'asks' ? list.items : []
@@ -45,25 +45,21 @@ export function AgentCard({ r, end, after, onClose }: CardProps & { onClose: () 
     ['Steps', r.type !== 'project' && <StepRing r={r} />],
   ] as [string, React.ReactNode][]).filter(f => f[1])
   const removable = canRemove(r)
+  const moreKey = runKey + ':more', moreOpen = deck.askOpen.get(moreKey) ?? false
   const stop = (f: () => void) => (e: React.MouseEvent) => { e.stopPropagation(); f() }
-  return <div className="card" role="region" aria-label={title}>
-    <div className="card-h">
-      <Logo r={r} role />
-      <span className="card-tt">
-        <span className={'card-name' + (main ? ' main' : '')}>{plainName(r) ? title : <Title t={title} />}</span>
-        {sub && <span className="card-sub">{sub}</span>}
-      </span>
-      <button className="card-close" onClick={stop(onClose)}>Close</button>
+  return <div className="card" role="region" aria-label={request || step || started || 'Details'}>
+    <div className="card-req">
+      {request && <p className="card-q">{request}</p>}
+      {step && <p className={request ? 'card-step' : 'card-q'}>{step}</p>}
+      {result && <p className={request ? 'card-step res' : 'card-q res'}><MdLite text={result} /></p>}
+      {started && <span className="card-sub">{started}</span>}
     </div>
-    <div className="card-b">
-      {(request || step || result) && <div className="card-req">
-        {request && <p className="card-q">{request}</p>}
-        {step && <p className="card-step">{step}</p>}
-        {result && <p className="card-step res"><MdLite text={result} /></p>}
-      </div>}
-      <Lanes r={r} end={end} />
+    <Lanes r={r} end={end} />
+    {main && r.type !== 'project' && <Orchestration sessionId={runRef(r).sessionId} />}
+    {(facts.length > 0 || pastN > 0 || showPrompt || removable) && <button className="hist-h card-more" aria-expanded={moreOpen}
+      onClick={stop(() => deck.toggleAsk(moreKey, moreOpen))}><span className="cv"><Icon name="chev" /></span>More details</button>}
+    <Appear>{moreOpen && <div className="card-extra">
       {facts.length > 0 && <dl className="card-facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
-      {main && r.type !== 'project' && <Orchestration sessionId={runRef(r).sessionId} />}
       {(pastN > 0 || showPrompt || removable) && <div className="card-links">
         {pastN > 0 && <button aria-expanded={pastOpen} onClick={stop(() => deck.toggleAsk(pastKey, pastOpen))}>Past requests<em>{pastN}</em></button>}
         {showPrompt && <button aria-expanded={promptOpen} data-more={promptKey}>Prompt</button>}
@@ -71,7 +67,7 @@ export function AgentCard({ r, end, after, onClose }: CardProps & { onClose: () 
       </div>}
       {pastOpen && pastN > 0 && <AskList part="past" asks={asks} runKey={runKey} runDone={!working} failed={false} />}
       {promptOpen && showPrompt && <p className="card-prompt">{brief}</p>}
-      {after ? <div className="card-after">{after}</div> : null}
-    </div>
+    </div>}</Appear>
+    {after ? <div className="card-after">{after}</div> : null}
   </div>
 }

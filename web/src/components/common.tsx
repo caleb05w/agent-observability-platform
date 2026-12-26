@@ -4,10 +4,16 @@ import { modelInfo } from '../lib/models'
 import { ATTN, ctxPct, shortOf, plainName, roleOf } from '../lib/agents'
 import { useDeck } from '../data/store'
 import type { Run } from '../lib/types'
+import { ProjectIcon } from './ProjectIcon'
 
 // With `role` (agent rows), a helper's role icon is stacked on the logo's corner (board #18).
-export function Logo({ r, role }: { r: { id?: string; type?: string; model?: string; label?: string; short?: string; sessionOf?: string }; role?: boolean }) {
-  if (r.type === 'project') return <span className="logo none folder"><Icon name="folder" /></span>
+export function Logo({ r, role, iconOf }: { r: { id?: string; type?: string; model?: string; label?: string; short?: string; sessionOf?: string }; role?: boolean
+  iconOf?: string // a folder row: a session in it, whose project icon replaces the folder (board #60)
+}) {
+  if (r.type === 'project') {
+    const folder = <span className="logo none folder"><Icon name="folder" /></span>
+    return iconOf ? <ProjectIcon id={iconOf} fallback={folder} wrap="logo pj" /> : folder
+  }
   const mi = modelInfo(r.model)
   const ro = role && r.id ? roleOf(r as { id: string }) : null
   const badge = ro ? <span className="role" style={{ '--rc': ro.c } as React.CSSProperties} data-tip={ro.name}><Icon name={ro.icon} /></span> : null

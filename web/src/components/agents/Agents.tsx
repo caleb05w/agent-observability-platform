@@ -138,7 +138,7 @@ function HoverCard({ list }: { list: string }) {
     {c && p && <M.div key={c.id} className="card-float" style={{ top: c.top, left: c.inset }}
       initial={hid} animate={{ opacity: 1, transform: 'translateY(0px) scale(1)' }} exit={{ opacity: 0, transition: { duration: 0.1, ease: EASE } }}
       transition={{ duration: 0.16, ease: EASE }}>
-      <AgentCard r={p.r} end={p.end} after={p.after} onClose={() => hover.clear()} />
+      <AgentCard r={p.r} end={p.end} after={p.after} />
     </M.div>}
   </AnimatePresence>
 }

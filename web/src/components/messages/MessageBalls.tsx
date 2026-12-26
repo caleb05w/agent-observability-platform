@@ -168,7 +168,11 @@ function linePath(from: HTMLElement, to: HTMLElement): { d: string; len: number 
   for (let i = rows.indexOf(to) - 1, d = depth(to); i >= 0 && chain[0] !== from; i--) if (depth(rows[i]) < d) { chain.unshift(rows[i]); d = depth(rows[i]) }
   if (chain[0] !== from || chain.length < 2) return null
   const o = from.getBoundingClientRect()
-  const pts = chain.map(r => centre(r.querySelector(':scope > .lead .logo') ?? r))
+  // The agent map (board #59): every helper's mark sits on its orchestrator's one line, so the traveller rides that
+  // line straight down to the helper's mark (its ball slot), not round the elbows into an avatar.
+  const onMap = to.classList.contains('map') && to.classList.contains('sub')
+  const mark = (r: HTMLElement) => r.classList.contains('sub') ? r.querySelector(':scope > .balls') : null
+  const pts = (onMap ? [from, to] : chain).map(r => centre((onMap && mark(r)) || r.querySelector(':scope > .lead .logo') || r))
   if (pts.some(p => !p)) return null
   const P = pts.map(p => ({ x: p!.x - o.left, y: p!.y - o.top }))
   let d = `M${P[0].x.toFixed(1)} ${P[0].y.toFixed(1)}`, len = 0

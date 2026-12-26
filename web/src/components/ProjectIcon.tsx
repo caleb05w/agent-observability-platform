@@ -1,0 +1,28 @@
+// A session's project icon (board #60): the project's own favicon or app icon, found by the server in its folder,
+// as T3 Code shows it. Until it has loaded, or when the project has none, `fallback` shows instead (the grey dot).
+import { useEffect, useState } from 'react'
+
+const known = new Map<string, boolean>() // session id -> has an icon (one request per session per page load)
+const waiting = new Map<string, Set<() => void>>()
+const src = (id: string) => '/api/project-icon?id=' + encodeURIComponent(id)
+
+function load(id: string, done: () => void) {
+  if (known.has(id)) return
+  const subs = waiting.get(id)
+  if (subs) { subs.add(done); return }
+  waiting.set(id, new Set([done]))
+  const img = new Image()
+  const end = (ok: boolean) => { known.set(id, ok); waiting.get(id)?.forEach(f => f()); waiting.delete(id) }
+  img.onload = () => end(img.naturalWidth > 0)
+  img.onerror = () => end(false)
+  img.src = src(id)
+}
+
+export function ProjectIcon({ id, wrap, fallback }: { id?: string; wrap?: string; fallback: React.ReactNode }) {
+  const [, tick] = useState(0)
+  const ok = !!id && id !== 'all' && known.get(id) === true
+  useEffect(() => { if (id && id !== 'all') load(id, () => tick(n => n + 1)) }, [id])
+  if (!ok) return <>{fallback}</>
+  const img = <img className="pjic" src={src(id!)} alt="" draggable={false} />
+  return wrap ? <span className={wrap}>{img}</span> : img
+}

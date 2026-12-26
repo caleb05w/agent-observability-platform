@@ -24,14 +24,13 @@ export const cards = new Map<string, CardProps & { list: string }>()
 
 // A card pinned under its row, in place: it pushes the rows below down (board #53). In the map it sits in from the
 // line (its avatar on the helpers' avatar column), and the block's line carries on past it when rows follow.
-function Pinned({ id, p, inset, trunk }: { id: string; p: CardProps; inset: number; trunk: boolean }) {
-  const close = () => { deck.toggleDetail(id); requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-run="${CSS.escape(id)}"]`)?.focus()) }
+function Pinned({ p, inset, trunk }: { p: CardProps; inset: number; trunk: boolean }) {
   // The card grows open from its row, once, when it is pinned (#55).
   const ref = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) ref.current?.querySelector(':scope > .card')?.animate([{ opacity: 0, transform: 'translateY(-4px) scale(0.98)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: `cubic-bezier(${EASE.join(',')})` })
   }, [])
-  return <div ref={ref} className="pin-slot" style={{ paddingLeft: inset }}>{trunk && <TrunkOn />}<AgentCard {...p} onClose={close} /></div>
+  return <div ref={ref} className="pin-slot" style={{ paddingLeft: inset }}>{trunk && <TrunkOn />}<AgentCard {...p} /></div>
 }
 
 // The card's left edge in the map: on the helpers' avatar column, 12px out (the card's own padding).
@@ -58,6 +57,9 @@ export function liveRowItems({ m, v, isAll, now, mainUsd, earlierFor }: {
   const hv = hover.get()
   const selBlk = seq.find(x => deck.detailOpen(x.r.id))?.blk
   const litBlk = selBlk ?? hv.blk
+  // An orchestrator lit (hovered, or pinned) lights its whole tree: every helper row in its block (board #56).
+  const litId = seq.find(x => deck.detailOpen(x.r.id))?.r.id ?? hv.id
+  const wholeTree = !!litBlk && litId === litBlk
   const items: JSX.Element[] = []
   seq.forEach(({ r, depth, blk, kids }, i) => {
     const working = r.now !== 'done'
@@ -68,19 +70,20 @@ export function liveRowItems({ m, v, isAll, now, mainUsd, earlierFor }: {
     const sub = depth > 0
     const blockGoesOn = seq[i + 1]?.blk === blk
     const cls = 'row map' + (working ? ' working' : ' done') + (isQueued(r) ? ' queued' : '') + (sub ? ' sub' : ' orch') +
-      (kids ? ' parent open' : '') + (sel ? ' sel' : '') + (sel || (!selBlk && hv.id === r.id) ? ' hov' : '') + (blk === litBlk ? ' blk-on' : '')
+      (kids ? ' parent open' : '') + (sel ? ' sel' : '') + (sel || (!selBlk && hv.id === r.id) || (wholeTree && blk === litBlk) ? ' hov' : '') + (blk === litBlk ? ' blk-on' : '')
     const p: CardProps = { r, end, after: isAll && isMainRow(r) ? earlierFor(String(r.sessionOf)) : undefined }
     cards.set(r.id, { ...p, list: 'agents' })
-    items.push(<Fold key={r.id} slide><RowShell id={r.id} className={cls} sel={sel} blk={blk} inset={MAP_INSET}
-      gut={<Gut depth={depth} down={kids > 0} last={!blockGoesOn} working={working} color={roleOf(r)?.c ?? 'var(--fg3)'} />}
-      lead={<div className="lead">{Array.from({ length: depth }, (_, k) => <span key={k} className="g" />)}<Logo r={r} role /></div>}
+    const color = roleOf(r)?.c ?? 'var(--fg3)'
+    items.push(<Fold key={r.id} slide><RowShell id={r.id} className={cls} sel={sel} blk={blk} inset={MAP_INSET} mark={sub ? color : undefined}
+      gut={<Gut depth={depth} down={kids > 0} last={!blockGoesOn} working={working} color={color} />}
+      lead={<div className="lead">{Array.from({ length: depth }, (_, k) => <span key={k} className="g" />)}<Logo r={r} role iconOf={r.type === 'project' ? m.kids.get(r.id)?.find(k => k.sessionOf)?.sessionOf : undefined} /></div>}
       mid={<>
         {r.type === 'project' ? null : <ModelName model={r.model} col />}<TitleNote r={r} note="" />{cnt ? <Count n={r.type === 'project' ? kids : cnt} /> : null}<StepRing r={r} /><Marks r={r} />
         {!isMainRow(r) && r.type !== 'project' && !working ? <RowAction r={r} /> : null}
       </>}
       tokens={r.type === 'delegated' && !r.tokens ? '—' : tok(r.tokens ?? 0)}
       cost={r.id === 'main' ? usd(mainUsd) : costOf(r)} /></Fold>)
-    if (sel) items.push(<Fold key={detailKey(r.id)}><Pinned id={r.id} p={p} inset={MAP_INSET} trunk={blockGoesOn} /></Fold>)
+    if (sel) items.push(<Fold key={detailKey(r.id)}><Pinned p={p} inset={MAP_INSET} trunk={blockGoesOn} /></Fold>)
   })
   return items
 }
@@ -96,7 +99,7 @@ export function triageRowItems(r: Run, now: number): JSX.Element[] {
     mid={<><ModelName model={r.model} col /><TitleNote r={named} note="" />
       {r.doing ? <span className="rx spin"><Ring className="pr" frac={SPIN_FRAC} hideEmpty /></span> : null}</>}
     tokens={tok(r.tokens ?? 0)} cost={costOf(r)} /></Fold>]
-  if (sel) items.push(<Fold key={detailKey(r.id)}><Pinned id={r.id} p={p} inset={0} trunk={false} /></Fold>)
+  if (sel) items.push(<Fold key={detailKey(r.id)}><Pinned p={p} inset={0} trunk={false} /></Fold>)
   return items
 }
 
@@ -112,7 +115,7 @@ export function earlierRowItems(list: Run[], listName = 'hist'): JSX.Element[] {
       lead={plainLead(h)}
       mid={<><ModelName model={h.model} col /><Name r={h} /><Prog r={h} /><Marks r={h} /><span className="kids">{clock(h.startedAt!)}</span></>}
       tokens={h.tokens ? tok(h.tokens) : '—'} cost={costOf(h)} /></Fold>)
-    if (sel) out.push(<Fold key={detailKey(h.id)}><Pinned id={h.id} p={p} inset={0} trunk={false} /></Fold>)
+    if (sel) out.push(<Fold key={detailKey(h.id)}><Pinned p={p} inset={0} trunk={false} /></Fold>)
   }
   return out
 }
@@ -134,7 +137,7 @@ export function chatRowItems(chats: Chat[], earlierCount: (sessionId: string) =>
       lead={plainLead(r)}
       mid={<><ModelName model={c.model} col /><Name r={r} />{n ? <Count n={n} /> : null}</>}
       tokens={c.tokens ? tok(c.tokens) : '—'} cost={usd(c.usd)} /></Fold>)
-    if (sel) items.push(<Fold key={detailKey('chat:' + c.id)}><Pinned id={r.id} p={p} inset={0} trunk={false} /></Fold>)
+    if (sel) items.push(<Fold key={detailKey('chat:' + c.id)}><Pinned p={p} inset={0} trunk={false} /></Fold>)
   }
   return items
 }

@@ -70,3 +70,19 @@
 .rows > .fold:not(:first-child) > .row.map.orch { margin-top: 12px; }
 /* The step ring and count sit in one column at the row's right, before the cost. */
 .row.map .mid .rx, .row.triage .mid .rx { width: 52px; margin-left: auto; }
+
+/* An agent active this moment (it holds a message of yours, MessageBalls) shows it on its own mark, not in a column
+   (board #59): a helper's dot on the line fills in its role colour; an orchestrator gets a filled --working dot on
+   its avatar's top corner (the role badge has the bottom one). The dot pulses softly; it keeps the --cut ring (#50).
+   The slot is out of the row's flow, so the ring and cost columns line up on every row. One dot shows, never "+n". */
+.row:is(.map, .triage) > .balls { position: absolute; z-index: 3; left: 21px; top: 6px; width: 8px; height: 8px; margin: 0; display: block; pointer-events: none; }
+.row.map.sub > .balls { left: 13px; top: 14px; }
+.row:is(.map, .triage) > .balls[data-more]::after { content: none; }
+.row:is(.map, .triage) > .balls > .ball { position: absolute; inset: 0; width: 8px; height: 8px; margin: 0; pointer-events: auto;
+  background: var(--mark, var(--working)); box-shadow: 0 0 0 1.5px var(--cut); animation: mark-pulse 1.6s var(--ease-fast) infinite; }
+.row:is(.map, .triage) > .balls > .ball:not(:last-child) { display: none; }
+.row:is(.map, .triage) > .balls > .ball::before { inset: -6px; }
+.row:is(.map, .triage) > .balls > .ball::after { box-shadow: 0 0 0 3px color-mix(in srgb, var(--mark, var(--working)) 26%, transparent), 0 0 10px color-mix(in srgb, var(--mark, var(--working)) 65%, transparent); }
+.rows:has(> .fold > .row.hov) > .fold > .row.map:not(.hov):not(.orch.blk-on) > .balls > .ball { background: color-mix(in srgb, var(--mark, var(--working)) 40%, var(--bg)); }
+@keyframes mark-pulse { 50% { scale: 1.25; } }
+@media (prefers-reduced-motion: reduce) { .row:is(.map, .triage) > .balls > .ball { animation: none; } }

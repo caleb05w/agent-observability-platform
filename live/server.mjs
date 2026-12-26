@@ -16,6 +16,7 @@ import { backfill, EMPTY_MEMORY, readMemory, recordVote } from './lib/memory.mjs
 import { isId, PAGE_PATH, PORT, SESSIONS_DIR } from './lib/paths.mjs'
 import { setResolved, trimResolved } from './lib/resolved.mjs'
 import { sessionOrchestration } from './lib/orchestration.mjs'
+import { sessionIcon } from './lib/project-icon.mjs'
 import { deleteOldSessionFiles, forgetSessionLists, hiddenVersion, isHidden, trimHidden, listSessions, rateLimits, rateLimitsAt, readSessionFile, setHidden, setRunHidden, isRunHidden } from './lib/sessions.mjs'
 import { codexLimits } from './lib/codex-limits.mjs'
 import { createStreamHandler } from './lib/stream.mjs'
@@ -131,6 +132,16 @@ const routes = {
     const id = param(url, 'id') ?? ''
     if (!isId(id)) return send(res, 200, 'application/json', 'null')
     sendJsonOr(res, 'null', () => sessionOrchestration(id, { board: false }))
+  },
+
+  // A session's project icon (its favicon or app icon, found in its project folder; board #60), or 404.
+  '/api/project-icon': (res, url) => {
+    const id = param(url, 'id') ?? ''
+    let icon = null
+    try { if (isId(id) && id !== 'all') icon = sessionIcon(id) } catch {}
+    if (!icon) return send(res, 404, 'text/plain', '')
+    res.writeHead(200, { 'content-type': icon.type, 'cache-control': 'max-age=60', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'" })
+    res.end(icon.body)
   },
 
   '/api/memory': (res, url) => {

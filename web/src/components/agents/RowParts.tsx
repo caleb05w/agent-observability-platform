@@ -10,11 +10,12 @@ import type { Run } from '../../lib/types'
 // Every row in Agents, Earlier agents and Previous orchestrators: one focusable button-like line, one line tall
 // (board #39). Hover floats its card; a click or Enter pins it in place. The click and key handling sits on the list
 // around it (see rowEvents.ts). One figure column: cost, with the tokens on hover (#44).
-export function RowShell({ id, className, sel, gut, blk, inset, lead, mid, tokens, cost }: {
+export function RowShell({ id, className, sel, gut, blk, inset, mark, lead, mid, tokens, cost }: {
   id: string; className: string; sel: boolean; gut?: React.ReactNode; blk?: string; inset?: number
+  mark?: string // the colour an active agent's mark fills with (map.css, board #59); unset: --working
   lead: React.ReactNode; mid: React.ReactNode; tokens: string; cost: string
 }) {
-  return <div className={className} data-run={id} data-blk={blk} data-inset={inset} tabIndex={0} role="button" aria-expanded={sel}>
+  return <div className={className} data-run={id} data-blk={blk} data-inset={inset} style={mark ? { '--mark': mark } as React.CSSProperties : undefined} tabIndex={0} role="button" aria-expanded={sel}>
     {gut}
     {lead}
     <div className="mid">{mid}</div>
