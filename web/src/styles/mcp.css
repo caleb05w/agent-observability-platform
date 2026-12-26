@@ -1,6 +1,5 @@
 /* MCP servers list and app icons. */
-.srv { display: flex; align-items: center; height: 36px; border-bottom: 1px solid var(--line); }
-#servers > .fold:last-child > .srv { border-bottom: 0; }
+.srv { display: flex; align-items: center; height: 36px; }
 .appic { width: 16px; height: 16px; border-radius: 4px; flex: none; display: block; }
 .appic.edge { box-shadow: 0 0 0 1px var(--line-strong); }
 .logo.app { background: none; box-shadow: none; overflow: hidden; }
@@ -12,11 +11,10 @@
 .srv .share i { display: block; height: 100%; border-radius: 2px; background: var(--c); }
 .srv .who .logo { width: 16px; height: 16px; }
 .srv .who .logo svg { width: 11px; height: 11px; color: #fff; }
-/* Servers not used in the last half hour: greyed, with when they were last used. */
-.srv.past { opacity: 0.55; cursor: default; }
-.srv.past:hover { opacity: 0.8; }
+/* Servers not used in the last half hour: grey text (icons keep full strength), with when they were last used. */
+.srv.past { cursor: default; }
+.srv.past .who b, .srv.past .num { color: var(--fg2); }
 .srv .when { margin-left: 8px; color: var(--fg2); font-size: 12px; white-space: nowrap; flex: none; }
-.srv .share:empty { visibility: hidden; }
 /* A server with tool records opens (click or Enter) to list its tools by calls; its icon turns into the fold chevron on hover, as agent rows do. */
 .srv .who { align-self: stretch; }
 .srv .lead { height: 100%; }
@@ -28,8 +26,7 @@
 .srv.open .lg .cv svg { transform: rotate(90deg); }
 .srv.open .lead::after { content: ''; position: absolute; left: 8.5px; top: 27px; bottom: 0; width: 1px; background: var(--line-strong); }
 /* Tool rows and their "+N more" step in one level under the server, on the same columns. */
-.srv-more { display: flex; align-items: stretch; height: 36px; border-bottom: 1px solid var(--line); }
+.srv-more { display: flex; align-items: stretch; height: 36px; }
 .srv-more .hist-h { gap: 8px; margin: 2px 0 2px -8px; height: auto; }
-#servers > .fold:last-child > .srv-more { border-bottom: 0; }
 /* No icon on a tool row: its name sits where a child row's name would (one step plus the empty icon slot). */
 .srv.tool .g { margin-right: 18px; }

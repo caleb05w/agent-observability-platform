@@ -1,6 +1,6 @@
 /* Top bar: back button, session switcher, session menu, weekly ring. */
 .top { display: flex; align-items: center; height: 36px; position: relative; margin-left: -8px; gap: 12px; }
-.wk { margin-left: auto; flex: none; display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; cursor: default; }
+.wk { flex: none; display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; cursor: default; }
 .ring { width: 16px; height: 16px; flex: none; transform: rotate(-90deg); }
 .ring circle { fill: none; stroke-width: 2.5; }
 .ring .bg { stroke: var(--line-strong); }
@@ -81,3 +81,6 @@
 .back:hover { color: var(--fg); background: var(--hover); }
 .back svg { width: 16px; height: 16px; transform: rotate(180deg); }
 .back[hidden] { display: none; }
+/* Without the total cost (Settings), the ring and settings button still sit at the right end. */
+.top:not(:has(.costw)) .wk { margin-left: auto; }
+.top:not(:has(.costw)):has(.wk:empty) .setb { margin-left: auto; }

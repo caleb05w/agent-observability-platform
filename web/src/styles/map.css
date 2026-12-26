@@ -1,0 +1,72 @@
+/* The agent map (components/agents/Gut.tsx, rowItems.tsx; board #39–#50, #55).
+   One straight line per orchestrator, down from its avatar. Each helper branches off it on its own 36px row: a dot on
+   the line, a short stroke, then its avatar beside its title. Working = dashed stroke in the helper's role colour,
+   drifting; finished = solid --line-strong stroke with a check on the line. Every mark (dot, check, avatar) sits on a
+   2px ring of the row's own background (--cut), so a line never runs through a mark.
+   Stepping back (hover, pinned card) mixes a solid lighter colour with the page colour; never opacity (#49). */
+.rows { position: relative; }
+.row { --cut: var(--bg); }
+.row:hover, .row.sel { background: var(--hover-solid); --cut: var(--hover-solid); }
+/* A helper's avatar sits one 36px step in per level (the stroke fills the step). */
+.row.map .g { width: 36px; }
+.row.map .g::before { content: none; }
+.row.map .lead .logo { position: relative; z-index: 2; box-shadow: 0 0 0 2px var(--cut); }
+.row.map .lead .logo.light { box-shadow: inset 0 0 0 1px var(--line-strong), 0 0 0 2px var(--cut); }
+.logo .role { box-shadow: 0 0 0 1.5px var(--cut, var(--bg)); }
+.gut { position: absolute; left: 0; top: 0; z-index: 1; overflow: visible; pointer-events: none; }
+.gut path { fill: none; stroke-width: 1.5; transition: stroke 0.15s var(--ease-fast), stroke-width 0.15s var(--ease-fast); }
+.gut .trunk { stroke: var(--line-strong); }
+.gut .lane { stroke: var(--c); }
+.gut .lane.working { stroke-dasharray: 4 3; animation: lane-flow 1.4s linear infinite; }
+.gut .lane.fin { stroke: var(--line-strong); }
+.gut .cut { fill: var(--cut); }
+.gut .node { fill: var(--cut); stroke: var(--c); stroke-width: 1.5; transition: stroke 0.15s var(--ease-fast); }
+.gut .merge circle { fill: var(--fg2); transition: fill 0.15s var(--ease-fast); }
+.gut .merge svg { color: var(--cut); }
+@keyframes lane-flow { to { stroke-dashoffset: -7; } }
+
+/* Text: dark only for the orchestrator's name and a helper's action word; titles, numbers and costs are grey (#7, #48). */
+.row.map.orch .mid .name { font-weight: 500; color: var(--fg); }
+.row.map.sub .mid .name { font-weight: 400; color: var(--fg2); }
+.row.map.sub .mid .name .aw { color: var(--fg); }
+.row .c-usd, .row.map .c-usd { color: var(--fg2); }
+/* A finished helper still in the map steps back one more shade (text only; its avatar keeps full strength, #31). */
+.row.map.sub.done .mid .name, .row.map.sub.done .mid .name .aw, .row.map.sub.done .mid .name .desc,
+.row.map.sub.done .rx, .row.map.sub.done .c-usd { color: var(--fg3); }
+
+/* Hover: the hovered helper's stroke lights up; the other lines, marks and avatars step back. Its own block's line
+   and orchestrator avatar stay. A pinned card holds the same light on its row. */
+.rows:has(> .fold > .row.hov) > .fold > .row:not(.blk-on) .gut .trunk { stroke: color-mix(in srgb, var(--line-strong) 45%, var(--bg)); }
+.rows:has(> .fold > .row.hov) > .fold > .row:not(.hov) .gut .lane { stroke: color-mix(in srgb, var(--c) 30%, var(--bg)); }
+.rows:has(> .fold > .row.hov) > .fold > .row:not(.hov) .gut .lane.fin { stroke: color-mix(in srgb, var(--line-strong) 45%, var(--bg)); }
+.rows:has(> .fold > .row.hov) > .fold > .row:not(.hov) .gut .node { stroke: color-mix(in srgb, var(--c) 30%, var(--bg)); }
+.rows:has(> .fold > .row.hov) > .fold > .row:not(.hov) .gut .merge circle { fill: color-mix(in srgb, var(--fg2) 30%, var(--bg)); }
+.rows:has(> .fold > .row.hov) > .fold > .row.hov .gut .lane { stroke-width: 2.25; }
+.rows:has(> .fold > .row.hov) > .fold > .row.hov .gut .lane.fin { stroke: var(--fg2); }
+.rows:has(> .fold > .row.hov) > .fold > .row.map:not(.hov):not(.orch.blk-on) > .lead .logo:not(.light):not(.none) { background: color-mix(in srgb, var(--c) 40%, var(--bg)); }
+.rows:has(> .fold > .row.hov) > .fold > .row.map:not(.hov):not(.orch.blk-on) > .lead .logo .role { color: color-mix(in srgb, var(--rc) 40%, var(--bg)); background: color-mix(in srgb, var(--rc) 8%, var(--bg)); }
+/* Pinned: the rest of the list steps back further, in text too. */
+.rows:has(> .fold > .row.sel) > .fold > .row:not(.sel) :is(.name, .name .aw, .name .desc, .mdl, .cnt, .rx, .c-usd, .kids, .prog) { color: color-mix(in srgb, var(--fg3) 45%, var(--bg)); }
+.rows:has(> .fold > .row.sel) > .fold > .row:not(.sel) .pr .fg { stroke: color-mix(in srgb, var(--working) 35%, var(--bg)); }
+.rows:has(> .fold > .row.sel) > .fold > .row:not(.sel) .rx.finished .pr .fg { stroke: color-mix(in srgb, var(--task-ok) 35%, var(--bg)); }
+.rows:has(> .fold > .row.sel) > .fold > .row:not(.sel) .pr .bg { stroke: color-mix(in srgb, var(--line-strong) 45%, var(--bg)); }
+.rows:has(> .fold > .row.sel) > .fold > .row:not(.sel) .dchev { color: color-mix(in srgb, var(--fg3) 45%, var(--bg)); }
+
+/* A pinned card in the map sits in from the line; the block's line carries on beside it when rows follow. */
+.pin-slot { position: relative; padding: 4px 8px 8px 0; }
+.trunk-on { position: absolute; left: 16.25px; top: 0; bottom: 0; width: 1.5px; background: var(--line-strong); }
+.rows:has(> .fold > .row.hov) .trunk-on { background: var(--line-strong); }
+
+/* Motion (#55). A helper's stroke draws in from the line when it starts; the check pops in when it finishes (Gut.tsx
+   plays both once on mount). These set where they grow from. */
+.gut .draw { transform-box: fill-box; transform-origin: left center; }
+.gut .merge { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) {
+  .gut .lane.working { animation: none; }
+  .gut path, .gut .node, .gut .merge circle { transition: none; }
+}
+
+/* Each orchestrator's block stands a little apart from the one above. */
+.rows > .fold:not(:first-child) > .row.map.orch { margin-top: 12px; }
+/* The step ring and count sit in one column at the row's right, before the cost. */
+.row.map .mid .rx, .row.triage .mid .rx { width: 52px; margin-left: auto; }

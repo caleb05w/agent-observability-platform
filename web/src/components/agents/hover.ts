@@ -1,0 +1,31 @@
+// Which agent row the pointer is on (its line lights up, the others step back) and, after a short wait, whose card
+// floats under it. Kept apart from the deck so a hover never refetches or touches saved state.
+import { useSyncExternalStore } from 'react'
+
+// The card opens after the pointer rests this long on a row.
+export const HOVER_MS = 300
+
+type State = { id: string | null; blk: string | null; card: { id: string; list: string; top: number; inset: number } | null }
+let state: State = { id: null, blk: null, card: null }
+const subs = new Set<() => void>()
+const set = (s: State) => { state = s; for (const f of subs) f() }
+let timer = 0
+
+export const hover = {
+  get: () => state,
+  subscribe: (f: () => void) => { subs.add(f); return () => { subs.delete(f) } },
+  // The pointer reached a row of `list`: light it now, open its card after HOVER_MS.
+  enter(list: string, row: HTMLElement) {
+    const id = row.dataset.run!
+    if (state.id === id) return
+    clearTimeout(timer)
+    set({ id, blk: row.dataset.blk ?? null, card: null })
+    timer = window.setTimeout(() => {
+      if (state.id !== id || !row.isConnected) return
+      const box = row.closest('.rows')?.getBoundingClientRect(), r = row.getBoundingClientRect()
+      set({ ...state, card: { id, list, top: r.bottom - (box?.top ?? 0) + 4, inset: Number(row.dataset.inset) || 0 } })
+    }, HOVER_MS)
+  },
+  clear() { clearTimeout(timer); if (state.id || state.card) set({ id: null, blk: null, card: null }) },
+}
+export const useHover = () => useSyncExternalStore(hover.subscribe, hover.get)

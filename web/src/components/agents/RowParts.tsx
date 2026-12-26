@@ -3,20 +3,23 @@ import { useDeck } from '../../data/store'
 import { Icon } from '../../icons/Icon'
 import { Title } from '../common'
 import { Ring } from '../Ring'
+import { Roll } from '../Roll'
 import { canResolve, runRef, isMainRow, isQueued, needsYou, plainName, shortOf, stepsOf } from '../../lib/agents'
 import type { Run } from '../../lib/types'
 
-// Every row in Agents, Earlier agents and Previous orchestrators: one focusable button-like line that opens its breakdown.
-// The click and key handling sits on the list around it (see rowEvents.ts).
-export function RowShell({ id, className, sel, lead, mid, tokens, cost }: {
-  id: string; className: string; sel: boolean; lead: React.ReactNode; mid: React.ReactNode; tokens: React.ReactNode; cost: React.ReactNode
+// Every row in Agents, Earlier agents and Previous orchestrators: one focusable button-like line, one line tall
+// (board #39). Hover floats its card; a click or Enter pins it in place. The click and key handling sits on the list
+// around it (see rowEvents.ts). One figure column: cost, with the tokens on hover (#44).
+export function RowShell({ id, className, sel, gut, blk, inset, lead, mid, tokens, cost }: {
+  id: string; className: string; sel: boolean; gut?: React.ReactNode; blk?: string; inset?: number
+  lead: React.ReactNode; mid: React.ReactNode; tokens: string; cost: string
 }) {
-  return <div className={className} data-run={id} tabIndex={0} role="button" aria-expanded={sel}>
+  return <div className={className} data-run={id} data-blk={blk} data-inset={inset} tabIndex={0} role="button" aria-expanded={sel}>
+    {gut}
     {lead}
     <div className="mid">{mid}</div>
     <div className="balls" />{/* your messages this agent holds: filled in by MessageBalls, never by React */}
-    <div className="num c-tok">{tokens}</div>
-    <div className="num c-usd">{cost}</div>
+    <div className="num c-usd" data-tip={tokens === '—' ? undefined : tokens + ' tokens'}><Roll v={cost} /></div>
     <div className="c-dchev"><span className="dchev" aria-hidden="true"><Icon name="dchev" /></span></div>
   </div>
 }
@@ -43,7 +46,7 @@ export function StepRing({ r }: { r: Run }) {
   const complete = !!st && st.x >= st.y
   const state = needsYou(r) ? 'attn' : queued ? 'queued' : done || complete ? 'finished' : st ? 'steps' : 'spin'
   const frac = state === 'finished' ? (st && isMainRow(r) ? st.x / st.y : 1) : st ? st.x / st.y : state === 'spin' ? SPIN_FRAC : 0
-  return <span className={'rx ' + state}><Ring className="pr" frac={frac} hideEmpty />{st && !queued ? <span className="xy">{st.x}/{st.y}</span> : null}</span>
+  return <span className={'rx ' + state}><Ring className="pr" frac={frac} hideEmpty />{st && !queued ? <Roll className="xy" v={`${st.x}/${st.y}`} /> : null}</span>
 }
 
 // The title; on hover or keyboard focus the agent's own note about what it is doing takes its place.

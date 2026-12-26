@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent overview: live map mockup</title>
+<style>
+@font-face { font-family: 'Geist Variable'; font-style: normal; font-weight: 100 900; src: url(data:font/woff2;base64,/*FONT*/) format('woff2'); }
+/* Page tokens, copied from web/src/styles/base.css (light). */
+:root {
+  --bg: #ffffff; --panel: #ffffff; --hover: rgba(0,0,0,0.04); --line: #ebebeb; --line-strong: #dcdcdc;
+  --fg: #171717; --fg2: #666666; --fg3: #767676; --working: #1f6bff; --task-ok: #5cc664; --live: #1a9f5c;
+  --a-checking: #0e7490; --a-researching: #3b82f6; --a-designing: #e5489a; --a-building: #d9650a;
+  --menu-shadow: 0 4px 16px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.06);
+  --sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ease-fast: cubic-bezier(0.62, 0.61, 0.02, 1);
+  --a-thinking: #8b5cf6; --a-delegating: #64748b; --a-asking: #e11d48; --a-running: #4d7c0f; --mdl-w: 68px; --claude: #d97757;
+  --tip-bg: #1b1b1d; --tip-fg: #f7f8f8; --tip-fg2: #a3a6ad;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 13px/20px var(--sans); -webkit-font-smoothing: antialiased; }
+svg { display: block; flex: none; }
+.ic, .grab, .pl { width: 16px; height: 16px; fill: none; }
+.page { max-width: 944px; margin: 0 auto; padding: 8px 24px 56px; }
+.num { font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Top bar: one line. Switcher, dots + "N working", then total cost, usage ring, settings on the right. */
+.top { position: relative; display: flex; align-items: center; height: 36px; margin-left: -8px; gap: 12px; white-space: nowrap; }
+.switch { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 6px 0 8px; border-radius: 6px; flex: none; }
+.switch .name { font-weight: 500; }
+.switch .st { color: var(--fg2); }
+.switch .grab { color: var(--fg3); width: 16px; height: 16px; margin-left: -2px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.dot.working { background: var(--live); box-shadow: 0 0 0 3px color-mix(in srgb, var(--live) 25%, transparent); }
+.now { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--fg2); flex: none; }
+.now .dots { display: flex; gap: 4px; }
+.now .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+.now b { color: var(--fg); font-weight: 500; }
+button { all: unset; box-sizing: border-box; cursor: pointer; }
+/* Total cost for the chosen timeframe. Hover: tokens and the last 10 minutes. Click: the timeframe menu. */
+.costb { position: relative; margin-left: auto; display: flex; align-items: center; gap: 4px; height: 28px; padding: 0 8px; border-radius: 6px; font-size: 12px; font-variant-numeric: tabular-nums; flex: none; }
+.costb:hover, .costb[aria-expanded="true"] { background: var(--hover); }
+.costb b { font-weight: 500; } .costb i { font-style: normal; color: var(--fg2); }
+.wk { display: flex; align-items: center; gap: 8px; font-size: 12px; flex: none; }
+.wk .t { color: var(--fg2); } .wk .t b { font-weight: 500; color: var(--fg); }
+.ring { width: 16px; height: 16px; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 2.5; } .ring .bg { stroke: var(--line-strong); }
+.gear { width: 28px; height: 28px; display: grid; place-items: center; color: var(--fg2); flex: none; }
+.gear .ic { width: 18px; height: 18px; }
+/* Narrow panels: the words the neighbours already say give way ("7 working" sits beside the switcher; the ring keeps "100% left"). */
+@media (max-width: 600px) { .switch .st, .wk .wk-x { display: none; } }
+/* The page's menu part (topbar.css), here holding the timeframes. */
+.menu { position: absolute; top: 36px; z-index: 20; min-width: 144px; padding: 4px; border-radius: 8px; background: var(--panel); box-shadow: var(--menu-shadow); }
+.menu[hidden] { display: none; }
+.menu button { display: flex; align-items: center; gap: 8px; width: 100%; height: 32px; padding: 0 8px; border-radius: 5px; text-align: left; }
+.menu button:hover { background: var(--hover); }
+.menu .name { flex: 1; min-width: 0; font-weight: 400; }
+.menu .tick { width: 16px; height: 16px; color: var(--fg); }
+/* The page's tooltip look (tooltip.css tokens). */
+[data-tip] { position: relative; }
+[data-tip]:hover::after { content: attr(data-tip); position: absolute; right: 0; top: calc(100% + 4px); z-index: 30; padding: 4px 8px; border-radius: 6px; background: var(--tip-bg); color: var(--tip-fg); font-size: 12px; line-height: 16px; font-weight: 400; white-space: pre; text-align: left; pointer-events: none; }
+.costb[aria-expanded="true"]::after { display: none; }
+
+/* Sections */
+.sec { margin-top: 28px; }
+.sec.first { margin-top: 12px; }
+.head { display: flex; align-items: center; height: 28px; border-bottom: 1px solid var(--line); color: var(--fg3); font-size: 12px; }
+.head h2 { margin: 0; flex: 1; font-size: 13px; font-weight: 500; color: var(--fg); white-space: nowrap; }
+.head h2 em { font-style: normal; font-weight: 400; color: var(--fg2); margin-left: 6px; }
+.c-tok { width: 68px; text-align: right; flex: none; }
+.c-usd { width: 64px; text-align: right; flex: none; }
+.c-dchev { width: 20px; flex: none; }
+.head .c-dchev { margin-right: 0; }
+
+/* Logo + role badge (copied from agents.css) */
+.logo { width: 18px; height: 18px; flex: none; display: grid; place-items: center; border-radius: 4px; color: #fff; background: var(--claude); position: relative; }
+.logo .ic { width: 12px; height: 12px; }
+.logo .role { position: absolute; right: -5px; bottom: -5px; width: 14px; height: 14px; display: grid; place-items: center; border-radius: 4px; background: color-mix(in srgb, var(--rc) 14%, var(--bg)); box-shadow: 0 0 0 1.5px var(--bg); color: var(--rc); }
+.logo .role .ic { width: 11px; height: 11px; }
+
+/* ---- The agent map ----
+   One straight line per orchestrator, down from its avatar. Each helper branches off it on its own row: a dot on the
+   line, a short stroke, then the helper's avatar and title. Working = dashed stroke in the role colour (drifting);
+   finished = solid grey stroke and a check on the line. */
+.blocks { margin: 8px -8px 0; }
+.block { position: relative; }
+.block + .block { margin-top: 12px; }
+.map { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; overflow: visible; }
+.map path { fill: none; stroke-width: 1.5; transition: stroke 0.15s var(--ease-fast), stroke-width 0.15s var(--ease-fast); }
+.map .trunk { stroke: var(--line-strong); }
+.map .lane { stroke: var(--c); stroke-dasharray: 4 3; animation: flow 1.4s linear infinite; }
+.map .lane.fin { stroke: var(--line-strong); stroke-dasharray: none; animation: none; }
+@keyframes flow { to { stroke-dashoffset: -7; } }
+@media (prefers-reduced-motion: reduce) { .map .lane { animation: none; } }
+/* Every mark on a line sits on a ring in the page colour that cuts the line around it. */
+.map .cut { fill: var(--bg); }
+.map .node { fill: var(--bg); stroke: var(--c); stroke-width: 1.5; transition: stroke 0.15s var(--ease-fast); }
+.map .merge circle { fill: var(--fg2); transition: fill 0.15s var(--ease-fast); }
+.row { position: relative; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px; border-radius: 6px; cursor: pointer; }
+.row:hover, .row.hov { background: var(--hover); }
+.row.sub { padding-left: 44px; }
+.row > .logo { z-index: 2; box-shadow: 0 0 0 2px var(--bg); transition: background-color 0.15s var(--ease-fast); }
+.mid { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 20px; }
+.row .mdl { width: var(--mdl-w); flex: none; color: var(--fg3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 0 1 auto; }
+/* Dark text is for the orchestrator's name and a helper's action word only. Finished rows sit one step quieter. */
+.row.orch .name { font-weight: 500; }
+.row.sub .name { color: var(--fg2); }
+.row.sub .name .act { color: var(--fg); }
+.name .desc { color: var(--fg2); }
+.row.fin .name, .row.fin .name .act, .row.fin .name .desc, .row.fin .rx, .row.fin .c-usd { color: var(--fg3); }
+.cnt { color: var(--fg2); margin-left: -4px; flex: none; }
+.rx { flex: none; display: inline-flex; align-items: center; gap: 5px; color: var(--fg2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.row .rx { width: 40px; margin-left: auto; }
+.pr { width: 13px; height: 13px; transform: rotate(-90deg); }
+.pr circle { fill: none; stroke-width: 2.5; } .pr .bg { stroke: var(--line-strong); } .pr .fg { stroke: var(--working); stroke-linecap: round; }
+.rx.ok .pr .fg { stroke: var(--task-ok); }
+/* One figure column: cost. Its tokens show in a tip on hover. */
+.row .c-usd { font-size: 12px; line-height: 20px; font-variant-numeric: tabular-nums; color: var(--fg2); }
+.row .c-dchev { margin-left: -4px; }
+.dchev { width: 20px; height: 20px; display: grid; place-items: center; color: var(--fg3); }
+
+/* Hover: the hovered helper's stroke lights up, the rest step back. The step back is a solid lighter colour mixed
+   with the page colour, never opacity, so no line shows through a mark. */
+.blocks.hl .map .trunk:not(.on) { stroke: color-mix(in srgb, var(--line-strong) 45%, var(--bg)); }
+.blocks.hl .map .lane:not(.on) { stroke: color-mix(in srgb, var(--c) 30%, var(--bg)); }
+.blocks.hl .map .lane.fin:not(.on) { stroke: color-mix(in srgb, var(--line-strong) 45%, var(--bg)); }
+.blocks.hl .map .node:not(.on) { stroke: color-mix(in srgb, var(--c) 30%, var(--bg)); }
+.blocks.hl .map .merge:not(.on) circle { fill: color-mix(in srgb, var(--fg2) 30%, var(--bg)); }
+.blocks.hl .map .lane.on { stroke-width: 2.25; }
+.blocks.hl .map .lane.fin.on { stroke: var(--fg2); }
+.blocks.hl .row > .logo:not(.on) { background: color-mix(in srgb, var(--claude) 40%, var(--bg)); }
+.blocks.hl .row > .logo:not(.on) .role { color: color-mix(in srgb, var(--rc) 40%, var(--bg)); background: color-mix(in srgb, var(--rc) 8%, var(--bg)); }
+/* The agent's card: one flat panel (no folds). Opens on hover after a short delay; a click pins it until Close or Esc. */
+.blocks { position: relative; }
+.card { position: absolute; z-index: 5; padding: 12px; border-radius: 8px; background: var(--panel); box-shadow: var(--menu-shadow); cursor: default; }
+.card .h { display: flex; align-items: flex-start; gap: 8px; }
+.card .h .logo { margin-top: 1px; }
+.card .h .tt { flex: 1; min-width: 0; }
+.card .h .name { display: block; color: var(--fg2); }
+.card .h .name.main { color: var(--fg); font-weight: 500; }
+.card .h .name .act { color: var(--fg); }
+.card .sub { display: block; font-size: 12px; line-height: 16px; color: var(--fg3); }
+.card .close { flex: none; height: 24px; padding: 0 8px; border-radius: 6px; font-size: 12px; line-height: 24px; color: var(--fg2); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.card .close:hover { color: var(--fg); background: var(--hover); }
+.card .body { margin-left: 26px; }
+.card .req-t { margin: 8px 0 0; color: var(--fg); display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card .req-t .step { color: var(--fg2); }
+.card .sep { height: 1px; margin: 12px 0 8px; background: var(--line); }
+/* Activity rows: the live page's lanes (same colours and icons), laid out name · bar · time · tokens. */
+.card .lanes { display: grid; grid-template-columns: 116px minmax(0, 1fr) 56px 48px; column-gap: 12px; font-size: 12px; }
+.card .lane { display: contents; }
+.card .lane > * { height: 24px; display: flex; align-items: center; }
+.card .lane .who { gap: 8px; font-size: 13px; }
+.card .lane .who .ic { color: var(--c); }
+.card .lane .track { position: relative; }
+.card .lane .track::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: var(--line); }
+.card .lane .track i { position: absolute; top: 50%; height: 4px; margin-top: -2px; min-width: 3px; border-radius: 2px; background: var(--c); }
+.card .lane .num { justify-content: flex-end; color: var(--fg2); font-variant-numeric: tabular-nums; }
+/* Facts: two columns, grey label then value. */
+.card .facts { display: grid; grid-template-columns: 88px minmax(0, 1fr) 88px minmax(0, 1fr); column-gap: 12px; margin: 0; }
+.card .facts dt, .card .facts dd { margin: 0; height: 24px; line-height: 24px; white-space: nowrap; }
+.card .facts dt { font-size: 12px; color: var(--fg2); }
+.card .facts dd { color: var(--fg); font-variant-numeric: tabular-nums; display: flex; align-items: center; }
+.card .facts dd .rx { color: var(--fg); font-size: 13px; }
+.card .links { display: flex; gap: 16px; margin-top: 8px; font-size: 12px; line-height: 20px; color: var(--fg2); }
+.card .links em { font-style: normal; color: var(--fg3); margin-left: 4px; }
+.card .links span:hover { color: var(--fg); }
+/* Pinned: the rest of the map steps back, with solid lighter colours (never opacity). */
+.blocks.pin .row:not(.hov) :is(.name, .name .act, .name .desc, .mdl, .cnt, .rx, .c-usd) { color: color-mix(in srgb, var(--fg3) 45%, var(--bg)); }
+.blocks.pin .row:not(.hov) .pr .fg { stroke: color-mix(in srgb, var(--working) 35%, var(--bg)); }
+.blocks.pin .row:not(.hov) .rx.ok .pr .fg { stroke: color-mix(in srgb, var(--task-ok) 35%, var(--bg)); }
+.blocks.pin .row:not(.hov) .pr .bg { stroke: color-mix(in srgb, var(--line-strong) 45%, var(--bg)); }
+.blocks.pin .row:not(.hov) .dchev { color: color-mix(in srgb, var(--fg3) 45%, var(--bg)); }
+
+/* Tasks: time column on the left, status icon + word on the right */
+.req { display: grid; grid-template-columns: 56px 1fr; column-gap: 12px; padding: 6px 0; }
+.req + .req { border-top: 1px solid var(--line); }
+.req .tm { font-size: 12px; color: var(--fg2); font-variant-numeric: tabular-nums; line-height: 28px; }
+.req-q { display: flex; align-items: center; gap: 10px; height: 28px; min-width: 0; }
+.req-q .q { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.req-st { flex: none; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--fg2); }
+.req-st.working { color: var(--working); }
+.req-st .ic { width: 14px; height: 14px; }
+.req-a { grid-column: 2; display: flex; align-items: center; gap: 8px; height: 28px; min-width: 0; }
+.req-a .g { width: 22px; flex: none; align-self: stretch; position: relative; }
+.req-a .g::before { content: ''; position: absolute; left: 8.5px; top: 0; bottom: 8px; width: 9px; border-left: 1.5px solid var(--line-strong); border-bottom: 1.5px solid var(--line-strong); border-bottom-left-radius: 6px; }
+.req-a .mdl { color: var(--fg2); flex: none; }
+.req-a .t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.req-a .t.main { font-weight: 500; }
+.req-a .t .desc { color: var(--fg2); font-weight: 400; }
+.more { display: flex; align-items: center; gap: 12px; height: 32px; color: var(--fg2); padding-left: 2px; }
+.more .ic { width: 14px; height: 14px; }
+
+/* MCP + memory (light restyle only) */
+.mrow { display: flex; align-items: center; height: 36px; gap: 12px; }
+.mrow img, .mrow .pl { width: 18px; height: 18px; border-radius: 4px; flex: none; }
+.mrow .pl { color: var(--fg3); }
+.mrow .n { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mrow .n em { font-style: normal; color: var(--fg2); margin-left: 10px; font-size: 12px; }
+.mrow.idle .n { color: var(--fg2); }
+.share { width: 112px; display: flex; align-items: center; gap: 8px; flex: none; }
+.share .bar { flex: 1; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.share .bar i { display: block; height: 100%; border-radius: 2px; background: #f24e1e; opacity: 0.55; }
+.share span { width: 32px; text-align: right; font-size: 12px; color: var(--fg2); }
+.mrow .c-calls { width: 48px; text-align: right; font-size: 12px; flex: none; }
+.mrow .c-tok { font-size: 12px; color: var(--fg2); }
+.head .c-share { width: 112px; text-align: left; flex: none; }
+.head .c-calls { width: 48px; text-align: right; flex: none; margin-left: 12px; }
+.head .c-tok2 { width: 68px; text-align: right; flex: none; margin-left: 12px; }
+.memrow { display: flex; align-items: center; height: 36px; gap: 10px; min-width: 0; }
+.memrow .who { flex: none; white-space: nowrap; }
+.memrow .mm { flex: none; color: var(--fg2); white-space: nowrap; }
+.memrow .qt { flex: 1; min-width: 0; color: var(--fg2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.memrow .sc { flex: none; display: inline-flex; align-items: center; gap: 2px; color: var(--live); font-size: 12px; font-variant-numeric: tabular-nums; width: 40px; justify-content: flex-end; }
+.memrow .sc .ic { width: 14px; height: 14px; }
+</style></head>
+<body>
+<!--SPRITE-->
+<div class="page" id="page"></div>
+<script>
+const D = /*DATA*/;
+const ROW = 36, TRUNK = 17, AV = 18, AVX = 44 // trunk x, row centre y, a helper avatar's left edge // avatar centre y inside a row
+const ic = (n, cls = 'ic') => `<svg class="${cls}"><use href="#i-${n}"/></svg>`
+const fmtT = n => n >= 1e6 ? (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e5 ? 0 : 1).replace(/\.0$/, '') + 'k' : String(n)
+const fmtU = n => '$' + n.toFixed(2)
+const title = t => { const m = /^(\w+):\s*(.*)$/.exec(t); return m ? `<span class="act">${m[1]}:</span> <span class="desc">${m[2]}</span>` : t }
+const ring = (d, t, ok) => { const R = 6.25, C = 2 * Math.PI * R; return `<span class="rx${ok ? ' ok' : ''}"><svg class="pr" viewBox="0 0 16 16"><circle class="bg" cx="8" cy="8" r="${R}"/><circle class="fg" cx="8" cy="8" r="${R}" stroke-dasharray="${(d / t * C).toFixed(2)} ${C.toFixed(2)}"/></svg>${d}/${t}</span>` }
+const prOnly = (d, t) => ring(d, t).replace(/<\/svg>\d+\/\d+/, '</svg>')
+const logo = role => `${ic('m_claude')}${role ? `<span class="role" style="--rc:var(--a-${role})">${ic(role)}</span>` : ''}`
+
+// A helper's line takes its role's colour token (the same one as its role badge). No role: neutral grey.
+for (const s of D.sessions) for (const h of s.helpers) h.c = h.role ? `var(--a-${h.role})` : 'var(--fg3)'
+const working = D.sessions.flatMap(s => s.helpers.filter(h => !h.finished))
+
+// One session block. The main chat's line runs straight down from its avatar. Each helper branches off on its own row:
+// a hollow dot on the line (a check when finished), a short stroke, then the avatar right beside the title.
+function block(s, bi) {
+  const work = s.helpers.filter(h => !h.finished), fin = s.helpers.filter(h => h.finished)
+  const helpers = [...work, ...fin]
+  const H = (helpers.length + 1) * ROW
+  let marks = ''
+  let lines = ''
+  helpers.forEach((h, i) => {
+    const cy = (i + 1) * ROW + AV
+    lines += `<path class="lane${h.finished ? ' fin' : ''}" data-id="${h.id}" style="--c:${h.c}" d="M${TRUNK} ${cy} H${AVX + 2}"/>`
+    marks += h.finished
+      ? `<circle class="cut" cx="${TRUNK}" cy="${cy}" r="7.5"/><g class="merge" data-id="${h.id}"><circle cx="${TRUNK}" cy="${cy}" r="5.5"/><svg x="${TRUNK - 5}" y="${cy - 5}" width="10" height="10" viewBox="0 0 24 24" style="color:var(--bg)"><use href="#i-checkb"/></svg></g>`
+      : `<circle class="cut" cx="${TRUNK}" cy="${cy}" r="5.75"/><circle class="node" data-id="${h.id}" style="--c:${h.c}" cx="${TRUNK}" cy="${cy}" r="3"/>`
+  })
+  marks = lines + marks
+  const trunk = helpers.length ? `<path class="trunk" data-sess="${bi}" d="M${TRUNK} ${AV} V${helpers.length * ROW + AV}"/>` : ''
+  const svg = `<svg class="map" width="60" height="${H}" viewBox="0 0 60 ${H}">${trunk}${marks}</svg>`
+  const rowHtml = (r, orch) => `<div class="row${orch ? ' orch' : ' sub'}${r.finished ? ' fin' : ''}" data-id="${r.id}" data-sess="${bi}">
+      <span class="logo" data-id="${r.id}">${logo(r.role)}</span>
+      <div class="mid"><span class="mdl">${r.model}</span><span class="name">${orch ? r.title : title(r.title)}</span>${orch ? `<span class="cnt">(${r.n})</span>` : ''}${ring(r.done, r.total, r.finished)}</div>
+      <span class="c-usd" data-tip="${fmtT(r.tokens)} tokens">${fmtU(r.usd)}</span><span class="c-dchev"><span class="dchev">${ic('dchev')}</span></span></div>`
+  return `<div class="block" data-sess="${bi}">${svg}${rowHtml(s.main, true)}${helpers.map(h => rowHtml(h, false)).join('')}</div>`
+}
+
+const task = t => `<div class="req"><span class="tm">${t.time}</span>
+  <div class="req-q"><span class="q">${t.text}</span><span class="req-st ${t.state}">${t.state === 'working' ? prOnly(1, 3) : ic('check')}${t.state === 'working' ? 'Working' : 'Done'}</span></div>
+  ${t.agents.map(a => `<div class="req-a">${a.d ? '<span class="g"></span>' : ''}<span class="logo">${logo(a.role)}</span><span class="mdl">${a.model}</span><span class="t${a.d ? '' : ' main'}">${title(a.title)}</span></div>`).join('')}</div>`
+
+document.getElementById('page').innerHTML = `
+  <div class="top"><span class="switch"><span class="dot working"></span><span class="name">All sessions</span><span class="st">Working</span><svg class="grab"><use href="#i-grabber"/></svg></span>
+    <span class="now"><span class="dots">${working.map(h => `<i style="--c:${h.c}"></i>`).join('')}</span><span><b>${working.length}</b> working</span></span>
+    <button class="costb" id="costb" aria-haspopup="menu" aria-expanded="false" data-tip="${fmtT(D.totals.tokens)} tokens&#10;+$0.90 last 10 min"><b><i>≈</i> ${fmtU(D.totals.usd)}</b><i>7d</i></button>
+    <div class="menu" id="cmenu" role="menu" hidden>${['Active', '24h', '7d', '30d'].map(w => `<button role="menuitemradio" aria-checked="${w === '7d'}"><span class="name">${w}</span><span class="tick">${w === '7d' ? ic('check') : ''}</span></button>`).join('')}</div>
+    <span class="wk"><svg class="ring" viewBox="0 0 16 16"><circle class="bg" cx="8" cy="8" r="6.25"/></svg><span class="t"><b>100% left</b><span class="wk-x"> this week</span></span></span>
+    <span class="gear">${ic('settings')}</span></div>
+  <section class="sec first"><div class="head"><h2>Session orchestrators <em>${D.sessions.length}</em></h2><span class="c-usd">Cost</span><span class="c-dchev"></span></div>
+    <div class="blocks" id="blocks">${D.sessions.map(block).join('')}</div></section>
+  <section class="sec"><div class="head"><h2>Tasks</h2></div>${D.tasks.map(task).join('')}
+    <div class="more">${ic('chev')}+${D.moreTasks} more</div></section>
+  <section class="sec"><div class="head"><h2>MCP servers</h2><span class="c-share">Share of tokens</span><span class="c-calls">Calls</span><span class="c-tok2">Tokens</span></div>
+    <div class="mrow"><img src="data:image/png;base64,%FIGMA%" alt=""><span class="n">Figma</span><span class="share"><span class="bar"><i style="width:100%"></i></span><span>100%</span></span><span class="c-calls">104</span><span class="c-tok">133k</span></div>
+    <div class="mrow"><img src="data:image/png;base64,%T3%" alt=""><span class="n">T3 Code</span><span class="share"><span class="bar"></span><span>—</span></span><span class="c-calls">3</span><span class="c-tok">—</span></div>
+    <div class="mrow idle"><svg class="pl"><use href="#i-plugin"/></svg><span class="n">Subagent-deck<em>4:02 PM</em></span><span class="share"><span class="bar"></span><span>—</span></span><span class="c-calls">62</span><span class="c-tok">—</span></div></section>
+  <section class="sec"><div class="head"><h2>Project memory <em>200 reactions</em></h2><span style="width:40px;text-align:right">Score</span></div>
+    <div class="memrow"><span class="logo">${ic('m_claude')}</span><span class="who">Main conversation</span><span class="mm">Fable 5.2</span><span class="qt">“you and I came up with this”</span><span class="sc">${ic('up')}+11</span></div>
+    <div class="memrow"><span class="logo">${ic('m_claude')}</span><span class="who">Main conversation</span><span class="mm">Opus 5.5</span><span class="qt">“your doing a great job”</span><span class="sc">${ic('up')}+6</span></div>
+    <div class="memrow"><span class="logo">${ic('m_claude')}</span><span class="who">Main conversation</span><span class="mm">Opus 5.5</span><span class="qt">“report on the cell note”</span><span class="sc">${ic('up')}+4</span></div>
+    <div class="more">${ic('chev')}+131 more</div></section>`
+
+// The agent's card. Hover a row: its stroke lights up, the rest step back, and after a short delay the card opens under
+// the row. Click a row: the card is pinned (and the rest of the map steps back further) until Close or Esc.
+const blocks = document.getElementById('blocks')
+const HOVER_MS = 300
+let card = null, pinned = null, timer = null
+const find = row => { const s = D.sessions[row.dataset.sess]; return row.classList.contains('orch') ? s.main : s.helpers.find(x => x.id === row.dataset.id) }
+function cardHtml(r, orch) {
+  const d = r.d, working = !orch && !r.finished
+  const fact = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : ''
+  return `<div class="h"><span class="logo">${logo(r.role)}</span><span class="tt"><span class="name${orch ? ' main' : ''}">${orch ? r.title : title(r.title)}</span><span class="sub">${r.model} · started ${d.started}</span></span><button class="close">Close</button></div>
+    <div class="body"><p class="req-t">${d.request}${working && r.now ? `${d.request ? '<br>' : ''}<span class="step">${r.now}</span>` : ''}</p>
+    <div class="sep"></div>
+    <div class="lanes">${d.lanes.map(l => `<div class="lane" style="--c:var(--a-${l.act})"><div class="who">${ic(l.act)}${l.label}</div><div class="track">${l.bars.map(b => `<i style="left:min(${b[0]}%, calc(100% - 3px));width:${b[1]}%"></i>`).join('')}</div><div class="num">${l.ms}</div><div class="num">${l.tokens ? fmtT(l.tokens) : ''}</div></div>`).join('')}</div>
+    <div class="sep"></div>
+    <dl class="facts">${fact('Effort', d.effort)}${fact(orch || working ? 'Running for' : 'Ran for', d.ran)}${fact('Memory', d.memory)}${fact('Steps', ring(r.done, r.total, r.finished))}</dl>
+    <div class="links">${d.past ? `<span>Past requests<em>${d.past}</em></span>` : ''}<span>Prompt</span></div></div>`
+}
+function light(row) {
+  blocks.querySelectorAll('.on').forEach(e => e.classList.remove('on')); blocks.querySelectorAll('.hov').forEach(e => e.classList.remove('hov'))
+  blocks.classList.add('hl'); row.classList.add('hov')
+  const id = row.dataset.id, sess = row.dataset.sess
+  blocks.querySelectorAll(`[data-id="${id}"]`).forEach(e => e.classList.add('on'))
+  blocks.querySelector(`.trunk[data-sess="${sess}"]`)?.classList.add('on')
+  blocks.querySelector(`.row.orch[data-sess="${sess}"] .logo`).classList.add('on')
+}
+function show(row) {
+  card?.remove()
+  const orch = row.classList.contains('orch'), lg = row.querySelector('.logo')
+  card = document.createElement('div'); card.className = 'card'; card.innerHTML = cardHtml(find(row), orch)
+  const b = blocks.getBoundingClientRect(), r = row.getBoundingClientRect(), l = lg.getBoundingClientRect()
+  card.style.left = (l.left - b.left - 12) + 'px'; card.style.right = '8px'; card.style.top = (r.bottom - b.top + 4) + 'px'
+  blocks.appendChild(card)
+}
+function clear() {
+  clearTimeout(timer); pinned = null
+  blocks.classList.remove('hl', 'pin'); blocks.querySelectorAll('.on').forEach(e => e.classList.remove('on')); blocks.querySelectorAll('.hov').forEach(e => e.classList.remove('hov'))
+  card?.remove(); card = null
+}
+blocks.addEventListener('mouseover', e => {
+  if (pinned || e.target.closest('.card')) return
+  const r = e.target.closest('.row'); if (!r || r.classList.contains('hov')) return
+  clearTimeout(timer); card?.remove(); card = null
+  light(r); timer = setTimeout(() => show(r), HOVER_MS)
+})
+blocks.addEventListener('mouseleave', () => { if (!pinned) clear() })
+blocks.addEventListener('click', e => {
+  if (e.target.closest('.close')) return clear()
+  if (e.target.closest('.card')) return
+  const r = e.target.closest('.row'); if (!r) return
+  clearTimeout(timer); pinned = r; light(r); blocks.classList.add('pin'); show(r)
+})
+document.addEventListener('keydown', e => { if (e.key === 'Escape') clear() })
+
+// Total cost: click opens the timeframe menu under it.
+const costb = document.getElementById('costb'), cmenu = document.getElementById('cmenu')
+costb.addEventListener('click', e => {
+  e.stopPropagation()
+  const open = cmenu.hidden
+  cmenu.hidden = !open; costb.setAttribute('aria-expanded', String(open))
+  cmenu.style.left = costb.offsetLeft + 'px'
+})
+document.addEventListener('click', () => { cmenu.hidden = true; costb.setAttribute('aria-expanded', 'false') })
+</script>
+</body></html>

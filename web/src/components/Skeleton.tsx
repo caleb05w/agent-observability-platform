@@ -4,7 +4,6 @@ const SmallRow = () => <div className="sk-row"><i className="sk sq sm" /><i clas
 export function Skeleton() {
   return (
     <div aria-hidden="true">
-      <div className="sk-stats"><div><i className="sk w30 sm" /><i className="sk w45 lg" /></div><div><i className="sk w30 sm" /><i className="sk w35 lg" /></div></div>
       <div className="sk-head"><i className="sk w20" /></div>
       <Row /><Row /><Row /><Row />
       <div className="sk-head"><i className="sk w25" /></div>

@@ -1,12 +1,11 @@
-// The page: top bar, then (once a session is loaded) stats, agents, tasks, MCP servers, project memory and saved helpers.
+// The page: top bar, then (once a session is loaded) agents, tasks, MCP servers, project memory and saved helpers.
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { AnimatePresence, LazyMotion, domAnimation, m } from 'motion/react'
 import { EASE } from './components/motion'
 import { useDeck } from './data/store'
 import { buildModel } from './lib/tree'
 import { TopBar } from './components/topbar/TopBar'
-import { Stats } from './components/stats/Stats'
-import { costSplit } from './components/stats/costCard'
+import { costSplit } from './lib/cost'
 import { Agents } from './components/agents/Agents'
 import { MessageBalls } from './components/messages/MessageBalls'
 import { Requests } from './components/Requests'
@@ -23,7 +22,7 @@ const INTRO_MS = 700
 function Body() {
   const deck = useDeck()
   // First paint of a session: the blocks rise in, 30ms apart. After that the class is gone and nothing replays.
-  const [intro, setIntro] = useState(true)
+  const [intro, setIntro] = useState(() => { deck.introUntil = Date.now() + INTRO_MS; return true })
   useEffect(() => { const t = setTimeout(() => setIntro(false), INTRO_MS); return () => clearTimeout(t) }, [])
   // While the body fades out because the data went away, it keeps drawing the last good data.
   const snap = deck.snap ?? deck.lastSnap
@@ -33,7 +32,6 @@ function Body() {
   const p = deck.prefs
   return (
     <div id="body" className={intro ? 'intro' : undefined}>
-      <Stats m={model} show={p.stats} />
       <Agents m={model} mainUsd={mainUsd} showAgents={p.agents} showChats={p.chats} />
       <MessageBalls m={model} on={p.msgAnim} />
       <Requests m={model} show={p.tasks} />

@@ -1,0 +1,66 @@
+Long-text check for http://localhost:8765/index.html at 1440px, each text 3 times longer
+Report only (61): LT1 overlap, LT2 clipped text, LT3 outside its frame. Not in the gate yet (board #80, "Build reusably").
+check | status | certainty | where | measured | expected
+LT1 | fail | proven | page: Cost Cost Cost | overlaps "$9.60 $9.60 $9.60" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)) by 174 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: 2/4 2/4 2/4 | overlaps "4/6 4/6 4/6" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div > span:nth-of-type(3)) by 763 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: $9.60 $9.60 $9.60 | overlaps "$2.58 $2.58 $2.58" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(2)) by 631 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: 4/6 4/6 4/6 | overlaps "2/3 2/3 2/3" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div > span:nth-of-type(4)) by 305 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: $2.58 $2.58 $2.58 | overlaps "$8.60 $8.60 $8.60" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2)) by 252 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: 2/3 2/3 2/3 | overlaps "2/8 2/8 2/8" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div > span:nth-of-type(3)) by 763 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: $8.60 $8.60 $8.60 | overlaps "$2.87 $2.87 $2.87" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(2)) by 631 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: 2/8 2/8 2/8 | overlaps "2/8 2/8 2/8" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div > span:nth-of-type(3)) by 763 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: $2.87 $2.87 $2.87 | overlaps "$2.84 $2.84 $2.84" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(2)) by 631 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: 2/8 2/8 2/8 | overlaps "4/7 4/7 4/7" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > div > span:nth-of-type(3)) by 763 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: $2.84 $2.84 $2.84 | overlaps "$4.97 $4.97 $4.97" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > span:nth-of-type(2)) by 631 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: 4/7 4/7 4/7 | overlaps "6/6 6/6 6/6" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(5) > div > span:nth-of-type(3)) by 763 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: $4.97 $4.97 $4.97 | overlaps "$9.46 $9.46 $9.46" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(2)) by 631 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: 6/6 6/6 6/6 | overlaps "5/5 5/5 5/5" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(6) > div > span:nth-of-type(3)) by 763 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: $9.46 $9.46 $9.46 | overlaps "$0.56 $0.56 $0.56" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(6) > span:nth-of-type(2)) by 631 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: 5/5 5/5 5/5 | overlaps "4/4 4/4 4/4" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(7) > div > span:nth-of-type(3)) by 763 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: $0.56 $0.56 $0.56 | overlaps "$0.43 $0.43 $0.43" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(7) > span:nth-of-type(2)) by 631 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: 4/4 4/4 4/4 | overlaps "1/2 1/2 1/2" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div > span:nth-of-type(4)) by 305 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: $0.43 $0.43 $0.43 | overlaps "$8.62 $8.62 $8.62" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(2)) by 252 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: 1/2 1/2 1/2 | overlaps "2/6 2/6 2/6" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div > span:nth-of-type(3)) by 763 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: $8.62 $8.62 $8.62 | overlaps "$0.01 $0.01 $0.01" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(2)) by 631 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: 2/6 2/6 2/6 | overlaps "6/8 6/8 6/8" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(3) > div > span:nth-of-type(3)) by 763 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: $0.01 $0.01 $0.01 | overlaps "$2.43 $2.43 $2.43" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(3) > span:nth-of-type(2)) by 631 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: 6/8 6/8 6/8 | overlaps "4/6 4/6 4/6" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(4) > div > span:nth-of-type(3)) by 763 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: $2.43 $2.43 $2.43 | overlaps "$2.29 $2.29 $2.29" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(4) > span:nth-of-type(2)) by 631 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: 4/6 4/6 4/6 | overlaps "6/6 6/6 6/6" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(5) > div > span:nth-of-type(3)) by 763 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: $2.29 $2.29 $2.29 | overlaps "$1.25 $1.25 $1.25" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(5) > span:nth-of-type(2)) by 631 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: 6/6 6/6 6/6 | overlaps "5/5 5/5 5/5" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(6) > div > span:nth-of-type(3)) by 763 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: $1.25 $1.25 $1.25 | overlaps "$1.15 $1.15 $1.15" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(6) > span:nth-of-type(2)) by 631 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: Agentiquette existing chapters Agentiquette existing chapter | overlaps "5/5 5/5 5/5" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(6) > div > span:nth-of-type(3)) by 649 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: Agentiquette existing chapters Agentiquette existing chapter | overlaps "$1.15 $1.15 $1.15" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(6) > span:nth-of-type(2)) by 537 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: Share of tokens Share of tokens Share of tokens | overlaps "100% 100% 100%" (div > section:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(2) > span:nth-of-type(2)) by 115 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: Calls Calls Calls | overlaps "104 104 104" (div > section:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(3)) by 369 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: Tokens Tokens Tokens | overlaps "133k 133k 133k" (div > section:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(4)) by 521 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: 100% 100% 100% | overlaps "— — —" (div > section:nth-of-type(3) > div:nth-of-type(3) > span:nth-of-type(2) > span:nth-of-type(2)) by 248 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: Score Score Score | overlaps "+11 +11 +11" (div > section:nth-of-type(4) > div:nth-of-type(2) > span:nth-of-type(5)) by 680 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: +11 +11 +11 | overlaps "+6 +6 +6" (div > section:nth-of-type(4) > div:nth-of-type(3) > span:nth-of-type(5)) by 598 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: +6 +6 +6 | overlaps "+4 +4 +4" (div > section:nth-of-type(4) > div:nth-of-type(4) > span:nth-of-type(5)) by 598 px² | no overlap with the text 3 times longer
+LT3 | fail | proven | page: this week this week this week | 119 px outside the page width | inside its frame
+LT2 | fail | flag | page: Opus 5.5 Opus 5.5 Opus 5.5 | cut by its own box: 99 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Opus 5.5 Opus 5.5 Opus 5.5 | cut by its own box: 99 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Fable 5.2 Fable 5.2 Fable 5.2 | cut by its own box: 103 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Opus 5.5 Opus 5.5 Opus 5.5 | cut by its own box: 99 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Refresh Product and Impact pages Refresh Product and Impact  | cut by its own box: 10 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Opus 5.5 Opus 5.5 Opus 5.5 | cut by its own box: 99 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Refresh Partner, Business, Contact pages Refresh Partner, Bu | cut by its own box: 128 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Opus 5.5 Opus 5.5 Opus 5.5 | cut by its own box: 99 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Opus 5.5 Opus 5.5 Opus 5.5 | cut by its own box: 99 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Opus 5.5 Opus 5.5 Opus 5.5 | cut by its own box: 99 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Opus 5.5 Opus 5.5 Opus 5.5 | cut by its own box: 99 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Fable 5.2 Fable 5.2 Fable 5.2 | cut by its own box: 103 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Haiku 5.5 Haiku 5.5 Haiku 5.5 | cut by its own box: 107 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Opus 5.5 Opus 5.5 Opus 5.5 | cut by its own box: 99 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Opus 5.5 Opus 5.5 Opus 5.5 | cut by its own box: 99 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Opus 5.5 Opus 5.5 Opus 5.5 | cut by its own box: 99 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Opus 5.5 Opus 5.5 Opus 5.5 | cut by its own box: 99 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Research: Research: Research: | cut by div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(6) > div > span:nth-of-type(2): 124 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: find the alara enactus website. find the chat aswell which h | cut by its own box: 539 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: “you and I came up with this” “you and I came up with this”  | cut by its own box: 227 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: “your doing a great job” “your doing a great job” “your doin | cut by its own box: 123 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: “report on the cell note” “report on the cell note” “report  | cut by its own box: 128 px wider, 0 px taller than the box | the whole text shows, or the box grows
+
+proven fail: 39  flag: 22  pass: 0

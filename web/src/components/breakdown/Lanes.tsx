@@ -1,4 +1,4 @@
-// The timeline under an opened agent: one lane per kind of work, always in the same order, on a shared time axis.
+// The activity rows in an agent's card: one lane per kind of work, always in the same order, on a shared time axis.
 // A server's stretches sit in the lane for what it was used for (Paper edits → Designing).
 import { Icon } from '../../icons/Icon'
 import { dur, tok } from '../../lib/format'
@@ -29,7 +29,8 @@ export function Lanes({ r, end }: { r: Run; end: number }) {
     {ACTS.filter(a => lanes.has(a)).map(a => lanes.get(a)!).map(l => (
       <div key={l.act} className="lane" style={{ '--c': `var(--a-${l.act})` } as React.CSSProperties}>
         <div className="who"><Icon name={l.act} /><b>{l.label}</b></div>
-        <div className="track">{l.bars.map((s, i) => (
+        {/* A kind of work that took no time shows an empty bar, no dot (board #54). */}
+        <div className="track">{dur(l.ms) !== '0s' && l.bars.map((s, i) => (
           <i key={i} style={{ left: `min(${pct(s.start).toFixed(2)}%, calc(100% - 3px))`, width: `${(pct(s.end) - pct(s.start)).toFixed(2)}%` }}
             data-tip={s.server ? `${l.label} in ${serverLabel(s.server)}` : l.label} data-sub={dur(s.end - s.start) + (s.tokens ? ' · ' + tok(s.tokens) + ' tokens' : '')} />
         ))}</div>

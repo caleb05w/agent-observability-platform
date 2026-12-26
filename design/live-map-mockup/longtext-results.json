@@ -1,0 +1,1599 @@
+{
+ "format": "harness-longtext/1",
+ "page": "http://localhost:8765/index.html",
+ "factor": 3,
+ "width": 1440,
+ "rows": [
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+    "text": "Cost Cost Cost",
+    "view": null,
+    "box": [
+     1093.63,
+     51.5,
+     54.38,
+     36
+    ],
+    "base_box": [
+     1122.31,
+     61.5,
+     25.69,
+     16
+    ]
+   },
+   "measured": "overlaps \"$9.60 $9.60 $9.60\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)) by 174 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div > span:nth-of-type(4)",
+    "text": "2/4 2/4 2/4",
+    "view": null,
+    "box": [
+     1032,
+     82,
+     38.17,
+     56
+    ],
+    "base_box": [
+     1032,
+     102,
+     38.17,
+     16
+    ]
+   },
+   "measured": "overlaps \"4/6 4/6 4/6\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div > span:nth-of-type(3)) by 763 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+    "text": "$9.60 $9.60 $9.60",
+    "view": null,
+    "box": [
+     1112.44,
+     82,
+     31.56,
+     56
+    ],
+    "base_box": [
+     1112.44,
+     102,
+     31.56,
+     16
+    ]
+   },
+   "measured": "overlaps \"$2.58 $2.58 $2.58\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(2)) by 631 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div > span:nth-of-type(3)",
+    "text": "4/6 4/6 4/6",
+    "view": null,
+    "box": [
+     1032,
+     118,
+     38.17,
+     56
+    ],
+    "base_box": [
+     1032,
+     138,
+     38.17,
+     16
+    ]
+   },
+   "measured": "overlaps \"2/3 2/3 2/3\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div > span:nth-of-type(4)) by 305 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(2)",
+    "text": "$2.58 $2.58 $2.58",
+    "view": null,
+    "box": [
+     1112.44,
+     118,
+     31.56,
+     56
+    ],
+    "base_box": [
+     1112.44,
+     138,
+     31.56,
+     16
+    ]
+   },
+   "measured": "overlaps \"$8.60 $8.60 $8.60\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2)) by 252 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div > span:nth-of-type(4)",
+    "text": "2/3 2/3 2/3",
+    "view": null,
+    "box": [
+     1032,
+     166,
+     38.17,
+     56
+    ],
+    "base_box": [
+     1032,
+     186,
+     38.17,
+     16
+    ]
+   },
+   "measured": "overlaps \"2/8 2/8 2/8\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div > span:nth-of-type(3)) by 763 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2)",
+    "text": "$8.60 $8.60 $8.60",
+    "view": null,
+    "box": [
+     1112.44,
+     166,
+     31.56,
+     56
+    ],
+    "base_box": [
+     1112.44,
+     186,
+     31.56,
+     16
+    ]
+   },
+   "measured": "overlaps \"$2.87 $2.87 $2.87\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(2)) by 631 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div > span:nth-of-type(3)",
+    "text": "2/8 2/8 2/8",
+    "view": null,
+    "box": [
+     1032,
+     202,
+     38.17,
+     56
+    ],
+    "base_box": [
+     1032,
+     222,
+     38.17,
+     16
+    ]
+   },
+   "measured": "overlaps \"2/8 2/8 2/8\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div > span:nth-of-type(3)) by 763 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(2)",
+    "text": "$2.87 $2.87 $2.87",
+    "view": null,
+    "box": [
+     1112.44,
+     202,
+     31.56,
+     56
+    ],
+    "base_box": [
+     1112.44,
+     222,
+     31.56,
+     16
+    ]
+   },
+   "measured": "overlaps \"$2.84 $2.84 $2.84\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(2)) by 631 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div > span:nth-of-type(3)",
+    "text": "2/8 2/8 2/8",
+    "view": null,
+    "box": [
+     1032,
+     238,
+     38.17,
+     56
+    ],
+    "base_box": [
+     1032,
+     258,
+     38.17,
+     16
+    ]
+   },
+   "measured": "overlaps \"4/7 4/7 4/7\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > div > span:nth-of-type(3)) by 763 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(2)",
+    "text": "$2.84 $2.84 $2.84",
+    "view": null,
+    "box": [
+     1112.44,
+     238,
+     31.56,
+     56
+    ],
+    "base_box": [
+     1112.44,
+     258,
+     31.56,
+     16
+    ]
+   },
+   "measured": "overlaps \"$4.97 $4.97 $4.97\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > span:nth-of-type(2)) by 631 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > div > span:nth-of-type(3)",
+    "text": "4/7 4/7 4/7",
+    "view": null,
+    "box": [
+     1032,
+     274,
+     38.17,
+     56
+    ],
+    "base_box": [
+     1032,
+     294,
+     38.17,
+     16
+    ]
+   },
+   "measured": "overlaps \"6/6 6/6 6/6\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(5) > div > span:nth-of-type(3)) by 763 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > span:nth-of-type(2)",
+    "text": "$4.97 $4.97 $4.97",
+    "view": null,
+    "box": [
+     1112.44,
+     274,
+     31.56,
+     56
+    ],
+    "base_box": [
+     1112.44,
+     294,
+     31.56,
+     16
+    ]
+   },
+   "measured": "overlaps \"$9.46 $9.46 $9.46\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(2)) by 631 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(5) > div > span:nth-of-type(3)",
+    "text": "6/6 6/6 6/6",
+    "view": null,
+    "box": [
+     1032,
+     310,
+     38.17,
+     56
+    ],
+    "base_box": [
+     1032,
+     330,
+     38.17,
+     16
+    ]
+   },
+   "measured": "overlaps \"5/5 5/5 5/5\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(6) > div > span:nth-of-type(3)) by 763 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(2)",
+    "text": "$9.46 $9.46 $9.46",
+    "view": null,
+    "box": [
+     1112.44,
+     310,
+     31.56,
+     56
+    ],
+    "base_box": [
+     1112.44,
+     330,
+     31.56,
+     16
+    ]
+   },
+   "measured": "overlaps \"$0.56 $0.56 $0.56\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(6) > span:nth-of-type(2)) by 631 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(6) > div > span:nth-of-type(3)",
+    "text": "5/5 5/5 5/5",
+    "view": null,
+    "box": [
+     1032,
+     346,
+     38.17,
+     56
+    ],
+    "base_box": [
+     1032,
+     366,
+     38.17,
+     16
+    ]
+   },
+   "measured": "overlaps \"4/4 4/4 4/4\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(7) > div > span:nth-of-type(3)) by 763 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(6) > span:nth-of-type(2)",
+    "text": "$0.56 $0.56 $0.56",
+    "view": null,
+    "box": [
+     1112.44,
+     346,
+     31.56,
+     56
+    ],
+    "base_box": [
+     1112.44,
+     366,
+     31.56,
+     16
+    ]
+   },
+   "measured": "overlaps \"$0.43 $0.43 $0.43\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(7) > span:nth-of-type(2)) by 631 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(7) > div > span:nth-of-type(3)",
+    "text": "4/4 4/4 4/4",
+    "view": null,
+    "box": [
+     1032,
+     382,
+     38.17,
+     56
+    ],
+    "base_box": [
+     1032,
+     402,
+     38.17,
+     16
+    ]
+   },
+   "measured": "overlaps \"1/2 1/2 1/2\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div > span:nth-of-type(4)) by 305 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(7) > span:nth-of-type(2)",
+    "text": "$0.43 $0.43 $0.43",
+    "view": null,
+    "box": [
+     1112.44,
+     382,
+     31.56,
+     56
+    ],
+    "base_box": [
+     1112.44,
+     402,
+     31.56,
+     16
+    ]
+   },
+   "measured": "overlaps \"$8.62 $8.62 $8.62\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(2)) by 252 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div > span:nth-of-type(4)",
+    "text": "1/2 1/2 1/2",
+    "view": null,
+    "box": [
+     1032,
+     430,
+     38.17,
+     56
+    ],
+    "base_box": [
+     1032,
+     450,
+     38.17,
+     16
+    ]
+   },
+   "measured": "overlaps \"2/6 2/6 2/6\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div > span:nth-of-type(3)) by 763 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(2)",
+    "text": "$8.62 $8.62 $8.62",
+    "view": null,
+    "box": [
+     1112.44,
+     430,
+     31.56,
+     56
+    ],
+    "base_box": [
+     1112.44,
+     450,
+     31.56,
+     16
+    ]
+   },
+   "measured": "overlaps \"$0.01 $0.01 $0.01\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(2)) by 631 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div > span:nth-of-type(3)",
+    "text": "2/6 2/6 2/6",
+    "view": null,
+    "box": [
+     1032,
+     466,
+     38.17,
+     56
+    ],
+    "base_box": [
+     1032,
+     486,
+     38.17,
+     16
+    ]
+   },
+   "measured": "overlaps \"6/8 6/8 6/8\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(3) > div > span:nth-of-type(3)) by 763 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(2)",
+    "text": "$0.01 $0.01 $0.01",
+    "view": null,
+    "box": [
+     1112.44,
+     466,
+     31.56,
+     56
+    ],
+    "base_box": [
+     1112.44,
+     486,
+     31.56,
+     16
+    ]
+   },
+   "measured": "overlaps \"$2.43 $2.43 $2.43\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(3) > span:nth-of-type(2)) by 631 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(3) > div > span:nth-of-type(3)",
+    "text": "6/8 6/8 6/8",
+    "view": null,
+    "box": [
+     1032,
+     502,
+     38.17,
+     56
+    ],
+    "base_box": [
+     1032,
+     522,
+     38.17,
+     16
+    ]
+   },
+   "measured": "overlaps \"4/6 4/6 4/6\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(4) > div > span:nth-of-type(3)) by 763 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(3) > span:nth-of-type(2)",
+    "text": "$2.43 $2.43 $2.43",
+    "view": null,
+    "box": [
+     1112.44,
+     502,
+     31.56,
+     56
+    ],
+    "base_box": [
+     1112.44,
+     522,
+     31.56,
+     16
+    ]
+   },
+   "measured": "overlaps \"$2.29 $2.29 $2.29\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(4) > span:nth-of-type(2)) by 631 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(4) > div > span:nth-of-type(3)",
+    "text": "4/6 4/6 4/6",
+    "view": null,
+    "box": [
+     1032,
+     538,
+     38.17,
+     56
+    ],
+    "base_box": [
+     1032,
+     558,
+     38.17,
+     16
+    ]
+   },
+   "measured": "overlaps \"6/6 6/6 6/6\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(5) > div > span:nth-of-type(3)) by 763 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(4) > span:nth-of-type(2)",
+    "text": "$2.29 $2.29 $2.29",
+    "view": null,
+    "box": [
+     1112.44,
+     538,
+     31.56,
+     56
+    ],
+    "base_box": [
+     1112.44,
+     558,
+     31.56,
+     16
+    ]
+   },
+   "measured": "overlaps \"$1.25 $1.25 $1.25\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(5) > span:nth-of-type(2)) by 631 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(5) > div > span:nth-of-type(3)",
+    "text": "6/6 6/6 6/6",
+    "view": null,
+    "box": [
+     1032,
+     574,
+     38.17,
+     56
+    ],
+    "base_box": [
+     1032,
+     594,
+     38.17,
+     16
+    ]
+   },
+   "measured": "overlaps \"5/5 5/5 5/5\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(6) > div > span:nth-of-type(3)) by 763 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(5) > span:nth-of-type(2)",
+    "text": "$1.25 $1.25 $1.25",
+    "view": null,
+    "box": [
+     1112.44,
+     574,
+     31.56,
+     56
+    ],
+    "base_box": [
+     1112.44,
+     594,
+     31.56,
+     16
+    ]
+   },
+   "measured": "overlaps \"$1.15 $1.15 $1.15\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(6) > span:nth-of-type(2)) by 631 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(6) > div > span:nth-of-type(2) > span:nth-of-type(2)",
+    "text": "Agentiquette existing chapters Agentiquette existing chapter",
+    "view": null,
+    "box": [
+     598.61,
+     629,
+     549.73,
+     17
+    ],
+    "base_box": [
+     472.88,
+     629,
+     181.08,
+     17
+    ]
+   },
+   "measured": "overlaps \"5/5 5/5 5/5\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(6) > div > span:nth-of-type(3)) by 649 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(6) > div > span:nth-of-type(2) > span:nth-of-type(2)",
+    "text": "Agentiquette existing chapters Agentiquette existing chapter",
+    "view": null,
+    "box": [
+     598.61,
+     629,
+     549.73,
+     17
+    ],
+    "base_box": [
+     472.88,
+     629,
+     181.08,
+     17
+    ]
+   },
+   "measured": "overlaps \"$1.15 $1.15 $1.15\" (div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(6) > span:nth-of-type(2)) by 537 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1)",
+    "text": "Share of tokens Share of tokens Share of tokens",
+    "view": null,
+    "box": [
+     916,
+     1090.5,
+     86.73,
+     56
+    ],
+    "base_box": [
+     916,
+     998.5,
+     86.73,
+     16
+    ]
+   },
+   "measured": "overlaps \"100% 100% 100%\" (div > section:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(2) > span:nth-of-type(2)) by 115 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(2)",
+    "text": "Calls Calls Calls",
+    "view": null,
+    "box": [
+     1060.66,
+     1090.5,
+     27.34,
+     56
+    ],
+    "base_box": [
+     1060.66,
+     998.5,
+     27.34,
+     16
+    ]
+   },
+   "measured": "overlaps \"104 104 104\" (div > section:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(3)) by 369 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(3)",
+    "text": "Tokens Tokens Tokens",
+    "view": null,
+    "box": [
+     1129.41,
+     1090.5,
+     38.59,
+     56
+    ],
+    "base_box": [
+     1129.41,
+     998.5,
+     38.59,
+     16
+    ]
+   },
+   "measured": "overlaps \"133k 133k 133k\" (div > section:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(4)) by 521 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(2) > span:nth-of-type(2)",
+    "text": "100% 100% 100%",
+    "view": null,
+    "box": [
+     997.84,
+     1123,
+     30.16,
+     56
+    ],
+    "base_box": [
+     997.84,
+     1031,
+     30.16,
+     16
+    ]
+   },
+   "measured": "overlaps \"— — —\" (div > section:nth-of-type(3) > div:nth-of-type(3) > span:nth-of-type(2) > span:nth-of-type(2)) by 248 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(4) > div:nth-of-type(1) > span",
+    "text": "Score Score Score",
+    "view": null,
+    "box": [
+     1136.16,
+     1254.5,
+     31.84,
+     56
+    ],
+    "base_box": [
+     1136.16,
+     1162.5,
+     31.84,
+     16
+    ]
+   },
+   "measured": "overlaps \"+11 +11 +11\" (div > section:nth-of-type(4) > div:nth-of-type(2) > span:nth-of-type(5)) by 680 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(4) > div:nth-of-type(2) > span:nth-of-type(5)",
+    "text": "+11 +11 +11",
+    "view": null,
+    "box": [
+     1128,
+     1287,
+     37.11,
+     56
+    ],
+    "base_box": [
+     1130.89,
+     1195,
+     37.11,
+     16
+    ]
+   },
+   "measured": "overlaps \"+6 +6 +6\" (div > section:nth-of-type(4) > div:nth-of-type(3) > span:nth-of-type(5)) by 598 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > section:nth-of-type(4) > div:nth-of-type(3) > span:nth-of-type(5)",
+    "text": "+6 +6 +6",
+    "view": null,
+    "box": [
+     1128,
+     1323,
+     29.91,
+     56
+    ],
+    "base_box": [
+     1138.09,
+     1231,
+     29.91,
+     16
+    ]
+   },
+   "measured": "overlaps \"+4 +4 +4\" (div > section:nth-of-type(4) > div:nth-of-type(4) > span:nth-of-type(5)) by 598 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT3",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > div > span:nth-of-type(3) > span > span",
+    "text": "this week this week this week",
+    "view": null,
+    "box": [
+     1390.16,
+     18,
+     168.84,
+     16
+    ],
+    "base_box": [
+     1071.72,
+     18,
+     56.28,
+     16
+    ]
+   },
+   "measured": "119 px outside the page width",
+   "expected": "inside its frame",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div > span:nth-of-type(1)",
+    "text": "Opus 5.5 Opus 5.5 Opus 5.5",
+    "view": null,
+    "box": [
+     298,
+     100,
+     68,
+     20
+    ],
+    "base_box": [
+     298,
+     100,
+     68,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 99 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div > span:nth-of-type(1)",
+    "text": "Opus 5.5 Opus 5.5 Opus 5.5",
+    "view": null,
+    "box": [
+     334,
+     136,
+     68,
+     20
+    ],
+    "base_box": [
+     334,
+     136,
+     68,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 99 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div > span:nth-of-type(1)",
+    "text": "Fable 5.2 Fable 5.2 Fable 5.2",
+    "view": null,
+    "box": [
+     298,
+     184,
+     68,
+     20
+    ],
+    "base_box": [
+     298,
+     184,
+     68,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 103 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div > span:nth-of-type(1)",
+    "text": "Opus 5.5 Opus 5.5 Opus 5.5",
+    "view": null,
+    "box": [
+     334,
+     220,
+     68,
+     20
+    ],
+    "base_box": [
+     334,
+     220,
+     68,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 99 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div > span:nth-of-type(2)",
+    "text": "Refresh Product and Impact pages Refresh Product and Impact ",
+    "view": null,
+    "box": [
+     410,
+     220,
+     614,
+     20
+    ],
+    "base_box": [
+     410,
+     220,
+     205.69,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 10 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div > span:nth-of-type(1)",
+    "text": "Opus 5.5 Opus 5.5 Opus 5.5",
+    "view": null,
+    "box": [
+     334,
+     256,
+     68,
+     20
+    ],
+    "base_box": [
+     334,
+     256,
+     68,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 99 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div > span:nth-of-type(2)",
+    "text": "Refresh Partner, Business, Contact pages Refresh Partner, Bu",
+    "view": null,
+    "box": [
+     410,
+     256,
+     614,
+     20
+    ],
+    "base_box": [
+     410,
+     256,
+     245.13,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 128 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > div > span:nth-of-type(1)",
+    "text": "Opus 5.5 Opus 5.5 Opus 5.5",
+    "view": null,
+    "box": [
+     334,
+     292,
+     68,
+     20
+    ],
+    "base_box": [
+     334,
+     292,
+     68,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 99 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(5) > div > span:nth-of-type(1)",
+    "text": "Opus 5.5 Opus 5.5 Opus 5.5",
+    "view": null,
+    "box": [
+     334,
+     328,
+     68,
+     20
+    ],
+    "base_box": [
+     334,
+     328,
+     68,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 99 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(6) > div > span:nth-of-type(1)",
+    "text": "Opus 5.5 Opus 5.5 Opus 5.5",
+    "view": null,
+    "box": [
+     334,
+     364,
+     68,
+     20
+    ],
+    "base_box": [
+     334,
+     364,
+     68,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 99 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(7) > div > span:nth-of-type(1)",
+    "text": "Opus 5.5 Opus 5.5 Opus 5.5",
+    "view": null,
+    "box": [
+     334,
+     400,
+     68,
+     20
+    ],
+    "base_box": [
+     334,
+     400,
+     68,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 99 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div > span:nth-of-type(1)",
+    "text": "Fable 5.2 Fable 5.2 Fable 5.2",
+    "view": null,
+    "box": [
+     298,
+     448,
+     68,
+     20
+    ],
+    "base_box": [
+     298,
+     448,
+     68,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 103 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div > span:nth-of-type(1)",
+    "text": "Haiku 5.5 Haiku 5.5 Haiku 5.5",
+    "view": null,
+    "box": [
+     334,
+     484,
+     68,
+     20
+    ],
+    "base_box": [
+     334,
+     484,
+     68,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 107 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(3) > div > span:nth-of-type(1)",
+    "text": "Opus 5.5 Opus 5.5 Opus 5.5",
+    "view": null,
+    "box": [
+     334,
+     520,
+     68,
+     20
+    ],
+    "base_box": [
+     334,
+     520,
+     68,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 99 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(4) > div > span:nth-of-type(1)",
+    "text": "Opus 5.5 Opus 5.5 Opus 5.5",
+    "view": null,
+    "box": [
+     334,
+     556,
+     68,
+     20
+    ],
+    "base_box": [
+     334,
+     556,
+     68,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 99 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(5) > div > span:nth-of-type(1)",
+    "text": "Opus 5.5 Opus 5.5 Opus 5.5",
+    "view": null,
+    "box": [
+     334,
+     592,
+     68,
+     20
+    ],
+    "base_box": [
+     334,
+     592,
+     68,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 99 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(6) > div > span:nth-of-type(1)",
+    "text": "Opus 5.5 Opus 5.5 Opus 5.5",
+    "view": null,
+    "box": [
+     334,
+     628,
+     68,
+     20
+    ],
+    "base_box": [
+     334,
+     628,
+     68,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 99 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(6) > div > span:nth-of-type(2) > span:nth-of-type(1)",
+    "text": "Research: Research: Research:",
+    "view": null,
+    "box": [
+     410,
+     629,
+     185.36,
+     17
+    ],
+    "base_box": [
+     410,
+     629,
+     59.63,
+     17
+    ]
+   },
+   "measured": "cut by div > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(6) > div > span:nth-of-type(2): 124 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > section:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1)",
+    "text": "find the alara enactus website. find the chat aswell which h",
+    "view": null,
+    "box": [
+     340,
+     875,
+     706.56,
+     20
+    ],
+    "base_box": [
+     340,
+     819,
+     770.19,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 539 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > section:nth-of-type(4) > div:nth-of-type(2) > span:nth-of-type(4)",
+    "text": "“you and I came up with this” “you and I came up with this” ",
+    "view": null,
+    "box": [
+     821.95,
+     1305,
+     296.05,
+     20
+    ],
+    "base_box": [
+     482.98,
+     1193,
+     635.02,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 227 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > section:nth-of-type(4) > div:nth-of-type(3) > span:nth-of-type(4)",
+    "text": "“your doing a great job” “your doing a great job” “your doin",
+    "view": null,
+    "box": [
+     817.7,
+     1341,
+     300.3,
+     20
+    ],
+    "base_box": [
+     481.58,
+     1229,
+     636.42,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 123 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > section:nth-of-type(4) > div:nth-of-type(4) > span:nth-of-type(4)",
+    "text": "“report on the cell note” “report on the cell note” “report ",
+    "view": null,
+    "box": [
+     817.7,
+     1377,
+     300.3,
+     20
+    ],
+    "base_box": [
+     481.58,
+     1265,
+     636.42,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 128 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  }
+ ],
+ "counts": {
+  "fail_proven": 39,
+  "fail_flag": 22,
+  "pass": 0
+ }
+}

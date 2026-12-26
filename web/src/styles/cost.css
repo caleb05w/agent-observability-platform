@@ -1,0 +1,10 @@
+/* Top bar: total cost for the timeframe. Hover shows tokens and the last 10 minutes; click opens the timeframe menu. */
+.costw { position: relative; margin-left: auto; flex: none; }
+.costb { display: flex; align-items: center; gap: 4px; height: 28px; padding: 0 8px; border-radius: 6px; font-size: 12px; line-height: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; cursor: default; }
+.costb[aria-haspopup] { cursor: pointer; }
+.costb[aria-haspopup]:hover, .costb[aria-expanded="true"] { background: var(--hover); }
+.costb b { display: inline-flex; align-items: center; font-weight: 500; color: var(--fg); }
+.costb i { font-style: normal; font-weight: 400; color: var(--fg2); }
+.costb b i { margin-right: 4px; }
+/* The page's menu part, holding the timeframes; grows out of the cost. */
+.menu.cmenu { left: 0; top: 34px; min-width: 144px; }

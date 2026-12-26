@@ -1,0 +1,3 @@
+/* Rolling numbers (components/Roll.tsx): a changed character slides up from below its line (WAAPI, set in the component). */
+.roll { display: inline-flex; overflow: hidden; vertical-align: top; font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
+.roll .rc { display: inline-block; white-space: pre; }

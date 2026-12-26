@@ -1,0 +1,1083 @@
+{
+ "format": "harness-check-results/1",
+ "facts": {
+  "kind": "code",
+  "input": "http://localhost:4791",
+  "width": 1440,
+  "height": 900
+ },
+ "tokens": "build :root custom properties of http://localhost:4791 (tokens-from-root)",
+ "config": {
+  "near_miss_min": 1.0,
+  "near_miss_max": 8.0,
+  "pane_min_height": 120,
+  "edge_near": 32,
+  "equal_tolerance": 1.0,
+  "band_share": 0.9,
+  "landmark_share": 0.5,
+  "container_min": 40,
+  "gap_tolerance": 2.0,
+  "gap_max": 160,
+  "filled_alpha": 0.6,
+  "filled_contrast": 3.0,
+  "max_text_levels": 3,
+  "min_font_size": 12,
+  "min_font_weight": 400,
+  "contrast_normal": 4.5,
+  "contrast_large": 3.0,
+  "large_size": 24,
+  "bold_large_size": 18.66,
+  "scale": 4,
+  "color_channel_tolerance": 1,
+  "color_alpha_tolerance": 0.005,
+  "pill_share": 0.5,
+  "overflow_tolerance": 1.0,
+  "pair_tolerance": 1.0,
+  "radius_tolerance": 2.0,
+  "radius_padding_max": 16,
+  "body_max_size": 20,
+  "line_ch": 66,
+  "line_ch_proven": 72,
+  "max_border_depth": 3,
+  "progress_fill_contrast": 1.2,
+  "top_share": 0.25,
+  "nav_gap_max": 16,
+  "icon_max": 24,
+  "icon_box_max": 48,
+  "picture_share": 0.5,
+  "clickable_contrast": 1.1,
+  "divider_tolerance": 1.0,
+  "divider_max_h": 2.0,
+  "divider_min_w": 24,
+  "max_weights": 2,
+  "max_text_greys": 3,
+  "grey_spread": 16,
+  "chroma_min": 24,
+  "accent_tolerance": 6,
+  "grey_tolerance": 3,
+  "on_levels": 2,
+  "row_min_w": 48,
+  "row_max_h": 80,
+  "side_bar_max_w": 4,
+  "side_bar_share": 0.5,
+  "shortcut_right_tol": 2.0,
+  "chart_grey_chroma": 0.035,
+  "chart_grey_l_min": 0.2,
+  "chart_grey_l_max": 0.9,
+  "chart_track_contrast": 1.5,
+  "same_hue_degrees": 8,
+  "same_hue_light_gap": 0.2,
+  "palette_tolerance": 2,
+  "stack_gap_max": 8,
+  "stack_max_lines": 2,
+  "line_overlap": 0.5,
+  "line_join_gap": 32,
+  "stack_side_overlap": 0.5,
+  "control_max_h": 48
+ },
+ "gate": [
+  "S1",
+  "S3",
+  "H19",
+  "S12",
+  "H25",
+  "H26",
+  "H27",
+  "S8",
+  "S18"
+ ],
+ "measured": {
+  "frames": 1,
+  "elements": 346,
+  "buttons": 20,
+  "text_blocks": 126,
+  "content": 186
+ },
+ "empty": false,
+ "gate_cannot_check": [
+  "S3"
+ ],
+ "counts": {
+  "must_fix": 16,
+  "report_only": 12,
+  "fail_proven": 22,
+  "fail_flag": 6,
+  "pass": 21,
+  "cannot_check": 2
+ },
+ "rows": [
+  {
+   "check": "S3",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#agents > div:nth-of-type(1) > div > div:nth-of-type(1) > span",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 272,
+     "y": 107,
+     "w": 18,
+     "h": 18
+    }
+   },
+   "measured": "colour #d97757 on 15 uses (background 15)",
+   "expected": "a token colour",
+   "note": "tokens: build :root custom properties of http://localhost:4791 (tokens-from-root)",
+   "gate": true
+  },
+  {
+   "check": "S3",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#agents > div:nth-of-type(2) > div > div:nth-of-type(1) > span:nth-of-type(2) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 317,
+     "y": 152,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "colour #fae9dd on 1 uses (background 1)",
+   "expected": "a token colour",
+   "note": "tokens: build :root custom properties of http://localhost:4791 (tokens-from-root)",
+   "gate": true
+  },
+  {
+   "check": "S3",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "fonts: Geist Variable",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S3",
+   "status": "cannot-check",
+   "certainty": null,
+   "where": null,
+   "measured": null,
+   "expected": null,
+   "note": "The tokens have no font sizes. Add it to :root in the theme file in workbench/src/themes/ and run with --tokens root, or add it to the token file.",
+   "gate": false
+  },
+  {
+   "check": "S3",
+   "status": "cannot-check",
+   "certainty": null,
+   "where": null,
+   "measured": null,
+   "expected": null,
+   "note": "The tokens have no radii. Add it to :root in the theme file in workbench/src/themes/ and run with --tokens root, or add it to the token file.",
+   "gate": false
+  },
+  {
+   "check": "H9",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "#body > div:nth-of-type(1) > section > div:nth-of-type(2)",
+    "name": ".fold",
+    "text": "Earlier agents",
+    "view": "page",
+    "box": {
+     "x": 279.8,
+     "y": 218,
+     "w": 113.0,
+     "h": 32
+    }
+   },
+   "measured": "left edge x 279.83 vs x 272 of the element above ('Agents'): 7.83px off",
+   "expected": "the same left edge, or an offset larger than 8px that is a choice",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H9",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "#servers > div:nth-of-type(2)",
+    "name": ".fold",
+    "text": "T3 Code",
+    "view": "page",
+    "box": {
+     "x": 273,
+     "y": 790,
+     "w": 895.0,
+     "h": 20
+    }
+   },
+   "measured": "left edge x 273 vs x 276.17 of the element above ('Subagent-deck'): 3.17px off",
+   "expected": "the same left edge, or an offset larger than 8px that is a choice",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H9",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "#sec-mem > button:nth-of-type(1)",
+    "name": ".hist-h.mem-more",
+    "text": "+1 more",
+    "view": "page",
+    "box": {
+     "x": 279.8,
+     "y": 1036,
+     "w": 62.4,
+     "h": 20
+    }
+   },
+   "measured": "left edge x 279.83 vs x 272 of the element above ('Rework Agent Observabili...'): 7.83px off",
+   "expected": "the same left edge, or an offset larger than 8px that is a choice",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H9",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "#sec-mem > div:nth-of-type(3)",
+    "name": ".mem-h",
+    "text": "Rules learned",
+    "view": "page",
+    "box": {
+     "x": 272,
+     "y": 1078,
+     "w": 74.9,
+     "h": 20
+    }
+   },
+   "measured": "left edge x 272 vs x 279.83 of the element above ('+1 more'): 7.83px off",
+   "expected": "the same left edge, or an offset larger than 8px that is a choice",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H13",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "no near-miss found",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H16",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "no near-miss found",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H17",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "0 edge controls, equal insets",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H15",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "0 cards and boxes, equal insets (page sections not checked)",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H6",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "#agents > div:nth-of-type(1) > div",
+    "name": ".row.map.done.orch.parent.open",
+    "text": "Opus 5.5",
+    "view": "page",
+    "box": {
+     "x": 272,
+     "y": 106,
+     "w": 888.7,
+     "h": 20
+    }
+   },
+   "measured": "body to action gaps: 14.5, 18.5 px over 3 pairs; 1 differ from 14.5",
+   "expected": "one gap for one relationship",
+   "note": "a model decides if these pairs are the same relationship",
+   "gate": false
+  },
+  {
+   "check": "H10",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "filled actions per view: page 0",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H5",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#root",
+    "name": "#root",
+    "text": "Rework Agent Observability UI",
+    "view": "page",
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 1284
+    }
+   },
+   "measured": "4 text levels: 13/500, 13/400, 12/500, 12/400",
+   "expected": "3 levels or fewer (size/weight)",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H4",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "no text larger than its surface heading",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S6",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#sec-mem > ul > li:nth-of-type(1) > span:nth-of-type(3)",
+    "name": ".rs.up",
+    "text": "+1",
+    "view": "page",
+    "box": {
+     "x": 1156.7,
+     "y": 1112,
+     "w": 11.3,
+     "h": 20
+    }
+   },
+   "measured": "contrast 3.41:1 (#1a9f5c on #ffffff)",
+   "expected": "4.5:1 or more (WCAG AA)",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S10",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#agents > div:nth-of-type(2) > div > div:nth-of-type(1) > span:nth-of-type(2) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 317,
+     "y": 152,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(1) > span:nth-of-type(2))",
+   "expected": "outer radius = inner radius + padding, within 2px",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S11",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "0 body text blocks, 66ch or less",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H18",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "no 3 bordered boxes inside each other",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H19",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "0 progress indicators; nothing that cannot be clicked looks like a button",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H20",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "0 progress indicators at the top right",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H21",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "0 Back and Skip controls, grouped with Next",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#sec-mem > ul > li:nth-of-type(1) > span:nth-of-type(2) > span",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 957.4,
+     "y": 1114,
+     "w": 16,
+     "h": 16
+    }
+   },
+   "measured": "icon 11x11 in a filled box 16x16 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#sec-mem > ul > li:nth-of-type(2) > span:nth-of-type(2) > span",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 957.8,
+     "y": 1150,
+     "w": 16,
+     "h": 16
+    }
+   },
+   "measured": "icon 11x11 in a filled box 16x16 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#sec-mem > ul > li:nth-of-type(3) > span:nth-of-type(2) > span",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 957.8,
+     "y": 1186,
+     "w": 16,
+     "h": 16
+    }
+   },
+   "measured": "icon 11x11 in a filled box 16x16 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H23",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "0 top pictures, full bleed",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S12",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "0 pill buttons, card radius large enough",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H25",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "1 forward action or none per card (each row of a list is its own card)",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H26",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "each icon set has one style",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H27",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "no icon cramps its list",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S8",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#root > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2)",
+    "name": ".switch",
+    "text": "Rework Agent Observability UI",
+    "view": "page",
+    "box": {
+     "x": 264,
+     "y": 16,
+     "w": 291.0,
+     "h": 32
+    }
+   },
+   "measured": "button 'Rework Agent Observability UI': fill none at 1.00:1, no border",
+   "expected": "a fill at 1.1:1 or more, or a visible border",
+   "note": null,
+   "gate": true
+  },
+  {
+   "check": "S8",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#body > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(1) > div > button",
+    "name": ".req-a",
+    "text": "Opus 5.5",
+    "view": "page",
+    "box": {
+     "x": 332,
+     "y": 348,
+     "w": 836,
+     "h": 28
+    }
+   },
+   "measured": "button 'Opus 5.5': fill none at 1.00:1, no border",
+   "expected": "a fill at 1.1:1 or more, or a visible border",
+   "note": null,
+   "gate": true
+  },
+  {
+   "check": "S8",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#body > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(2) > div > button:nth-of-type(1)",
+    "name": ".req-a",
+    "text": "Opus 5.5",
+    "view": "page",
+    "box": {
+     "x": 332,
+     "y": 417,
+     "w": 836,
+     "h": 28
+    }
+   },
+   "measured": "button 'Opus 5.5': fill none at 1.00:1, no border",
+   "expected": "a fill at 1.1:1 or more, or a visible border",
+   "note": null,
+   "gate": true
+  },
+  {
+   "check": "S8",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#body > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(2) > div > button:nth-of-type(2)",
+    "name": ".req-a",
+    "text": "Opus 5.5",
+    "view": "page",
+    "box": {
+     "x": 332,
+     "y": 445,
+     "w": 836,
+     "h": 28
+    }
+   },
+   "measured": "button 'Opus 5.5': fill none at 1.00:1, no border",
+   "expected": "a fill at 1.1:1 or more, or a visible border",
+   "note": null,
+   "gate": true
+  },
+  {
+   "check": "S8",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#body > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(3) > div > button",
+    "name": ".req-a",
+    "text": "Opus 5.5",
+    "view": "page",
+    "box": {
+     "x": 332,
+     "y": 514,
+     "w": 836,
+     "h": 28
+    }
+   },
+   "measured": "button 'Opus 5.5': fill none at 1.00:1, no border",
+   "expected": "a fill at 1.1:1 or more, or a visible border",
+   "note": null,
+   "gate": true
+  },
+  {
+   "check": "S8",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#body > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(4) > div > button",
+    "name": ".req-a",
+    "text": "Fable 5.2",
+    "view": "page",
+    "box": {
+     "x": 332,
+     "y": 583,
+     "w": 836,
+     "h": 28
+    }
+   },
+   "measured": "button 'Fable 5.2': fill none at 1.00:1, no border",
+   "expected": "a fill at 1.1:1 or more, or a visible border",
+   "note": null,
+   "gate": true
+  },
+  {
+   "check": "S8",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#body > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(5) > div > button",
+    "name": ".req-a",
+    "text": "Fable 5.2",
+    "view": "page",
+    "box": {
+     "x": 332,
+     "y": 652,
+     "w": 836,
+     "h": 28
+    }
+   },
+   "measured": "button 'Fable 5.2': fill none at 1.00:1, no border",
+   "expected": "a fill at 1.1:1 or more, or a visible border",
+   "note": null,
+   "gate": true
+  },
+  {
+   "check": "S8",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#servers > div:nth-of-type(2) > div",
+    "name": ".srv.past.parent",
+    "text": "T3 Code",
+    "view": "page",
+    "box": {
+     "x": 272,
+     "y": 782,
+     "w": 896,
+     "h": 36
+    }
+   },
+   "measured": "button 'T3 Code': fill none at 1.00:1, no border",
+   "expected": "a fill at 1.1:1 or more, or a visible border",
+   "note": null,
+   "gate": true
+  },
+  {
+   "check": "S8",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#servers > div:nth-of-type(3) > div",
+    "name": ".srv.past.parent",
+    "text": "Mobbin",
+    "view": "page",
+    "box": {
+     "x": 272,
+     "y": 818,
+     "w": 896,
+     "h": 36
+    }
+   },
+   "measured": "button 'Mobbin': fill none at 1.00:1, no border",
+   "expected": "a fill at 1.1:1 or more, or a visible border",
+   "note": null,
+   "gate": true
+  },
+  {
+   "check": "S16",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "0 row dividers, all full width",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S17",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "no chart on the page",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S18",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "27 text lines, 0 stacks, none with 3 lines or more",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "none",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "#body > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(4) > div > div > span:nth-of-type(1)",
+    "name": ".q",
+    "text": "i like being able to hover over to bring...",
+    "view": "page",
+    "box": {
+     "x": 340,
+     "y": 559,
+     "w": 770.2,
+     "h": 20
+    }
+   },
+   "measured": "content 970px wide in a 770px box (ellipsis)",
+   "expected": "text fits, or a planned truncation",
+   "note": "cut-off and overflow: no check line",
+   "gate": false
+  },
+  {
+   "check": "none",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "no console errors",
+   "expected": null,
+   "note": "console errors: no check line",
+   "gate": false
+  },
+  {
+   "check": "S1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#agents > div:nth-of-type(1) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+    "name": ".rx.finished",
+    "text": "7/13",
+    "view": "page",
+    "box": {
+     "x": 1024,
+     "y": 106,
+     "w": 52,
+     "h": 20
+    },
+    "examples": [
+     {
+      "selector": "#agents > div:nth-of-type(1) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+      "name": ".rx.finished",
+      "text": "7/13",
+      "view": "page",
+      "box": {
+       "x": 1024,
+       "y": 106,
+       "w": 52,
+       "h": 20
+      }
+     },
+     {
+      "selector": "#agents > div:nth-of-type(2) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+      "name": ".rx.steps",
+      "text": "7/8",
+      "view": "page",
+      "box": {
+       "x": 978,
+       "y": 142,
+       "w": 52,
+       "h": 20
+      }
+     }
+    ]
+   },
+   "measured": "5px on 2 uses (gap 2)",
+   "expected": "a multiple of 4px or a token value",
+   "note": null,
+   "gate": true
+  },
+  {
+   "check": "S1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#root > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2)",
+    "name": ".switch",
+    "text": "Rework Agent Observability UI",
+    "view": "page",
+    "box": {
+     "x": 264,
+     "y": 16,
+     "w": 291.0,
+     "h": 32
+    },
+    "examples": [
+     {
+      "selector": "#root > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2)",
+      "name": ".switch",
+      "text": "Rework Agent Observability UI",
+      "view": "page",
+      "box": {
+       "x": 264,
+       "y": 16,
+       "w": 291.0,
+       "h": 32
+      }
+     },
+     {
+      "selector": "#body > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(1) > div",
+      "name": ".req",
+      "text": "6:14 PM",
+      "view": "page",
+      "box": {
+       "x": 272,
+       "y": 314,
+       "w": 896,
+       "h": 68
+      }
+     },
+     {
+      "selector": "#body > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(2) > div",
+      "name": ".req",
+      "text": "6:04 PM",
+      "view": "page",
+      "box": {
+       "x": 272,
+       "y": 382,
+       "w": 896,
+       "h": 97
+      }
+     }
+    ]
+   },
+   "measured": "6px on 42 uses (gap 3, margin 4, padding 17, radius 18)",
+   "expected": "a multiple of 4px or a token value",
+   "note": null,
+   "gate": true
+  },
+  {
+   "check": "S1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#agents > div:nth-of-type(1) > div > div:nth-of-type(2)",
+    "name": ".mid",
+    "text": "Opus 5.5",
+    "view": "page",
+    "box": {
+     "x": 290,
+     "y": 106,
+     "w": 786,
+     "h": 20
+    },
+    "examples": [
+     {
+      "selector": "#agents > div:nth-of-type(1) > div > div:nth-of-type(2)",
+      "name": ".mid",
+      "text": "Opus 5.5",
+      "view": "page",
+      "box": {
+       "x": 290,
+       "y": 106,
+       "w": 786,
+       "h": 20
+      }
+     },
+     {
+      "selector": "#agents > div:nth-of-type(2) > div > div:nth-of-type(2)",
+      "name": ".mid",
+      "text": "Opus 5.5",
+      "view": "page",
+      "box": {
+       "x": 326,
+       "y": 142,
+       "w": 704,
+       "h": 20
+      }
+     },
+     {
+      "selector": "#agents > div:nth-of-type(3) > div > div:nth-of-type(2)",
+      "name": ".mid",
+      "text": "Haiku 5.5",
+      "view": "page",
+      "box": {
+       "x": 290,
+       "y": 182,
+       "w": 786,
+       "h": 20
+      }
+     }
+    ]
+   },
+   "measured": "10px on 20 uses (gap 16, margin 1, padding 3)",
+   "expected": "a multiple of 4px or a token value",
+   "note": null,
+   "gate": true
+  },
+  {
+   "check": "S1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#root > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2) > span:nth-of-type(2)",
+    "name": ".name",
+    "text": "Rework Agent Observability UI",
+    "view": "page",
+    "box": {
+     "x": 288,
+     "y": 22,
+     "w": 185.8,
+     "h": 20
+    },
+    "examples": [
+     {
+      "selector": "#root > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2) > span:nth-of-type(2)",
+      "name": ".name",
+      "text": "Rework Agent Observability UI",
+      "view": "page",
+      "box": {
+       "x": 288,
+       "y": 22,
+       "w": 185.8,
+       "h": 20
+      }
+     },
+     {
+      "selector": "#body > div:nth-of-type(1) > section > div:nth-of-type(1) > div > div:nth-of-type(1) > h2",
+      "name": "",
+      "text": "Agents",
+      "view": "page",
+      "box": {
+       "x": 272,
+       "y": 67.5,
+       "w": 804,
+       "h": 20
+      }
+     },
+     {
+      "selector": "#body > div:nth-of-type(1) > section > div:nth-of-type(1) > div > div:nth-of-type(1) > h2 > em",
+      "name": "",
+      "text": "4 \u00b7 1 main, 3 subagents",
+      "view": "page",
+      "box": {
+       "x": 324.3,
+       "y": 68.5,
+       "w": 133.8,
+       "h": 17
+      }
+     }
+    ]
+   },
+   "measured": "13px on 48 uses (font-size 48)",
+   "expected": "a multiple of 4px or a token value",
+   "note": null,
+   "gate": true
+  },
+  {
+   "check": "S1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#root > div:nth-of-type(1)",
+    "name": ".page",
+    "text": "Rework Agent Observability UI",
+    "view": "page",
+    "box": {
+     "x": 248,
+     "y": 0,
+     "w": 944,
+     "h": 1284
+    },
+    "examples": [
+     {
+      "selector": "#root > div:nth-of-type(1)",
+      "name": ".page",
+      "text": "Rework Agent Observability UI",
+      "view": "page",
+      "box": {
+       "x": 248,
+       "y": 0,
+       "w": 944,
+       "h": 1284
+      }
+     }
+    ]
+   },
+   "measured": "14px on 1 uses (padding 1)",
+   "expected": "a multiple of 4px or a token value",
+   "note": null,
+   "gate": true
+  }
+ ],
+ "seconds": 1.75
+}

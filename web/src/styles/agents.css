@@ -7,7 +7,6 @@
 /* Tree: the line runs down from the parent's logo; each level steps in by one logo width. */
 .g { width: 22px; align-self: stretch; position: relative; }
 .g::before { content: ''; position: absolute; left: 8.5px; top: 0; bottom: 0; width: 1px; background: var(--line-strong); }
-.row.parent.open .lead::after { content: ''; position: absolute; left: calc(var(--d, 0) * 22px + 8.5px); top: 27px; bottom: 0; width: 1px; background: var(--line-strong); }
 /* A parent's logo turns into the fold chevron on hover. */
 .lg { position: relative; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 4px; flex: none; }
 .lg .logo, .lg .cv { grid-area: 1 / 1; transition: opacity 0.15s var(--ease-fast), transform 0.15s var(--ease-fast); }
@@ -34,9 +33,6 @@
 /* Orchestrator names carry the weight; a subagent's action word ("Build:", "Design:") is plain. */
 .row:not(.sub):not(.past):not(.triage) .mid .name { font-weight: 500; }
 .row.sub .mid .name { font-weight: 400; }
-/* Finished subagents step back so the ones still working stand out. */
-.row.done.sub { opacity: 0.5; }
-.row.done.sub:hover, .row.done.sub.sel, .row.done.sub:focus-visible { opacity: 0.85; }
 /* Earlier agents: when it started, a fixed right-aligned column before Tokens ("12:50 PM" measures 50px at 12px). */
 .mid .kids { color: var(--fg2); font-size: 12px; white-space: nowrap; flex: none; width: 56px; margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
 /* Model short name right after the logo, before the title: grey, one line, always whole. The title gives way first. */
@@ -57,7 +53,7 @@
 .act:hover { color: var(--fg); }
 .act[disabled] { cursor: default; }
 .row:hover .act, .row:focus-visible .act, .act:focus-visible, .act.keep { opacity: 1; pointer-events: auto; }
-.row:is(:hover, :focus-visible, :has(.act:focus-visible)):has(.act:not(.keep)) :is(.c-tok, .c-usd) { visibility: hidden; }
+.row:is(:hover, :focus-visible, :has(.act:focus-visible)):has(.act:not(.keep)) .c-usd { visibility: hidden; }
 /* An agent that did really well keeps its save button in view, in the row's own flow. */
 .act.keep { position: static; margin-left: auto; }
 .act.res { padding: 0 8px; }
@@ -99,13 +95,10 @@
 .rx.spin .pr { animation: ring-spin 1.6s linear infinite; }
 @keyframes ring-spin { from { transform: rotate(-90deg); } to { transform: rotate(270deg); } }
 .rx .xy { font-size: 12px; font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; white-space: nowrap; }
-/* Hover or keyboard focus: the agent's note replaces the title in place, with a quick fade. */
-.name .nt-h { display: none; color: var(--fg2); font-weight: 400; }
-.row:is(:hover, :focus-visible) .name.has-note .ttl { display: none; }
-.row:is(:hover, :focus-visible) .name.has-note .nt-h { display: inline; animation: fade-in 0.15s var(--ease-fast); }
-@media (prefers-reduced-motion: reduce) { .rx.spin .pr { animation: none; } .rx .pr .fg { transition: none; } .name .nt-h { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .rx.spin .pr { animation: none; } .rx .pr .fg { transition: none; }  }
 
 /* Your prompts (MessageBalls): one ball per prompt still being worked on, stacked like avatars in a fixed column of the row holding it. */
+.balls:empty { display: none; }
 .balls { flex: none; width: 40px; margin-left: 6px; display: flex; justify-content: flex-end; align-items: center; }
 .balls > .ball:nth-last-child(n + 4) { display: none; } /* three at most: the newest; then "+n" */
 .balls[data-more]::after { content: attr(data-more); margin-left: 3px; font-size: 11px; line-height: 12px; color: var(--fg2); font-variant-numeric: tabular-nums; }

@@ -11,7 +11,7 @@ export function SettingsMenu() {
   const dark = isDark()
   return <>
     <button className="setb" id="setb" aria-haspopup="menu" aria-expanded={open} aria-label="Show or hide sections"
-      onClick={() => { deck.setMenu(false); deck.setSettings(!open) }}><Icon name="settings" /></button>
+      onClick={() => { deck.setMenu(false); deck.setCost(false); deck.setSettings(!open) }}><Icon name="settings" /></button>
     <Pop open={open} className="menu smenu" role="menu">
       {PREF_GROUPS.map((group, i) => <Fragment key={i}>
         {group.map(([k, label]) => (

@@ -27,7 +27,7 @@ export function ModelName({ model, col }: { model?: string; col?: boolean }) {
 // "Build: fix pass features" → the action word in full black, the rest lighter.
 export function Title({ t }: { t: string }) {
   const m = /^(\w+):\s*(.*)$/.exec(t)
-  return m ? <>{m[1]}: <span className="desc">{m[2]}</span></> : <>{t}</>
+  return m ? <><span className="aw">{m[1]}:</span> <span className="desc">{m[2]}</span></> : <>{t}</>
 }
 // The row name: the short title.
 export function Name({ r }: { r: Run }) {

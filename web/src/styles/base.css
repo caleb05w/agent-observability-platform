@@ -3,6 +3,8 @@
   --bg: #ffffff;
   --panel: #ffffff;
   --hover: rgba(0, 0, 0, 0.04);
+  /* The hover fill as a solid colour, for rows whose marks cut the map's lines with their own background. */
+  --hover-solid: #f6f6f6;
   --line: #ebebeb;
   --line-strong: #dcdcdc;
   --fg: #171717;
@@ -43,6 +45,7 @@
     --bg: #0e0f10;
     --panel: #17181a;
     --hover: rgba(255, 255, 255, 0.045);
+    --hover-solid: #191a1a;
     --line: #232528;
     --line-strong: #303236;
     --fg: #f7f8f8;

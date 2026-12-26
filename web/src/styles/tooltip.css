@@ -13,3 +13,21 @@
 #tip:not(.card) span { white-space: normal; }
 #tip:not(.card) { flex-wrap: wrap; max-height: 40vh; overflow: hidden; }
 #tip.long { flex-direction: column; align-items: flex-start; gap: 2px; }
+/* Cards in the tooltip box (the usage card; its own lines are in topbar.css). */
+#tip.card, #tip.card[hidden] { display: block; }
+#tip.card { white-space: normal; width: min(380px, calc(100vw - 16px)); max-width: none; padding: 10px 12px; pointer-events: auto; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+#tip.card h4 { margin: 10px 0 4px; font-size: 11px; font-weight: 500; color: var(--tip-fg2); text-transform: uppercase; letter-spacing: 0.04em; }
+#tip.card h4:first-child { margin-top: 0; }
+#tip.card .ln { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
+#tip.card .ln span { font-family: var(--sans); color: var(--tip-fg2); white-space: normal; min-width: 0; flex: 1; }
+#tip.card .ln b, #tip.card .ln em { flex: none; font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
+#tip.card .ln b { font-weight: 500; color: var(--tip-fg); white-space: nowrap; }
+/* A model's heading line, and its parts indented under it. */
+#tip.card .ln.mh { margin-top: 4px; }
+#tip.card .ln.mh span { color: var(--tip-fg); }
+#tip.card .ln.sub { padding-left: 10px; }
+#tip.card .ln.sub em { font-style: normal; color: var(--tip-fg2); white-space: nowrap; }
+#tip.card .ln.sub b { width: 56px; text-align: right; font-weight: 400; color: var(--tip-fg2); }
+#tip.card .tot { margin-top: 4px; padding-top: 6px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+#tip.card p { margin: 8px 0 0; color: var(--tip-fg2); font-family: var(--sans); }
+

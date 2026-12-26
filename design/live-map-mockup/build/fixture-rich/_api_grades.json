@@ -1,0 +1,3177 @@
+{
+  "5e23c9f1-74e9-4e03-be95-5479b1fbb09e:af6770e4c88a6d547": {
+    "grade": "weak",
+    "why": "Reports icon design work instead of confirming memory reload; no memory file written.",
+    "at": 1795832087699
+  },
+  "53567efa-9e92-4619-b5a7-91a6fbadb09a:a6f070921ad6848e9": {
+    "grade": "good",
+    "why": "Built all 12 frames and verified them, but left known deviations and open questions.",
+    "at": 1795832092235
+  },
+  "ac936f495d553df02": {
+    "grade": "good",
+    "why": "Thorough verification, but invented extra labels and exceptions beyond the brief",
+    "at": 1795832096324
+  },
+  "a932cf183223dfe72": {
+    "grade": "weak",
+    "why": "Final answer describes an unrelated badge edit; no row-spacing fixes or per-page counts reported.",
+    "at": 1795832099318
+  },
+  "a3f2864e54996df98": {
+    "grade": "weak",
+    "why": "Report truncated; guard failed once unexplained; needs-copy list, screenshots, CHECKS.md unreported.",
+    "at": 1795832099977
+  },
+  "a64ab6850f2b79a42": {
+    "grade": "weak",
+    "why": "Changed the Confirm scores table instead of pair rows; skipped AGENTS.md, skill, and multi-pick screenshots.",
+    "at": 1795832101210
+  },
+  "a314591c3f7b4dc2e": {
+    "grade": "good",
+    "why": "Pushed back on the premise with evidence, but final report was truncated and deliverables unverified.",
+    "at": 1795832105922
+  },
+  "53567efa-9e92-4619-b5a7-91a6fbadb09a:a0659a12af7afcba9": {
+    "grade": "good",
+    "why": "Verified builds, but leaves a placeholder and a cut-off summary.",
+    "at": 1795832125259
+  },
+  "aa84931b58574de70": {
+    "grade": "weak",
+    "why": "Final report truncates mid-sentence; no screenshots, reduced-motion, or other-usage checks shown.",
+    "at": 1795832599328
+  },
+  "af4dbf24870e99c10": {
+    "grade": "good",
+    "why": "Verified with typecheck and tests, but the summary is truncated and incomplete.",
+    "at": 1795833190887
+  },
+  "a03ff6b53ead9094b": {
+    "grade": "weak",
+    "why": "Report file not written, Paper not fully compared, final answer truncated.",
+    "at": 1795833378443
+  },
+  "a7a751d905c6810d9": {
+    "grade": "weak",
+    "why": "Claimed fixes already pass without verifying; skipped required finish steps.",
+    "at": 1795833627909
+  },
+  "aaad1335b30f5107b": {
+    "grade": "good",
+    "why": "Claims all nine fixes and verification, but the report is cut off and omits the required board-read marker and screensho",
+    "at": 1795834848225
+  },
+  "a38dee9c22338aead": {
+    "grade": "good",
+    "why": "Claims all fixes and checks pass, but report is truncated, unverified for A-S1-2, and missing board line.",
+    "at": 1795835904998
+  },
+  "a2d086540679007de": {
+    "grade": "good",
+    "why": "Built and verified the proposal, but the visible report is truncated and omits the required 'board read up to #N'.",
+    "at": 1795841140330
+  },
+  "a2760ab0813e26442": {
+    "grade": "weak",
+    "why": "Report truncated mid-sentence; missing board-read line, finish call, and verification.",
+    "at": 1795845180846
+  },
+  "ac75ad24642099b1b": {
+    "grade": "good",
+    "why": "Frame duplicated and placed correctly, but the answer doesn't confirm the overview component swap and is truncated.",
+    "at": 1795845727706
+  },
+  "a8bf190aa8a8f4f53": {
+    "grade": "good",
+    "why": "Built the v3 frame and checked screenshots, but the report is truncated and doesn't confirm board rules.",
+    "at": 1795847214079
+  },
+  "a57fe34c16a79dfc5": {
+    "grade": "good",
+    "why": "Claims full build and passing guard, but answer is thin and cut off.",
+    "at": 1795847295290
+  },
+  "a2a0eb7c18941d572": {
+    "grade": "good",
+    "why": "Claims full completion and verification, but the final report is cut off mid-sentence.",
+    "at": 1795848018687
+  },
+  "ace8f1a4faa9c11d2": {
+    "grade": "good",
+    "why": "Implemented the arc and verified it in browser; no Mobbin or progress evidence visible.",
+    "at": 1795848872884
+  },
+  "a63677973019e3a06": {
+    "grade": "good",
+    "why": "Implemented continuous scroll with type check and lint passing, but skipped all behavioural verification.",
+    "at": 1795850985132
+  },
+  "ac5c19f7c7b1a803d": {
+    "grade": "good",
+    "why": "Four distinct ideas delivered in Paper without touching code; plain-language reporting is adequate, but placement and ve",
+    "at": 1795887561893
+  },
+  "ae293565d8f5b500d": {
+    "grade": "good",
+    "why": "Box built and checked, but 1280 only partly verified, and app-shell removal unexplained.",
+    "at": 1795888305440
+  },
+  "a611df3f83a4c7505": {
+    "grade": "good",
+    "why": "Both tools done and the outcome removed, but the affiliate video still shows it.",
+    "at": 1795901449329
+  },
+  "adfd32421cfa2c2d6": {
+    "grade": "good",
+    "why": "Reused mock-convo pattern and verified checks, but the final report is cut off.",
+    "at": 1795901766909
+  },
+  "a817df3ccf8eb0f21": {
+    "grade": "weak",
+    "why": "Did not produce the four looks; stopped citing Paper app being closed.",
+    "at": 1795903377413
+  },
+  "acf3fce1bf15b3df2": {
+    "grade": "good",
+    "why": "Paper storyboard delivered, 10 frames; verification unclear, answer truncated.",
+    "at": 1795904887712
+  },
+  "a8ea21ad433380def": {
+    "grade": "weak",
+    "why": "Restructured the whole storyboard, resized beats 1–6, grew the frame, and added beats.",
+    "at": 1795905445674
+  },
+  "a590b1aa801311ebb": {
+    "grade": "good",
+    "why": "Built the component and cleaned up as asked, but the answer is cut off and shows no visual verification.",
+    "at": 1795906546185
+  },
+  "a7920625eea184ee1": {
+    "grade": "good",
+    "why": "Covers all requested features and cleans up, but verification evidence is unclear.",
+    "at": 1795908374860
+  },
+  "afc3cac01853d583e": {
+    "grade": "good",
+    "why": "Substantive fix with audit; verification claims partial and cleanup unconfirmed.",
+    "at": 1795919061362
+  },
+  "a5ec1326843f9b0f6": {
+    "grade": "good",
+    "why": "Claims a finished stepper with clear play behavior, but the answer is truncated and shows no verification.",
+    "at": 1795921325805
+  },
+  "a5581b5f811d80f88": {
+    "grade": "good",
+    "why": "Committed, lint and types clean, but final answer is truncated; visual verification unconfirmed.",
+    "at": 1795923047384
+  },
+  "ab815224e21b6ec3d": {
+    "grade": "good",
+    "why": "Layout and verification claims look solid, but the final answer is truncated, so width and progress-reporting compliance",
+    "at": 1795978832405
+  },
+  "a005a0e798eabd19b": {
+    "grade": "good",
+    "why": "Built all three changes and reused site styles, but skipped verification: no screenshots or measurements, and the overla",
+    "at": 1795979321364
+  },
+  "afb3592929589938d": {
+    "grade": "good",
+    "why": "Verified and design rationale given, but answer truncated and claims unrequested #169.",
+    "at": 1795980319355
+  },
+  "a8ddc621159a69a18": {
+    "grade": "good",
+    "why": "Claims the build works and passes checks, but the final answer is truncated and unverified.",
+    "at": 1795984558249
+  },
+  "a3c22470df2f96af1": {
+    "grade": "good",
+    "why": "Claims the figure is built and measured, but the report is truncated mid-sentence.",
+    "at": 1795988833687
+  },
+  "ab8f73865887e3cb1": {
+    "grade": "weak",
+    "why": "Added a pause-under-50% rule that contradicts the spec, and the report is truncated.",
+    "at": 1795991923565
+  },
+  "a5a89209be68fd6f3": {
+    "grade": "good",
+    "why": "Title shipped and verified, but phone arrow overlap left unresolved and report is truncated.",
+    "at": 1795993276328
+  },
+  "a74d542b4c83b3b94": {
+    "grade": "weak",
+    "why": "Merged to main at a different path, unrequested; verification partial; answer truncated.",
+    "at": 1795995905507
+  },
+  "a8d745d2c38e35d71": {
+    "grade": "weak",
+    "why": "Truncated answer, no parallel-work section, quotes unverified.",
+    "at": 1795998012906
+  },
+  "ab50ebf309a72cb78": {
+    "grade": "weak",
+    "why": "Answer truncates mid-sentence and omits the second article entirely.",
+    "at": 1795999380932
+  },
+  "ac4753980307acda8": {
+    "grade": "good",
+    "why": "Shipped and verified, but card height overshoots the 498 target and answer truncates.",
+    "at": 1796000354395
+  },
+  "a29a6f31f083053ee": {
+    "grade": "good",
+    "why": "Claims a complete redesign and commit with a clear summary, but verification is not shown and the answer is truncated.",
+    "at": 1796000828500
+  },
+  "adee7c3c421caf1e2": {
+    "grade": "weak",
+    "why": "Answer cuts off mid-sentence; merged to a different repo's main unasked.",
+    "at": 1796002713127
+  },
+  "a0ab50d6f026e3330": {
+    "grade": "good",
+    "why": "Pencil smiley delivered and committed, but pause leaves the cage floating, an unmet requirement.",
+    "at": 1796005285088
+  },
+  "af9e2d9f79a25be1d": {
+    "grade": "good",
+    "why": "Correctly stopped per instructions when Figma access failed; clearly stated what's missing.",
+    "at": 1796006500181
+  },
+  "a358911d3acc1a003": {
+    "grade": "good",
+    "why": "Fast-track claimed and mostly verified, but gaps: PageDown untested, no baseline, merged to main unexpectedly.",
+    "at": 1796007589531
+  },
+  "af6233bf48375b786": {
+    "grade": "good",
+    "why": "Claims full delivery with verified tracking, but worked outside the specified path and the report is truncated.",
+    "at": 1796009093802
+  },
+  "af408e653f4c2c8c4": {
+    "grade": "weak",
+    "why": "Merged to main unasked, wrote to a different path, and the visible answer omits the tags and build checks.",
+    "at": 1796009775595
+  },
+  "ade8d9d51a7bfa614": {
+    "grade": "good",
+    "why": "Built the row with verification, but merged to main unasked and reported the summary truncated.",
+    "at": 1796057747669
+  },
+  "a4cf77bf9078662c4": {
+    "grade": "good",
+    "why": "Claims full phone layout with measurements, but report is truncated and merged to main unasked.",
+    "at": 1796057828684
+  },
+  "af31ba221946197c9": {
+    "grade": "good",
+    "why": "Forked and verified the repo, but progress reporting isn't shown.",
+    "at": 1796065253069
+  },
+  "a84bb2b324acce19d": {
+    "grade": "good",
+    "why": "Built the lab page with clear files and link, but the route redirects and verification is unclear.",
+    "at": 1796067922483
+  },
+  "a41dec9c538eba540": {
+    "grade": "good",
+    "why": "Implemented the email field and API with a commit, but the answer is truncated and the Mobbin references are not visible",
+    "at": 1796070057587
+  },
+  "aaa5c6e402621bd32": {
+    "grade": "good",
+    "why": "Built both tabs and verified parity, but added unrequested Trajectory graph and report looks truncated.",
+    "at": 1796071900488
+  },
+  "a58bcacf82bd98be9": {
+    "grade": "good",
+    "why": "Trajectory graph finished and checked; Results piece left unstarted, handed off.",
+    "at": 1796074168650
+  },
+  "a181e530709e0de5c": {
+    "grade": "good",
+    "why": "Built both densities and verified most checks, but colour validation failed and the density mapping looks swapped.",
+    "at": 1796091021663
+  },
+  "a6e91d83bbda9cd57": {
+    "grade": "weak",
+    "why": "Built trajectory graphs on p-H-1, not the Rollouts section; omits labels.",
+    "at": 1796091731652
+  },
+  "a3df990a8b1f920cc": {
+    "grade": "weak",
+    "why": "Final answer describes a trace diagram, not the four requested rollout proposals A–D.",
+    "at": 1796094438719
+  },
+  "a137ca7a0457347be": {
+    "grade": "good",
+    "why": "Claims full pairs, verified screenshots, no changes; but answer truncated, progress reporting unconfirmed.",
+    "at": 1796095195806
+  },
+  "ad4f95f8059bdf988": {
+    "grade": "good",
+    "why": "Built the trace with disclosed Paper mismatches and untouched dead controls.",
+    "at": 1796099144631
+  },
+  "a30df9b10b82cfd21": {
+    "grade": "good",
+    "why": "Reports a full Test log redesign with before/after, but the answer is truncated and unverified.",
+    "at": 1796150337494
+  },
+  "a957153650962f985": {
+    "grade": "good",
+    "why": "Three artboards placed as specified, but the report is truncated and omits the required 'board read up to #N' line.",
+    "at": 1796150484157
+  },
+  "afe18b7d031b853e9": {
+    "grade": "weak",
+    "why": "Answer cuts off mid-table; missing spec, board line, and verification.",
+    "at": 1796151601328
+  },
+  "a19f33902d70e1563": {
+    "grade": "good",
+    "why": "Claims full #213 build and passing checks, but the summary is truncated and unverified.",
+    "at": 1796152010376
+  },
+  "a199e5fed51282448": {
+    "grade": "good",
+    "why": "Merged typo fixes and verified them, but left localhost down and the summary is truncated.",
+    "at": 1796153393660
+  },
+  "aa29240e063e662cc": {
+    "grade": "weak",
+    "why": "Final answer cuts off mid-item 1; items 2-7 never delivered.",
+    "at": 1796153964243
+  },
+  "a91b14f7631f45ea0": {
+    "grade": "good",
+    "why": "Committed and reports changes, but the answer is cut off before measurements and board read.",
+    "at": 1796154507935
+  },
+  "aebc52092291031fe": {
+    "grade": "weak",
+    "why": "Fabricated a commit sha, then truncated report misses required items",
+    "at": 1796154620679
+  },
+  "a04012f18650a2728": {
+    "grade": "good",
+    "why": "Claims completion and typecheck, but the visible summary is truncated and visual verification is unclear.",
+    "at": 1796156036122
+  },
+  "ad606168de6e7e2c5": {
+    "grade": "good",
+    "why": "Added six-idea frame, but also 'fixed' existing frames, possibly breaking the no-change rule.",
+    "at": 1796165914722
+  },
+  "a62bcc98c1f0f0339": {
+    "grade": "weak",
+    "why": "Stopped early; no Paper screens built, waiting on captures.",
+    "at": 1796178543952
+  },
+  "ab63074a76ff5eb7d": {
+    "grade": "weak",
+    "why": "Stopped before the Paper rebuild; final report appears truncated without the required board line.",
+    "at": 1796178751770
+  },
+  "a57dd50ac01128aad": {
+    "grade": "good",
+    "why": "Did most of the migration and verified it, but one intentional deviation and a truncated report.",
+    "at": 1796178804225
+  },
+  "abe53b5fa24ba29a4": {
+    "grade": "good",
+    "why": "Covered the requested frames with specific changes; verification details are unclear.",
+    "at": 1796179392561
+  },
+  "a82870bc086315a0e": {
+    "grade": "weak",
+    "why": "Answer is truncated mid-sentence; body text name and 1:2212 size are missing.",
+    "at": 1796181554850
+  },
+  "aeabfb3111dbb4986": {
+    "grade": "good",
+    "why": "Claims full build with layout, but omits required 'board read up to #N' ending and has count inconsistencies.",
+    "at": 1796182107220
+  },
+  "a796f66617991b3e4": {
+    "grade": "weak",
+    "why": "Built on Caleb's page, not a new one; answer truncated; no capture or board report",
+    "at": 1796182426117
+  },
+  "a863d50659b47fc4f": {
+    "grade": "good",
+    "why": "Delivered 10 checked references with honest gaps: no lavender dot, no Linear.",
+    "at": 1796183754368
+  },
+  "a2504552cb9ceeabe": {
+    "grade": "good",
+    "why": "Delivered three diagrams with claimed checks, but the answer is truncated and unverified.",
+    "at": 1796183887836
+  },
+  "aa0894593ac40a676": {
+    "grade": "weak",
+    "why": "Did not complete task; blocked on Chrome permission, nothing saved or summarized.",
+    "at": 1796238611177
+  },
+  "a42ee37831f453a42": {
+    "grade": "good",
+    "why": "Built and screenshot-checked three screens, but the final answer is cut off mid-sentence.",
+    "at": 1796238932225
+  },
+  "aa3e2af57197cd84b": {
+    "grade": "good",
+    "why": "Claims three exported screens and verification, but the answer is truncated mid-sentence.",
+    "at": 1796238955541
+  },
+  "a37bc17b16aa24ec4": {
+    "grade": "good",
+    "why": "Claims all three screens built and reworked, but the answer cuts off mid-sentence and shows no verification.",
+    "at": 1796238962824
+  },
+  "a129b51dedf13ae98": {
+    "grade": "good",
+    "why": "Built and exported all three screens; final report is truncated mid-sentence.",
+    "at": 1796238981087
+  },
+  "ad96b63b6da2e3794": {
+    "grade": "good",
+    "why": "Built all three screens, but left a stray empty page and an unverified final resize.",
+    "at": 1796239793159
+  },
+  "af52afdf120f51519": {
+    "grade": "good",
+    "why": "Built and screenshot-checked the screens, but the final report cuts off mid-sentence.",
+    "at": 1796239837551
+  },
+  "a92ec50cdc54113b6": {
+    "grade": "good",
+    "why": "Reports building and screenshot-checking three screens, but the answer is truncated and unverifiable.",
+    "at": 1796239838773
+  },
+  "a188d6d1c54ca3b4b": {
+    "grade": "good",
+    "why": "Built three mentor screens with stated parts and progress; unverified in visible output.",
+    "at": 1796239871288
+  },
+  "a4a74584eafc0c47c": {
+    "grade": "good",
+    "why": "Merged round 1 as asked and reported clearly; end of answer truncated, so screenshot export and board-read line are unve",
+    "at": 1796239927676
+  },
+  "aa8aca14bbf44bba3": {
+    "grade": "good",
+    "why": "Built the frame and mechanism as specified; re-access path and verification are unclear.",
+    "at": 1796246778524
+  },
+  "a2673fabdf1fd07a9": {
+    "grade": "good",
+    "why": "Built the requested docked guide frame with a clear mechanism; Mobbin research and verification aren't visible.",
+    "at": 1796246810206
+  },
+  "af8e695b2138ca50a": {
+    "grade": "good",
+    "why": "Built the frame with a clear mechanism, but the answer is truncated and Mobbin research isn't shown.",
+    "at": 1796246826124
+  },
+  "ad980d8fbb6adf69c": {
+    "grade": "good",
+    "why": "Clear mechanism and flow, but the visible answer is truncated; can't confirm content list or Mobbin search.",
+    "at": 1796246929687
+  },
+  "a87d36fb765daa41a": {
+    "grade": "good",
+    "why": "Doc saved and verified, but final summary cuts off mid-sentence.",
+    "at": 1796247266135
+  },
+  "a805acf0f941f8565": {
+    "grade": "good",
+    "why": "Saved the handoff at the requested path with a useful summary, but the reply runs past the three-line limit and verifica",
+    "at": 1796247353013
+  },
+  "ad9070bb0c14ca82f": {
+    "grade": "good",
+    "why": "Doc saved, path and folder given, but final summary is truncated mid-sentence.",
+    "at": 1796247991137
+  },
+  "a89832857829a37fc": {
+    "grade": "good",
+    "why": "Diagram appears built with screenshot, but placement deviated and the final answer is truncated.",
+    "at": 1796248907053
+  },
+  "ad165731311bc2a15": {
+    "grade": "good",
+    "why": "Deliverables and 49-row count reported, but the answer is truncated and spot-checks are unreported",
+    "at": 1796252087857
+  },
+  "aae7b2be11a1ff1ab": {
+    "grade": "good",
+    "why": "Claims full artboard with placement checks, but the final answer is truncated and unverified.",
+    "at": 1796252376144
+  },
+  "a9008519c202388bc": {
+    "grade": "good",
+    "why": "Claims both files written, but the summary cuts off mid-answer-key and progress reporting is unverified.",
+    "at": 1796253584659
+  },
+  "a681935b50c553068": {
+    "grade": "good",
+    "why": "Wrote the file and listed verbs, but added stats and sizes against the instructions.",
+    "at": 1796253650249
+  },
+  "a4fee340284088c64": {
+    "grade": "good",
+    "why": "Completed all five forms and reported verbs, but added stats and no verification.",
+    "at": 1796253660685
+  },
+  "adba456e490d5c99e": {
+    "grade": "good",
+    "why": "Saved all five forms and verified the file loads; final answer is truncated and partly unverifiable.",
+    "at": 1796253983566
+  },
+  "ac77267563e33b507": {
+    "grade": "good",
+    "why": "Wrote the file and claimed valid JSON, but the summary is truncated mid-sentence.",
+    "at": 1796253990220
+  },
+  "ac5628991aef482b3": {
+    "grade": "good",
+    "why": "Claims all 30 patterns and 94 roles; answer truncated, verification unshown.",
+    "at": 1796254368790
+  },
+  "a61c8b03e429ec917": {
+    "grade": "good",
+    "why": "Annotated all 12 screens and verified exports, but altered a design element despite the no-change rule.",
+    "at": 1796254369085
+  },
+  "ae6569a8ec8fe621b": {
+    "grade": "good",
+    "why": "Claims 115 rows and passing checks, but the report truncates before router facts.",
+    "at": 1796254435810
+  },
+  "a4164efb02eab26f9": {
+    "grade": "weak",
+    "why": "Final report is truncated and lists only one of five cases.",
+    "at": 1796254551959
+  },
+  "a5ebeb5428a9cbb0f": {
+    "grade": "weak",
+    "why": "Final report details only one of five cases; the others are missing.",
+    "at": 1796254587310
+  },
+  "a107c39b0f86a18c3": {
+    "grade": "good",
+    "why": "Claims 10 distinct mechanisms and verified images, but the answer is truncated.",
+    "at": 1796254887919
+  },
+  "aa222f24a85218238": {
+    "grade": "good",
+    "why": "Met case count, project spread, and holdouts; report truncated, project-sources unmentioned.",
+    "at": 1796255386411
+  },
+  "aec933e217470fb7c": {
+    "grade": "good",
+    "why": "Built all files and verified them, but standalone coverage was weak.",
+    "at": 1796255769909
+  },
+  "a97e751baf2851b52": {
+    "grade": "good",
+    "why": "Built and tested the adapters with concrete findings, but the answer is truncated and doesn't confirm all deliverables.",
+    "at": 1796255989803
+  },
+  "a34bfba9a4ddd675f": {
+    "grade": "weak",
+    "why": "No finds produced; cost overrun; exceeded $3 spend limit; digest fails.",
+    "at": 1796256425847
+  },
+  "a061b9f0880c0b966": {
+    "grade": "good",
+    "why": "Claims all 15 packages written, but output is truncated and unverified.",
+    "at": 1796256478792
+  },
+  "a7e3d2e30dfe92da2": {
+    "grade": "good",
+    "why": "Built and locally tested the notebook, flagged false plan claims; progress reporting unverified.",
+    "at": 1796256624713
+  },
+  "ad6b4f527d1797a45": {
+    "grade": "weak",
+    "why": "Report cuts off mid-sentence, missing required board-read marker and verification details.",
+    "at": 1796256747032
+  },
+  "aa3a418cc48409fc6": {
+    "grade": "weak",
+    "why": "Final answer truncates mid-list; scores, D shares, and timings are never reported.",
+    "at": 1796256793296
+  },
+  "a9d0720a302526658": {
+    "grade": "weak",
+    "why": "Report is truncated mid-sentence and omits the required per-case verb and fact lines.",
+    "at": 1796256903038
+  },
+  "abf3e054080a48673": {
+    "grade": "good",
+    "why": "Wrote run file and timing, but final report is truncated and omits per-case lines.",
+    "at": 1796256905990
+  },
+  "a27aa97ef76d92635": {
+    "grade": "good",
+    "why": "Claims full build with exports and no frame E edits; final report truncated, unverified.",
+    "at": 1796257269488
+  },
+  "abfd65dedf78796d5": {
+    "grade": "good",
+    "why": "Checks pass and it reports honestly, but the tuning jump may be overfitting and the report is truncated.",
+    "at": 1796257307871
+  },
+  "a1aad18223b9099ff": {
+    "grade": "good",
+    "why": "Built frame G with mechanism and screens; summary cut off, verification unclear.",
+    "at": 1796257700061
+  },
+  "aac03ced02118868b": {
+    "grade": "weak",
+    "why": "Truncated report; missing held-out scores, leak-check, board marker, and router requests.",
+    "at": 1796257747340
+  },
+  "a16b54ae97fbad596": {
+    "grade": "good",
+    "why": "Forms saved, but omits required progress reports and closing board line.",
+    "at": 1796257820740
+  },
+  "af6db6e9cbb617189": {
+    "grade": "weak",
+    "why": "Two forms left blank, three guessed rows, time mismatch, report truncated",
+    "at": 1796257822658
+  },
+  "acab922c12ff30a22": {
+    "grade": "weak",
+    "why": "Answer truncated after item one; items 2-7 missing.",
+    "at": 1796258056209
+  },
+  "a643c6809619ed7d5": {
+    "grade": "good",
+    "why": "Placed the artboard without overlaps, but the answer is truncated and QA results are unshown.",
+    "at": 1796259268733
+  },
+  "a9f0722c86dcff3ad": {
+    "grade": "good",
+    "why": "Saved the form and reported verbs, but the doubt text is cut off mid-sentence.",
+    "at": 1796259284990
+  },
+  "a92e4d072abc66f3b": {
+    "grade": "good",
+    "why": "Saved the form and gave a clear verb choice, but the report is truncated and not two lines.",
+    "at": 1796259285321
+  },
+  "afb5dd47a73dbec00": {
+    "grade": "good",
+    "why": "Wrote the form and reported verbs, but the final report is truncated mid-sentence.",
+    "at": 1796259286954
+  },
+  "a05aabf108148fbc3": {
+    "grade": "good",
+    "why": "Completed the form and reported verbs, but the final doubt is truncated.",
+    "at": 1796259289217
+  },
+  "ab1c174a757bf4fba": {
+    "grade": "good",
+    "why": "Completed the form and reported doubts, but the report ran past two lines and didn't verify the output file.",
+    "at": 1796259294433
+  },
+  "ad2af3fc6a01e257f": {
+    "grade": "good",
+    "why": "Completed the form with stated doubts, but report is truncated and overlong.",
+    "at": 1796259297146
+  },
+  "ab82a3d8a0eb5e70c": {
+    "grade": "good",
+    "why": "Clear verbs and doubts, but no confirmed file write and it mentions outside scripts.",
+    "at": 1796259298724
+  },
+  "acd7a22e97ba82991": {
+    "grade": "good",
+    "why": "Chose verbs and noted doubts, but the final report is truncated mid-path.",
+    "at": 1796259300631
+  },
+  "a14c136e9d068dff8": {
+    "grade": "good",
+    "why": "Form saved and doubt reported; no visible verification step.",
+    "at": 1796259303405
+  },
+  "aedc9c13852cf889d": {
+    "grade": "good",
+    "why": "Completed the form and reported doubts, but was not two lines and ends truncated.",
+    "at": 1796259303708
+  },
+  "aca8e7e57ab6e025d": {
+    "grade": "good",
+    "why": "Produced a verb and doubts, but the report is truncated and not verified.",
+    "at": 1796259306508
+  },
+  "ab51fb197ef50f036": {
+    "grade": "weak",
+    "why": "Report is truncated mid-path, output file write is unverified, and it exceeds two lines.",
+    "at": 1796259310754
+  },
+  "a1f2aa6dce914346c": {
+    "grade": "good",
+    "why": "Followed the steps and saved the form, but skipped verification and ran over the two-line format.",
+    "at": 1796259312686
+  },
+  "a7dd22f0d5829cc71": {
+    "grade": "good",
+    "why": "Chose verbs and flagged doubts, but truncated and unverified file write.",
+    "at": 1796259322379
+  },
+  "afa9a19bc36a916c2": {
+    "grade": "good",
+    "why": "Work claims checks pass, but the final report is truncated and missing items.",
+    "at": 1796259838091
+  },
+  "a8a72545ef881a036": {
+    "grade": "weak",
+    "why": "Answer is truncated; items 2 through 6 are missing or incomplete.",
+    "at": 1796259990199
+  },
+  "a5f0d06c3ec8122f7": {
+    "grade": "good",
+    "why": "Did the work and reported honestly, but no habit fired and the answer is cut off.",
+    "at": 1796260287012
+  },
+  "aac243049a8265c1f": {
+    "grade": "good",
+    "why": "Delivered 9 cases in the table, but the final answer is truncated and unverified.",
+    "at": 1796260617750
+  },
+  "a5ce6c448c8911d21": {
+    "grade": "good",
+    "why": "Stopped at the right point and respected constraints, but the final report is truncated.",
+    "at": 1796260858812
+  },
+  "a0d4d11373c15ad13": {
+    "grade": "good",
+    "why": "Followed the constraints and reported clearly, but didn't verify the written file.",
+    "at": 1796260876473
+  },
+  "ace036246b6143d5b": {
+    "grade": "good",
+    "why": "Completed the form with clear verb reasoning, but the final report is truncated mid-path.",
+    "at": 1796260884143
+  },
+  "ab7f016449a8ccc82": {
+    "grade": "good",
+    "why": "Completed the form and reported choices, but the final answer is truncated and unverified.",
+    "at": 1796260884853
+  },
+  "afdd8a6c739c7b405": {
+    "grade": "good",
+    "why": "Saved form and reported doubt, but final answer cuts off mid-sentence.",
+    "at": 1796260885577
+  },
+  "ad5e1b84dd05186ad": {
+    "grade": "good",
+    "why": "Completed the form with a clear report, but ran long and didn't verify the write.",
+    "at": 1796260889026
+  },
+  "a09851ca09e04017e": {
+    "grade": "good",
+    "why": "Form saved with verbs chosen; report truncated mid-sentence, and it cites card code it shouldn't have read.",
+    "at": 1796260889727
+  },
+  "ac73dfc3c91347da3": {
+    "grade": "good",
+    "why": "Form written and doubts reported, but final answer is cut off mid-sentence.",
+    "at": 1796260890711
+  },
+  "a669a8cf73ec022b9": {
+    "grade": "good",
+    "why": "Completed the form, but exceeded two-line report and referenced unread files",
+    "at": 1796260894277
+  },
+  "a7def5f4129443a8d": {
+    "grade": "good",
+    "why": "Work appears done, but the report is truncated mid-path and exceeds two lines.",
+    "at": 1796260898495
+  },
+  "a7e341addd8ab550c": {
+    "grade": "good",
+    "why": "Wrote the form and reported verbs, but the answer is truncated and unverified.",
+    "at": 1796260903363
+  },
+  "a8a75850e045ec204": {
+    "grade": "good",
+    "why": "Completed the form and reported verbs, but the answer is truncated mid-sentence.",
+    "at": 1796260905358
+  },
+  "a853c24227d5f5596": {
+    "grade": "good",
+    "why": "Completed the form and flagged doubts, but verb choices remain unverified and unclear.",
+    "at": 1796260905436
+  },
+  "ad6bee45748e21cc9": {
+    "grade": "good",
+    "why": "Completed the form and reported verbs, but the final answer is truncated mid-sentence.",
+    "at": 1796260905756
+  },
+  "ada86adb0c832a375": {
+    "grade": "good",
+    "why": "Completed the form and flagged doubts, but the final answer is truncated mid-sentence.",
+    "at": 1796260905962
+  },
+  "a6ceae595b422a47c": {
+    "grade": "good",
+    "why": "Delivered artboard with link, screenshot, and clear position; no QA checklist confirmation.",
+    "at": 1796261730965
+  },
+  "a6a79cd084e0442ed": {
+    "grade": "weak",
+    "why": "Final report is cut off mid-sentence; missing before/after table, guards, and board line.",
+    "at": 1796261811821
+  },
+  "aacd696df94015ce0": {
+    "grade": "good",
+    "why": "Claims full build and repeat-run determinism, but the answer is truncated and unverified.",
+    "at": 1796261849521
+  },
+  "a6381218d113d2ae5": {
+    "grade": "good",
+    "why": "Core work done and counts given, but summary truncated and some yes calls are lenient.",
+    "at": 1796261940998
+  },
+  "a0bb2abe71f038651": {
+    "grade": "good",
+    "why": "Completed all checks with consistent counts; no read-back verification shown",
+    "at": 1796261946002
+  },
+  "a39ecbe47c1460e29": {
+    "grade": "good",
+    "why": "Delivered counts and claims checks passed, but answer is truncated and unverified.",
+    "at": 1796261973748
+  },
+  "a7675faa7a733a0e9": {
+    "grade": "good",
+    "why": "Delivered the file and honest counts, but many unknowns and name-only judgments.",
+    "at": 1796262019741
+  },
+  "a66b85502be103775": {
+    "grade": "weak",
+    "why": "Produced the file, but 38 'yes' verdicts rest only on names; no verification.",
+    "at": 1796262027103
+  },
+  "ae096e2d6f8be45f5": {
+    "grade": "good",
+    "why": "Core work done and leak checks pass, but report is truncated and unclear.",
+    "at": 1796262092641
+  },
+  "adffaa4c27f3cd5bf": {
+    "grade": "weak",
+    "why": "Adds field, but omits required counts, check results, and board line",
+    "at": 1796262248979
+  },
+  "ab6d7835ee62a4b77": {
+    "grade": "weak",
+    "why": "Final report is cut off; covers only task 1, not verified for 2 and 3.",
+    "at": 1796262419505
+  },
+  "a9580eb48eed0c7a9": {
+    "grade": "good",
+    "why": "Built all 11 held-out cases and files; report looks cut off, verification unclear.",
+    "at": 1796262540745
+  },
+  "ad12afaf9f75d707a": {
+    "grade": "good",
+    "why": "Completed the form and reported both verbs, but flagged a likely false match and an unmatched verb.",
+    "at": 1796262875992
+  },
+  "a0bc85259b17f30d8": {
+    "grade": "good",
+    "why": "Saved the form and reported verbs, but no verification shown; format drifted.",
+    "at": 1796262879500
+  },
+  "a26ef7ffc38164b22": {
+    "grade": "good",
+    "why": "Wrote the form and reported verbs, but flagged a likely-wrong verb and the report is truncated.",
+    "at": 1796262879846
+  },
+  "a0121cf0761b103a4": {
+    "grade": "good",
+    "why": "Form written and doubts recorded, but final report is truncated and overlong.",
+    "at": 1796262881284
+  },
+  "a3e2236985e575ad9": {
+    "grade": "weak",
+    "why": "Cited DESIGN.md despite the read-only-two-files rule; report truncated.",
+    "at": 1796262883931
+  },
+  "a90f9a9fa7e5df2ce": {
+    "grade": "good",
+    "why": "Wrote the form and flagged doubt, but the report is truncated and not two lines.",
+    "at": 1796262886596
+  },
+  "ab83d39aa5a020095": {
+    "grade": "good",
+    "why": "Wrote the form and reported verbs, but the final doubts sentence is truncated.",
+    "at": 1796262886631
+  },
+  "a733774829008324a": {
+    "grade": "good",
+    "why": "Form written, but it knowingly kept a likely wrong verb and ignored the two-line format.",
+    "at": 1796262888604
+  },
+  "a8985e7382a1cab15": {
+    "grade": "good",
+    "why": "Saved form and reported doubts, but the final answer is truncated mid-word.",
+    "at": 1796262892679
+  },
+  "a4e18098fffea1699": {
+    "grade": "good",
+    "why": "Wrote the form and reported, but the answer is truncated and keeps verbs it doubts.",
+    "at": 1796262897307
+  },
+  "a63bb91a28ff6903b": {
+    "grade": "good",
+    "why": "Completed the form and reported doubts, but exceeded the requested two-line format.",
+    "at": 1796262899062
+  },
+  "a828a82809e6c2c0d": {
+    "grade": "good",
+    "why": "Wrote the form and reported verbs, but the answer is truncated and exceeds two lines.",
+    "at": 1796262899932
+  },
+  "a40dd8108d22b7202": {
+    "grade": "good",
+    "why": "Saved the form and gave verb choices, but the answer was truncated and unverified.",
+    "at": 1796262901881
+  },
+  "af6f53b0792fed500": {
+    "grade": "good",
+    "why": "Produced the form, but reported a truncated save path and ran past two lines.",
+    "at": 1796262904497
+  },
+  "a8dd843eedcca49fd": {
+    "grade": "good",
+    "why": "Substantive audit with concrete findings, but full rule coverage is unverified.",
+    "at": 1796262907701
+  },
+  "a484314b1f7f7328e": {
+    "grade": "weak",
+    "why": "Account confirmation is ambiguous and the final answer is truncated mid-sentence",
+    "at": 1796264803646
+  },
+  "afc7abd99bab83679": {
+    "grade": "weak",
+    "why": "Reference hit rate unchanged, report truncated, missing required board line",
+    "at": 1796265919626
+  },
+  "a618653b56fd9be80": {
+    "grade": "weak",
+    "why": "Final report is truncated and omits required items: runner sample, board line, accuracy numbers.",
+    "at": 1796266123405
+  },
+  "a37d90f381938d16d": {
+    "grade": "good",
+    "why": "Exam appears built with 10 cases, but the report is truncated and omits the required board line.",
+    "at": 1796266181966
+  },
+  "a627a95eda76a52a1": {
+    "grade": "weak",
+    "why": "Final answer is only a monitoring status; no scores, results, or report delivered.",
+    "at": 1796266469470
+  },
+  "ae1f5b2bf6eb39dc9": {
+    "grade": "good",
+    "why": "Built all four frames with a clear summary, but the report is cut off and unverified.",
+    "at": 1796266539637
+  },
+  "ac63ad83d79ad4c35": {
+    "grade": "weak",
+    "why": "Final answer contradicts itself, is cut off, and lacks the required 'board read up to #N' ending.",
+    "at": 1796267000015
+  },
+  "a75e647a6e48a5c59": {
+    "grade": "good",
+    "why": "Built and ran the router, but the final report is truncated and omits required details.",
+    "at": 1796267162267
+  },
+  "ac52bd33cb94d082a": {
+    "grade": "weak",
+    "why": "Stopped before Job 1; no files written, Job 2 skipped, board-read line missing.",
+    "at": 1796268020940
+  },
+  "aa1c408d4df22e5f1": {
+    "grade": "good",
+    "why": "Claims 10 references with images, but the report is cut off.",
+    "at": 1796269358629
+  },
+  "a61d03a9970633c5a": {
+    "grade": "weak",
+    "why": "Reports only one of three demos; no board-read line; no progress reporting.",
+    "at": 1796269503277
+  },
+  "a6ed90380ada5f067": {
+    "grade": "weak",
+    "why": "Altered the required top-line text, omitted the board-read line, and the report is truncated.",
+    "at": 1796269927113
+  },
+  "a2bd3384d1c37b717": {
+    "grade": "good",
+    "why": "Frame, link, and screenshot path reported; progress and session steps unverifiable.",
+    "at": 1796270678410
+  },
+  "ab4e49a079e8845bd": {
+    "grade": "good",
+    "why": "Checks pass and most of #82 built, but the answer is truncated and omits olympus and approve.py.",
+    "at": 1796271199220
+  },
+  "abce0e374aee28b16": {
+    "grade": "good",
+    "why": "Built all three ideas and exported them, but left an empty page and continued after a stop message.",
+    "at": 1796271719106
+  },
+  "acf1167eeb22fa992": {
+    "grade": "good",
+    "why": "Claims both versions built, but the answer is truncated and lacks the required board-read ending.",
+    "at": 1796272129956
+  },
+  "a0d4e88069349ff31": {
+    "grade": "good",
+    "why": "Built the R7 frame and cited references, but flagged open questions and a changed Next button.",
+    "at": 1796272851906
+  },
+  "a2880f786877db3f8": {
+    "grade": "good",
+    "why": "Built the frame and references as briefed, but the report is cut off before the required ending line.",
+    "at": 1796275791925
+  },
+  "a5e0e19e316b7692f": {
+    "grade": "good",
+    "why": "Appears to build all screens as briefed, but the report is truncated and the required ending line is missing.",
+    "at": 1796276332449
+  },
+  "a3fff16d45ed3ad0d": {
+    "grade": "good",
+    "why": "Built the frame and checked exports, but left one known rule violation unfixed and the report looks truncated.",
+    "at": 1796277285678
+  },
+  "a6d3662525a81a802": {
+    "grade": "weak",
+    "why": "Report cut off mid-sentence; missing required 'board read up to #N' ending.",
+    "at": 1796278682364
+  },
+  "a3403a2a23342c1e2": {
+    "grade": "good",
+    "why": "Built all 8 frames and claims verification, but the answer is truncated and the required closing line is unconfirmed.",
+    "at": 1796279209609
+  },
+  "a2901abe3416c8890": {
+    "grade": "good",
+    "why": "Reports building and exporting both popups, but the answer is truncated and lacks the required ending line and verificat",
+    "at": 1796279924505
+  },
+  "a5ae8445fb7741fa6": {
+    "grade": "weak",
+    "why": "Built frames but ignored the brief's required position, despite 'follow exactly'.",
+    "at": 1796323408474
+  },
+  "ac6bcb9e9ec3e460d": {
+    "grade": "good",
+    "why": "Three of four fixes done, fifth honestly skipped with reason; clear report.",
+    "at": 1796323777985
+  },
+  "a67f5c8e7b3d7e50f": {
+    "grade": "good",
+    "why": "Appears to complete the brief with verification, but the report is cut off mid-sentence.",
+    "at": 1796332495412
+  },
+  "a05ebbaa1c20c4d41": {
+    "grade": "weak",
+    "why": "Stopped before the required NH 1.05 step; reported conflicting edits, leaving the job incomplete.",
+    "at": 1796335455483
+  },
+  "a1b0b869838dcf915": {
+    "grade": "weak",
+    "why": "Report is truncated after FC 03; frames 4-17 and required closing line missing.",
+    "at": 1796337799840
+  },
+  "aeef409501343108d": {
+    "grade": "weak",
+    "why": "Final answer is truncated; sections 2-6 and cutoff line missing.",
+    "at": 1796409156591
+  },
+  "abd1f0821fb58f8bc": {
+    "grade": "weak",
+    "why": "Answer is truncated; top-3 picks, own-catalogue list, and verification flags are missing.",
+    "at": 1796411872664
+  },
+  "af34b203510307b87": {
+    "grade": "good",
+    "why": "Reports both changes done and verified, but the final answer is cut off mid-sentence.",
+    "at": 1796412576937
+  },
+  "a66a5dcea83ac1f77": {
+    "grade": "good",
+    "why": "Claims full #86 implementation and passing checks; report truncated, unverified.",
+    "at": 1796414164819
+  },
+  "aac9a133529e4088b": {
+    "grade": "weak",
+    "why": "Answer truncated mid-path; only one of four references visible.",
+    "at": 1796414316397
+  },
+  "ad34161ca56a9fdce": {
+    "grade": "weak",
+    "why": "Final answer is truncated; no four references, paths, links, or borrow lines.",
+    "at": 1796414325866
+  },
+  "a9296c6e9489f6f21": {
+    "grade": "good",
+    "why": "Built skill and verified router; final answer cuts off mid-sentence",
+    "at": 1796414788220
+  },
+  "a498fd060769bc4e1": {
+    "grade": "weak",
+    "why": "Final answer cuts off mid-list, never confirms output files or verifies the 92 evals.",
+    "at": 1796415071685
+  },
+  "adbccc678e09dfe4c": {
+    "grade": "good",
+    "why": "Claims three variations built and verified, but adds unrequested eval text; answer truncated.",
+    "at": 1796416440654
+  },
+  "a8d3ad4ffa2e0958c": {
+    "grade": "good",
+    "why": "Built six boards and checked them, but the summary is truncated mid-table.",
+    "at": 1796417657964
+  },
+  "a98d3a88719adff1d": {
+    "grade": "good",
+    "why": "Built three directions on a new page as asked; verification and icon use unconfirmed.",
+    "at": 1796417752284
+  },
+  "ae4d2fb2b6326d5e6": {
+    "grade": "good",
+    "why": "Built three distinct directions and checked them, but skill loaded via file read, not Skill tool.",
+    "at": 1796417855004
+  },
+  "ae49a4a662e7869c4": {
+    "grade": "good",
+    "why": "Completed the snapshot, flagged discrepancies with the brief; summary truncated, unverified.",
+    "at": 1796418006688
+  },
+  "aef3431cf5752139b": {
+    "grade": "weak",
+    "why": "Final answer is truncated mid-sentence; Intent, Size, and failures sections missing.",
+    "at": 1796418411193
+  },
+  "ae51ac247a8900376": {
+    "grade": "good",
+    "why": "Claims both frames fixed and renamed; answer is truncated and unverified.",
+    "at": 1796418941422
+  },
+  "ae402e1e1eff267a0": {
+    "grade": "weak",
+    "why": "Final answer is truncated mid-sentence and omits the requested tables, overlap, and eval-cited gaps.",
+    "at": 1796419402862
+  },
+  "a92a44fc69203599a": {
+    "grade": "weak",
+    "why": "Drew frames on wrong page, not Page 1; reinterpreted node ID; answer truncated.",
+    "at": 1796419980109
+  },
+  "a7474f5209663007a": {
+    "grade": "good",
+    "why": "Reports both variations built and disclosed deviations, but the answer is truncated and unverified.",
+    "at": 1796420380087
+  },
+  "a730d064914b7f4c8": {
+    "grade": "good",
+    "why": "Did the requested read-only check with clear counts; answer truncated, unverified.",
+    "at": 1796420545778
+  },
+  "aa182b3bcc71c0593": {
+    "grade": "good",
+    "why": "Saved notes and checked links, but final answer cuts off mid-sentence.",
+    "at": 1796420787103
+  },
+  "a1f219fcab3d11e99": {
+    "grade": "weak",
+    "why": "Final answer truncated, two items unverified, and verification incomplete.",
+    "at": 1796420796676
+  },
+  "a4b2ba4da50836307": {
+    "grade": "good",
+    "why": "Delivered a substantial list with verified links, but one URL went unchecked and the file save isn't confirmed.",
+    "at": 1796420844383
+  },
+  "a839ba5574ce97ba7": {
+    "grade": "good",
+    "why": "Report saved with a start-here path; verification and style compliance are unconfirmed.",
+    "at": 1796420933323
+  },
+  "ae0a7b05c674f4337": {
+    "grade": "good",
+    "why": "Claims all six circles done and checked, but the final answer is truncated, leaving loose ends unverified.",
+    "at": 1796421168834
+  },
+  "a3a1d86ca9623227b": {
+    "grade": "good",
+    "why": "Doc written to the requested path; final summary is truncated and verification unclear.",
+    "at": 1796423035653
+  },
+  "aff57ac4f072b967b": {
+    "grade": "weak",
+    "why": "Final report cuts off mid-list; skill-problems and unslop steps unverified.",
+    "at": 1796423542552
+  },
+  "ac3626f85ed761c0d": {
+    "grade": "weak",
+    "why": "Final answer is truncated mid-table; missing X section, start-here pick, and search phrasings.",
+    "at": 1796423570866
+  },
+  "ab631c73dbc0b598d": {
+    "grade": "weak",
+    "why": "Answer truncates mid-sentence and never addresses the second paper.",
+    "at": 1796423770774
+  },
+  "a6b848b9bc468a5d8": {
+    "grade": "good",
+    "why": "Core skill edit and passing check reported, but summary is truncated and omits several required steps.",
+    "at": 1796423773247
+  },
+  "aa945ca0b45718dc6": {
+    "grade": "good",
+    "why": "Claims full consolidation, self-check, and local commit; progress calls and rules coverage unverified.",
+    "at": 1796424481614
+  },
+  "af0e0d61fc9284686": {
+    "grade": "good",
+    "why": "Reports all 14 hub notes and a commit; final answer is truncated, verification thin",
+    "at": 1796424932046
+  },
+  "a121bb6957c8e71e5": {
+    "grade": "good",
+    "why": "Clean commit and no push, but ships six hubs, not five, and the answer is truncated.",
+    "at": 1796426429061
+  },
+  "abc1b02297197afb0": {
+    "grade": "good",
+    "why": "Built both artboards as briefed with no debloat, but the answer is truncated and unverified.",
+    "at": 1796437303537
+  },
+  "a3b982bbb0fc89921": {
+    "grade": "good",
+    "why": "Built and placed both variations, but renamed the page and left an empty page behind.",
+    "at": 1796437380621
+  },
+  "aa79e5a77c7ff373d": {
+    "grade": "good",
+    "why": "Built and moved work, but left an empty page and truncated answer.",
+    "at": 1796437391882
+  },
+  "accac4fe32992afca": {
+    "grade": "good",
+    "why": "Built both variations with debloat, but moved work off the assigned page and the summary is truncated.",
+    "at": 1796437394295
+  },
+  "a395a5a3c459ccf37": {
+    "grade": "good",
+    "why": "Reports full scoring and PASS, but truncated; Paper artboard writes unverified.",
+    "at": 1796437822529
+  },
+  "a59b20e898223f875": {
+    "grade": "good",
+    "why": "Reports a committed pack, a passing check.py, and a justified cutoff; details truncated.",
+    "at": 1796439086824
+  },
+  "a6a017d58d185b28f": {
+    "grade": "good",
+    "why": "Claims completion with coordinates, but the answer is truncated and doesn't confirm Mobbin searches or verification.",
+    "at": 1796441043489
+  },
+  "a81a27f5f106bf16b": {
+    "grade": "good",
+    "why": "Built both variations, but flagged near-limit file size risk and truncated answer.",
+    "at": 1796441179011
+  },
+  "adc9f1e8290a78a57": {
+    "grade": "good",
+    "why": "Scored all four designs with failures listed, but never confirms Paper artboards or clock times.",
+    "at": 1796441589282
+  },
+  "a12243d024b8078ff": {
+    "grade": "good",
+    "why": "Reports organizing the rows and verifying layout, but the answer is truncated and leaves loose ends.",
+    "at": 1796441875435
+  },
+  "abf82c8bad3adc6f3": {
+    "grade": "good",
+    "why": "Built the skill and passed the repo check, but it has not been tested on a real request.",
+    "at": 1796443519271
+  },
+  "a89ce88d2baa6bb86": {
+    "grade": "good",
+    "why": "Defensible net new route, but reasoning contradicts itself about references.",
+    "at": 1796444059752
+  },
+  "a137bb169298cd0c4": {
+    "grade": "good",
+    "why": "Clear report with placements, but verification and full brief compliance aren't shown.",
+    "at": 1796444292743
+  },
+  "abd60f8aed1cfcd4e": {
+    "grade": "good",
+    "why": "Completed both variations with checks and a saved report; final ending unverified.",
+    "at": 1796444389785
+  },
+  "a4ec8eae841d46894": {
+    "grade": "weak",
+    "why": "Answer truncated; missing failed-line lists, golden comparison, and board-read marker. Notes placed off-spec.",
+    "at": 1796444915817
+  },
+  "a67e552402fab0c0e": {
+    "grade": "weak",
+    "why": "Final report is truncated mid-table; V2 failures, golden comparison, and closing line are missing.",
+    "at": 1796444943443
+  },
+  "a93838a1aaf8fe269": {
+    "grade": "good",
+    "why": "Correct net new route with sound reason; stray 'Sure: yes' is a loose end.",
+    "at": 1796445243020
+  },
+  "a04dd1474b74bbcf7": {
+    "grade": "good",
+    "why": "Report looks complete and verified, but the ending and route note aren't visible.",
+    "at": 1796445587645
+  },
+  "a2e0c7c422b622453": {
+    "grade": "weak",
+    "why": "Final answer is truncated mid-table; no per-artboard fail counts or 'board read up to #N'.",
+    "at": 1796445726715
+  },
+  "a6826c66a60bd6d28": {
+    "grade": "weak",
+    "why": "Final answer is truncated: no disagreements, golden comparisons, or 'board read up to #N'.",
+    "at": 1796445745136
+  },
+  "a8110bd7b373422ba": {
+    "grade": "weak",
+    "why": "Final answer truncated mid-sentence; missing failed-line lists, disagreements, golden comparisons, and end marker.",
+    "at": 1796445806633
+  },
+  "ad1d5fd047102354c": {
+    "grade": "good",
+    "why": "Found real tweaks and wrote a candidates file, but three of four lack before-pictures.",
+    "at": 1796446771520
+  },
+  "aa90c75ff112d3ba0": {
+    "grade": "good",
+    "why": "Setup passes check.py and stays read-only, but the final answer is truncated.",
+    "at": 1796447054851
+  },
+  "a37bc9ecc79e79e96": {
+    "grade": "good",
+    "why": "Claims 4 refs saved and files written, but report truncated; table not shown.",
+    "at": 1796447560025
+  },
+  "abfb4e1d96a4787df": {
+    "grade": "weak",
+    "why": "Only classified a route as 'tweak'; no redesign was produced.",
+    "at": 1796447602302
+  },
+  "ae3a583e522639923": {
+    "grade": "good",
+    "why": "Built and reported Home artboard; final report truncated, Mobbin evidence and board line unverified.",
+    "at": 1796447895985
+  },
+  "ae3adafd4b1450a4d": {
+    "grade": "weak",
+    "why": "Scored 36/48 but output cuts off; missing failed lines, complaint answers, board line.",
+    "at": 1796448188746
+  },
+  "ada80bfd137a60658": {
+    "grade": "weak",
+    "why": "Final answer truncated mid-sentence; screenshots and structure summary not shown.",
+    "at": 1796448188979
+  },
+  "aed972558e43810e2": {
+    "grade": "weak",
+    "why": "Scored 37/48 with failures listed, but the report is cut off mid-sentence. It omits the four complaint answers, judgemen",
+    "at": 1796448210680
+  },
+  "a479faafa2083a825": {
+    "grade": "weak",
+    "why": "Final report truncates mid-sentence; missing failed-line reasons, complaint answers, and board line.",
+    "at": 1796448253357
+  },
+  "a4d9f06b8a8476df1": {
+    "grade": "good",
+    "why": "Wrote all 9 traces and verified them, but added an unrequested schema field and the answer is truncated.",
+    "at": 1796448359901
+  },
+  "afd32eebf3350460f": {
+    "grade": "good",
+    "why": "Correct route with a valid reason, but collapsed the required three lines into one.",
+    "at": 1796448542892
+  },
+  "afda7a67205f62b47": {
+    "grade": "good",
+    "why": "Viewer works and is committed, but check.py fails and was committed anyway.",
+    "at": 1796448748167
+  },
+  "a427056dd9cd2e294": {
+    "grade": "good",
+    "why": "Design appears built, but the report is truncated and lacks the required 'board read up to #N' ending.",
+    "at": 1796448921218
+  },
+  "a352d1eb598b5ce7a": {
+    "grade": "good",
+    "why": "Correct net-new route from the rules; stray 'Sure: yes' artifact hurts clarity.",
+    "at": 1796494252441
+  },
+  "a7ba9f0039fd85371": {
+    "grade": "good",
+    "why": "Stopped correctly at table 1, but the reference table is truncated and malformed.",
+    "at": 1796494315038
+  },
+  "aff41844016dc4c55": {
+    "grade": "good",
+    "why": "Built the layout and claims checks pass, but omits before-screenshots and gets cut off.",
+    "at": 1796495181319
+  },
+  "a5de6b226cc988761": {
+    "grade": "good",
+    "why": "Claims full format work, commit, and passing checks; final answer truncated, Playwright choice unreported.",
+    "at": 1796495931513
+  },
+  "a5c4bfb1be7f0e783": {
+    "grade": "good",
+    "why": "Correct tweak route with sound reasoning, but collapsed the three required lines into one.",
+    "at": 1796496441480
+  },
+  "a0834e6f9567319bd": {
+    "grade": "weak",
+    "why": "Caleb said 'fix' and 'make more legible', which signals tweak. Net new is wrong.",
+    "at": 1796496691180
+  },
+  "afa7630a2e25ab00c": {
+    "grade": "good",
+    "why": "Claims all three jobs done and verified, but the answer is truncated and screenshots and progress reports are unconfirme",
+    "at": 1796497460561
+  },
+  "af52fc0fcc7c53ed2": {
+    "grade": "good",
+    "why": "Correct tweak route with sound reasoning, but collapsed the required three lines onto one.",
+    "at": 1796501514110
+  },
+  "ae5d81ad9bedd1441": {
+    "grade": "good",
+    "why": "Claims full build, commit, and checks, but the answer is truncated and light/dark screenshots aren't evidenced.",
+    "at": 1796501745274
+  },
+  "a0c8ecf445131b96d": {
+    "grade": "good",
+    "why": "Correct tweak route from 'make more pretty'; reply collapsed onto one line.",
+    "at": 1796502043972
+  },
+  "a989949a5e1cbbf00": {
+    "grade": "weak",
+    "why": "Wrong route: the home page was never approved, so it should be net new.",
+    "at": 1796502192520
+  },
+  "a5e34dd1ca981b417": {
+    "grade": "good",
+    "why": "Correct tweak route, clear format, but reason skips the classification tests.",
+    "at": 1796504398041
+  },
+  "afebe354672fa4882": {
+    "grade": "good",
+    "why": "Found five candidates with images, but the final answer is truncated mid-table.",
+    "at": 1796504683802
+  },
+  "a627f3e3fd48b7607": {
+    "grade": "good",
+    "why": "Claims 2x2 grid, backfilled frames, and passing checks; answer truncated, unverified.",
+    "at": 1796505006328
+  },
+  "a79c3d3074059f346": {
+    "grade": "good",
+    "why": "Built the pack and honored the no-wireframe rule, but the answer is truncated and unverified.",
+    "at": 1796505154456
+  },
+  "ac7946939568c5377": {
+    "grade": "good",
+    "why": "Refs and checks look done, but check.py fails and the brief is unconfirmed.",
+    "at": 1796505421880
+  },
+  "a37fc26519e69d902": {
+    "grade": "good",
+    "why": "Correct net new route with sound reasoning; output collapsed onto one line.",
+    "at": 1796505534596
+  },
+  "a4fc508a5136eed7f": {
+    "grade": "good",
+    "why": "Built and verified design system and components; final answer truncated, unclear completeness.",
+    "at": 1796505635522
+  },
+  "a46cb42cbc4d252b1": {
+    "grade": "weak",
+    "why": "Final answer cuts off mid-sentence; table 1 never shown, deliverables unverifiable.",
+    "at": 1796505650041
+  },
+  "a83db3aef1d476f29": {
+    "grade": "good",
+    "why": "Substantive scored checks with measurements, but final JSON truncated; one-liners and validation missing.",
+    "at": 1796505808136
+  },
+  "ae136f00b2d75f207": {
+    "grade": "weak",
+    "why": "Final JSON is truncated and omits the mood, wordmark, video and judgement answers.",
+    "at": 1796505826716
+  },
+  "a1931ed1d85286f3b": {
+    "grade": "good",
+    "why": "Scored the design with measurements, but the final reply is truncated and omits step 5 and validation.",
+    "at": 1796505857047
+  },
+  "a51fb3035b05287e5": {
+    "grade": "weak",
+    "why": "Output cuts off mid-table; missing sections, people, and orchestrator bullets.",
+    "at": 1796505870751
+  },
+  "a7c80bb399169f88a": {
+    "grade": "good",
+    "why": "Scored all lines with specific measurements and a clear before/after; trace write unconfirmed.",
+    "at": 1796505906860
+  },
+  "a7e79bc5c9b61b2ac": {
+    "grade": "good",
+    "why": "Built both pages, reports guard passing, but final answer is truncated and unverified.",
+    "at": 1796506049723
+  },
+  "a34179cda48c97f74": {
+    "grade": "good",
+    "why": "Claims all three pages built and verified, but the report is truncated and Contact is unconfirmed.",
+    "at": 1796506109407
+  },
+  "af6e92556894e4a5f": {
+    "grade": "good",
+    "why": "Claims both pages built and verified; answer truncated, Figma/progress steps unconfirmed.",
+    "at": 1796506130128
+  },
+  "a50cbcf195b859dba": {
+    "grade": "good",
+    "why": "Claims commit and passing guard/checks; summary is truncated, verification unclear.",
+    "at": 1796506416294
+  },
+  "acb1a9f7118502331": {
+    "grade": "weak",
+    "why": "Answer appears truncated; crawling section and sources table not visible",
+    "at": 1796506470815
+  },
+  "a87d6a2a982273f8f": {
+    "grade": "good",
+    "why": "Shipped videos and photos, verified builds, but substituted a clip and reused one file.",
+    "at": 1796507100928
+  },
+  "a223147ae1bffc92e": {
+    "grade": "good",
+    "why": "Built and committed with check.py PASS, but summary is truncated and omits skill, QA, and symlink sync.",
+    "at": 1796507554778
+  },
+  "a248fbfaab0b3c6c2": {
+    "grade": "good",
+    "why": "Work appears done and committed, but the report is truncated and lacks the required 'board read up to #N' ending.",
+    "at": 1796507884197
+  },
+  "ae51774fee40b3f32": {
+    "grade": "good",
+    "why": "Ran searches and gave findings, but the answer's table is cut off mid-row.",
+    "at": 1796510464255
+  },
+  "ab5fa496ceeb87c9d": {
+    "grade": "weak",
+    "why": "Final answer cuts off mid-table; missing the novelty line and search phrasings list.",
+    "at": 1796512761325
+  },
+  "ad1945ddbc41740f2": {
+    "grade": "good",
+    "why": "Judged all 15 arms with a rubric, but the answer is truncated and omits per-arm results.",
+    "at": 1796513112611
+  },
+  "a22e5660238b5889f": {
+    "grade": "good",
+    "why": "Reports three roles built and committed locally, but the answer cuts off mid-sentence and the template is unverified.",
+    "at": 1796514709524
+  },
+  "a3042b5b994e8f9e9": {
+    "grade": "weak",
+    "why": "Says all four arms show as running, violating the no-launch instruction.",
+    "at": 1796515223185
+  },
+  "a498407ca79c53243": {
+    "grade": "good",
+    "why": "Wrote the spec and confirmed scope; no verification shown, answer cut off.",
+    "at": 1796515679546
+  },
+  "a3d8e2aa4c8ffc342": {
+    "grade": "good",
+    "why": "Claims full build with file paths, but no visible verification and truncated report",
+    "at": 1796515915748
+  },
+  "adeabeda2023e573b": {
+    "grade": "good",
+    "why": "Wrote the spec to the right path with checks; report is truncated, unverified",
+    "at": 1796516018465
+  },
+  "af27f513baf6b66f0": {
+    "grade": "good",
+    "why": "Reports review and counts, but the answer is truncated and omits the required board-read marker.",
+    "at": 1796516169606
+  },
+  "a0b7fe4d88fc9cfa9": {
+    "grade": "good",
+    "why": "Reports a complete 272-line spec with scope confirmed; final answer is truncated, unverified.",
+    "at": 1796516219597
+  },
+  "a2a2300783b5b0107": {
+    "grade": "good",
+    "why": "Delivered a detailed build report with measurements; the rest is unverified.",
+    "at": 1796516241397
+  },
+  "a19cba23d61054f39": {
+    "grade": "good",
+    "why": "Built and string-checked, but report is truncated and omits screenshot, sections, board read.",
+    "at": 1796516692704
+  },
+  "a8ed1aceda0f3ccbb": {
+    "grade": "good",
+    "why": "Delivered review file with counts and blockers; verification of forbidden-read compliance unclear.",
+    "at": 1796516954363
+  },
+  "a88c6b7102748d0ab": {
+    "grade": "good",
+    "why": "Completed the review with clear counts; final answer truncated, board-read line unverified.",
+    "at": 1796517218180
+  },
+  "a20d2da9d99bacf73": {
+    "grade": "good",
+    "why": "Claims 25 live rules, a passing check, and a local commit. The answer is cut off, so some plan steps are unverified.",
+    "at": 1796523339055
+  },
+  "a20a39fc13592397e": {
+    "grade": "good",
+    "why": "Read-only audit with a substantive rubric gap table; final answer appears truncated.",
+    "at": 1796614774332
+  },
+  "a5d4a8a8b6fddd763": {
+    "grade": "weak",
+    "why": "Deleted the requested JSON; no visible Mobbin table or still.",
+    "at": 1796667836466
+  },
+  "a92d9ecba1288b9d1": {
+    "grade": "weak",
+    "why": "Output cut off; missing required sections and the three-line answer.",
+    "at": 1796672395759
+  },
+  "afd2f35daed5d1ef6": {
+    "grade": "good",
+    "why": "Honest about unread sections, but the visible answer is truncated and incomplete.",
+    "at": 1796672675071
+  },
+  "a08fba5bf1e8b43f0": {
+    "grade": "weak",
+    "why": "Final answer is truncated mid-table; missing decision rules section.",
+    "at": 1796673191180
+  },
+  "a659ab7a8538a6d25": {
+    "grade": "weak",
+    "why": "Truncated mid-quote; covers only part of section (1), omitting sections 2 through 9.",
+    "at": 1796674380422
+  },
+  "afb58a3584572571b": {
+    "grade": "weak",
+    "why": "Answer cuts off mid-task; page 2, GitHub repos, and Field notes check missing.",
+    "at": 1796680849334
+  },
+  "a5f81b4fc7dcc1089": {
+    "grade": "weak",
+    "why": "Answer cuts off mid-quote; Dribbble and Field notes sections are missing.",
+    "at": 1796680851340
+  },
+  "a9d61f69f62bd1a3b": {
+    "grade": "weak",
+    "why": "Extraction failed; most questions unanswered, no principles, no post titles, no checks.",
+    "at": 1796680851685
+  },
+  "a513037a0c6f2035e": {
+    "grade": "weak",
+    "why": "Answer cuts off mid-list; page 2 principles and item D are missing.",
+    "at": 1796680863200
+  },
+  "ad9e33a6b2502f745": {
+    "grade": "weak",
+    "why": "Answer is truncated after question 2, omitting questions 3 through 9.",
+    "at": 1796696705721
+  },
+  "af66d9c67a100a069": {
+    "grade": "weak",
+    "why": "Final table cuts off mid-sentence; remaining rows are missing and incomplete.",
+    "at": 1796697479030
+  },
+  "acf9f102a637bf5a1": {
+    "grade": "weak",
+    "why": "Scrollbar gone but text shrinks to unreadable 5px; not shippable.",
+    "at": 1796704571529
+  },
+  "a4c72cc7cb14888b8": {
+    "grade": "good",
+    "why": "Visible answer is solid with quotes and dates, but truncated; later sections unverified.",
+    "at": 1796753773760
+  },
+  "abc73b5aa12fffda5": {
+    "grade": "good",
+    "why": "Reports a passing validator and rendered cards, but I can't verify full compliance.",
+    "at": 1796768161601
+  },
+  "a6edc24674a784e73": {
+    "grade": "good",
+    "why": "Claims all 5 cards built, validated, and visually checked; answer is truncated.",
+    "at": 1796768209158
+  },
+  "a148e64895b4066dd": {
+    "grade": "good",
+    "why": "Built all five cards and passed validation, but the final reply is truncated.",
+    "at": 1796768256561
+  },
+  "a0227898b5caab11a": {
+    "grade": "good",
+    "why": "Complete form, validator passes, fails measured with specific evidence; strict bar",
+    "at": 1796768675211
+  },
+  "a6a9ec6e77595b88e": {
+    "grade": "good",
+    "why": "Completed the reviewer form, passed validator, specific measured fails; limits unverifiable.",
+    "at": 1796768688725
+  },
+  "aea63822cdc1dd7b1": {
+    "grade": "good",
+    "why": "Filled the review file and validated it, but the summary is truncated and verification is unshown.",
+    "at": 1796768694472
+  },
+  "ab8472eb3ba400a18": {
+    "grade": "good",
+    "why": "Completed grades form, passed validator, clear scores; cannot confirm full process.",
+    "at": 1796769099899
+  },
+  "a65edf9314e9b31e9": {
+    "grade": "good",
+    "why": "Validator passed and scores cite measured evidence, but only two criteria appear.",
+    "at": 1796769149906
+  },
+  "ab8a10827dda03d09": {
+    "grade": "good",
+    "why": "Wrote grades and passed validator; final answer truncated, compliance unverified.",
+    "at": 1796769168676
+  },
+  "ad34439358c48a46e": {
+    "grade": "weak",
+    "why": "Answer is truncated; sections 2 through 7 are missing or cut off.",
+    "at": 1796769216032
+  },
+  "a5d6ebcdab91a1039": {
+    "grade": "weak",
+    "why": "Admits reading only 40%, relying on unverified summary for key sections.",
+    "at": 1796771483665
+  },
+  "a653cc46221335ab5": {
+    "grade": "good",
+    "why": "Built five cards and reports passing checks; one flag left open.",
+    "at": 1796773539779
+  },
+  "aff83b5484a3d1532": {
+    "grade": "good",
+    "why": "Claims cards built and validator passes, but the answer is cut off and check results went only to scratchpad.",
+    "at": 1796774062517
+  },
+  "ace9565a0d2f7b0ff": {
+    "grade": "good",
+    "why": "Built five cards and reports validator pass, but skipped running checks.",
+    "at": 1796774148194
+  },
+  "ab59ab9e89b1c56ff": {
+    "grade": "good",
+    "why": "Cards built, but claims validation passes while admitting it never ran checks.",
+    "at": 1796774317810
+  },
+  "a1054a81f7a3fe896": {
+    "grade": "good",
+    "why": "Built and validated the cards, but skipped checks and the summary is unclear.",
+    "at": 1796774386182
+  },
+  "a098175fa2c5974fa": {
+    "grade": "good",
+    "why": "Reports 5 cards built and validation passing; claims unverified and answer truncated.",
+    "at": 1796774779440
+  },
+  "a9e1839c815f5546d": {
+    "grade": "good",
+    "why": "Reports 5 cards, validator pass, and artifacts; answer truncated, cards unverified.",
+    "at": 1796777970052
+  },
+  "ae2070d297a9ad1c9": {
+    "grade": "good",
+    "why": "Built all four cards and validated the handoff, but skipped the check scripts and the final answer is truncated.",
+    "at": 1796778190351
+  },
+  "a09144341fa828189": {
+    "grade": "good",
+    "why": "Built all five cards, but the real route fails; blocker clearly reported.",
+    "at": 1796788041971
+  },
+  "a370c5b51c5d02a07": {
+    "grade": "good",
+    "why": "Wrote grader file and verified via mirror; summary truncated.",
+    "at": 1796788201119
+  },
+  "a4f54d30754f1a200": {
+    "grade": "good",
+    "why": "Claims all five cards built and validated, but the answer is cut off mid-sentence.",
+    "at": 1796788229339
+  },
+  "a9881e6a4f4b28f7b": {
+    "grade": "weak",
+    "why": "Answer is truncated at point 2, omits points 3-5, and may misstate scope.",
+    "at": 1796864512853
+  },
+  "a34b66ca1dc3dac4c": {
+    "grade": "good",
+    "why": "Report written with 14 verbs, but the mock-app coverage is unverified.",
+    "at": 1796865136938
+  },
+  "ad7216db42f15e1e8": {
+    "grade": "weak",
+    "why": "Dropped the assigned timeline chart; snapshot errored and went unverified.",
+    "at": 1796865934443
+  },
+  "afa05937cef82bd12": {
+    "grade": "weak",
+    "why": "Describes region layout, not the story column; no chapters or side panel; truncated.",
+    "at": 1796865944035
+  },
+  "a088e587a4ada587e": {
+    "grade": "weak",
+    "why": "Final answer cut off mid-sentence; seems to follow Studio layout, not the reference.",
+    "at": 1796865954902
+  },
+  "a6a7361ee8ac37950": {
+    "grade": "weak",
+    "why": "Ignored the three-pane direction and reference layouts; used Trajectory tab.",
+    "at": 1796865969796
+  },
+  "addf7a911dbd6b0fa": {
+    "grade": "weak",
+    "why": "Dropped the required references and the right-side activity panel without clear justification.",
+    "at": 1796865998282
+  },
+  "a2931495861f5d610": {
+    "grade": "weak",
+    "why": "Summary is truncated; it says the files rail was removed, contrary to FILES ALONGSIDE.",
+    "at": 1796866014583
+  },
+  "a4edd4730d79fed79": {
+    "grade": "good",
+    "why": "Claims the full wireframe with each problem once; verification is not visible.",
+    "at": 1796866731726
+  },
+  "a1358c59a8ab0c677": {
+    "grade": "good",
+    "why": "Claims real-data verification, but the answer is cut off and never addresses the premortem traps.",
+    "at": 1796868853794
+  },
+  "aee29d7247391c458": {
+    "grade": "weak",
+    "why": "Answer truncated; parts two and three missing entirely.",
+    "at": 1796870421292
+  },
+  "ada79bf80dc05ea54": {
+    "grade": "weak",
+    "why": "Two checklist items still fail, and the required 'board read up to #N' ending is missing.",
+    "at": 1796871006013
+  },
+  "ad6a3a239a141f6bd": {
+    "grade": "good",
+    "why": "Gave a send-back verdict with file path, but the report cuts off mid-sentence.",
+    "at": 1796871581333
+  },
+  "ad53e892d731cc9b0": {
+    "grade": "good",
+    "why": "Wrote the critique, read both pictures, gave specific fixes. Length and format limits unverified.",
+    "at": 1796871581636
+  },
+  "a9530526a1daa6b2a": {
+    "grade": "good",
+    "why": "Gave a specific verdict and file path, but the final answer is cut off mid-sentence.",
+    "at": 1796871599081
+  },
+  "a5806ce2bd38dffe2": {
+    "grade": "good",
+    "why": "Sent back with specific fixes, kept the cards per Caleb's decision; final answer appears truncated.",
+    "at": 1796872192657
+  },
+  "a7c6368d26e9f250f": {
+    "grade": "good",
+    "why": "Clear send-back verdict with specific critiques, but the final report is truncated mid-sentence.",
+    "at": 1796872232829
+  },
+  "ada9d2d66dc52b45c": {
+    "grade": "good",
+    "why": "Delivered verdict and critic.md with card decision kept; output truncated, format dense.",
+    "at": 1796872331976
+  },
+  "ab704993d55bc42d2": {
+    "grade": "weak",
+    "why": "Final report cuts off mid-sentence, lacks required 'board read up to #N' ending, fixes unverified",
+    "at": 1796872643267
+  },
+  "a2203ffd38cbf4192": {
+    "grade": "good",
+    "why": "Claims full completion and checks, but the report is cut off and lacks the required ending.",
+    "at": 1796874315155
+  },
+  "aa085c86c8b1f9228": {
+    "grade": "good",
+    "why": "Claims thorough verification with zero failed calls; required closing line not visible.",
+    "at": 1796875208878
+  },
+  "a26e817333cb8ba78": {
+    "grade": "good",
+    "why": "Claims full delivery, but the answer is truncated and lacks the required \"board read up to #N\" sign-off.",
+    "at": 1796878297080
+  },
+  "a5addefc5b1a51d7b": {
+    "grade": "good",
+    "why": "Work appears done and clear, but the answer is cut off and lacks the required 'board read up to #N' ending.",
+    "at": 1796878537678
+  },
+  "ae69972db4a6f5844": {
+    "grade": "good",
+    "why": "Gave a specific, measured critique at real size; final answer is truncated and path unconfirmed.",
+    "at": 1796923944613
+  },
+  "ad7894b5392e4475b": {
+    "grade": "good",
+    "why": "Substantive critique with boxes, but final report is truncated and omits the critic.md path.",
+    "at": 1796923951003
+  },
+  "a2dc9824bcf314b04": {
+    "grade": "good",
+    "why": "Reviewed wireframe and gave ranked problems, but final report truncates and omits critic.md path.",
+    "at": 1796923970189
+  },
+  "a446cbe9b5bf8878e": {
+    "grade": "good",
+    "why": "Reviewed both pictures at real size with boxes and verdicts; final answer truncated.",
+    "at": 1796925267021
+  },
+  "adfb4a5f59844d753": {
+    "grade": "weak",
+    "why": "Final answer covers only one picture, is truncated, and the wireframe section is missing.",
+    "at": 1796925422442
+  },
+  "a35e4ca2fbbe12447": {
+    "grade": "good",
+    "why": "Substantive critique with boxes and verdicts, but the summary is truncated and shows no critic.md path.",
+    "at": 1796925445207
+  },
+  "ae77d4dd0dbcbe216": {
+    "grade": "good",
+    "why": "Covers both pictures with boxed, measured problems; output truncated, path unconfirmed.",
+    "at": 1796925509717
+  },
+  "a8b06c88c05b9f693": {
+    "grade": "weak",
+    "why": "Reports only one picture's problems; no critic.md path or second section shown.",
+    "at": 1796925664907
+  },
+  "a5325b37c774cd351": {
+    "grade": "weak",
+    "why": "Answer cuts off mid-table; second pattern and most findings missing.",
+    "at": 1796925681430
+  },
+  "a44a3e654aee2d74b": {
+    "grade": "good",
+    "why": "Three boxed problems for the build, but no critic.md path reported.",
+    "at": 1796925693011
+  },
+  "a5c687446ba0317ef": {
+    "grade": "good",
+    "why": "Claims Phase 1 done and verified, but the answer is truncated and omits the dev-server command and the 'board read up to",
+    "at": 1796925762684
+  },
+  "a394267596c2d61da": {
+    "grade": "weak",
+    "why": "Final answer is a wait-state; no files moved, split, or parity verified.",
+    "at": 1796926007427
+  },
+  "ac0fe7d9caed951fe": {
+    "grade": "good",
+    "why": "Ran the script and reported coverage, but BLS_PPI is 12% and the answer is truncated.",
+    "at": 1796926394182
+  },
+  "a4145bfe977aad8b2": {
+    "grade": "good",
+    "why": "Built the Result view, but the report is truncated and lacks the required board line.",
+    "at": 1796928012922
+  },
+  "a050324ca7278942f": {
+    "grade": "good",
+    "why": "Describes the changes, but the report is cut off and never confirms the tsc check.",
+    "at": 1796928131041
+  },
+  "a5991343e2a99d48c": {
+    "grade": "good",
+    "why": "Work looks complete, but the report is truncated and lacks the required ending.",
+    "at": 1796929129394
+  },
+  "a43786f16fc591cd0": {
+    "grade": "good",
+    "why": "Built and unit-tested the timeline, but never seen on screen; missing required ending.",
+    "at": 1796929769160
+  },
+  "a4e87e7ff571820fd": {
+    "grade": "weak",
+    "why": "Final report is truncated, lacks required 'board read up to #N' sign-off, and wiring is unconfirmed.",
+    "at": 1796929953743
+  },
+  "a9f0c5c3f7c51f595": {
+    "grade": "good",
+    "why": "Clear Lane A summary of #15 and #16, but verification and the required board line aren't visible.",
+    "at": 1796930004961
+  },
+  "a94975c4033e0e76c": {
+    "grade": "good",
+    "why": "Honest about empty task; no changes, but left available context unused.",
+    "at": 1796930016572
+  },
+  "a667a579319a0b78d": {
+    "grade": "good",
+    "why": "Built and wired the catalog, but 683 verbs changed and the final answer doesn't show the required ending.",
+    "at": 1796932307453
+  },
+  "ab1c83dc1a18293ce": {
+    "grade": "weak",
+    "why": "Never mentions the required index.json entry; the summary is cut off and unverified.",
+    "at": 1796934393196
+  },
+  "afee47a8f4a5e9d16": {
+    "grade": "good",
+    "why": "Thorough measured review with screenshots and a file, but final answer is cut off",
+    "at": 1796935100564
+  },
+  "a05f26e3c48e117af": {
+    "grade": "good",
+    "why": "Wrote the critic file with substantive findings, but the final report is cut off mid-sentence.",
+    "at": 1796935772297
+  },
+  "af6161777e9f3ece9": {
+    "grade": "good",
+    "why": "Substantive critique with a clear verdict, but the final answer is cut off mid-sentence.",
+    "at": 1796935795510
+  },
+  "acc1fcbfa5ef5020d": {
+    "grade": "good",
+    "why": "Gives a clear verdict and specific fixes, but the final report is cut off mid-sentence.",
+    "at": 1796935795710
+  },
+  "a52e7c4d973d1a880": {
+    "grade": "good",
+    "why": "Substantive send-back critique with fixes, but final report is cut off mid-item.",
+    "at": 1796935805293
+  },
+  "a0ffd1fff6b6e2ac7": {
+    "grade": "weak",
+    "why": "Opened forbidden run-5 files and its report is truncated mid-fix",
+    "at": 1796935807344
+  },
+  "a18c6029a755c1efa": {
+    "grade": "good",
+    "why": "Clear send-back verdict with specific problems, but the final answer is truncated mid-sentence.",
+    "at": 1796935814499
+  },
+  "aed23ae214852092b": {
+    "grade": "weak",
+    "why": "Known gaps left unfixed; contradicts itself on M01-M10; answer truncated.",
+    "at": 1796935868721
+  },
+  "a29bbaf5a85c1d9a1": {
+    "grade": "weak",
+    "why": "Final answer is truncated; covers only item 1, with no check, tests, or re-run.",
+    "at": 1796935881820
+  },
+  "abaffb51a30ab9d32": {
+    "grade": "good",
+    "why": "Pairs and look.md look done, but the final report is cut off mid-word.",
+    "at": 1796935894077
+  },
+  "af23f22a16ec76695": {
+    "grade": "good",
+    "why": "Verdicts given for both pairs, but the final report is cut off mid-sentence.",
+    "at": 1796935924136
+  },
+  "a968c2b4fafd03b8e": {
+    "grade": "good",
+    "why": "Wrote look.md with three verdicts, but the final report cuts off mid-sentence.",
+    "at": 1796935928039
+  },
+  "a7b005a8d54e7b566": {
+    "grade": "good",
+    "why": "Reasoned pair and verdict, but final report is cut off mid-sentence.",
+    "at": 1796935947055
+  },
+  "acf872fc8fc05f6ea": {
+    "grade": "good",
+    "why": "Produced pair verdicts with reasons, but the final answer is truncated mid-sentence.",
+    "at": 1796935976810
+  },
+  "ab384834cc037ee03": {
+    "grade": "good",
+    "why": "Pairs and look.md look right, but the final report is truncated mid-path.",
+    "at": 1796936018167
+  },
+  "a3a0c74ac37dc612c": {
+    "grade": "good",
+    "why": "Substantive critique with boxes and fixes, but the final answer is cut off mid-sentence.",
+    "at": 1796936334682
+  },
+  "a5a35a8149aefdfa4": {
+    "grade": "good",
+    "why": "Substantive critique with fixes and boxes, but the third problem is cut off mid-sentence.",
+    "at": 1796936373393
+  },
+  "aca7c5fc57e02fd34": {
+    "grade": "good",
+    "why": "File written with rules, but 21 exceeds 10–20 and command menu was substituted",
+    "at": 1796936407573
+  },
+  "a13b369999cb00cf6": {
+    "grade": "good",
+    "why": "Substantive critique with clear verdict, but final answer is truncated mid-point.",
+    "at": 1796936469860
+  },
+  "aabf805c3e1c39558": {
+    "grade": "good",
+    "why": "Covers all three regions with clear verdicts; look.md write and format unverified.",
+    "at": 1796936631267
+  },
+  "ae7a064ea85192149": {
+    "grade": "good",
+    "why": "Paired all three regions with correct names; no write or calibration check shown.",
+    "at": 1796936670170
+  },
+  "aa7020ae923c88891": {
+    "grade": "good",
+    "why": "Gives both pair verdicts with reasons; no visible proof look.md was written.",
+    "at": 1796936706072
+  },
+  "a8950b1ed6445f72e": {
+    "grade": "good",
+    "why": "Clear send-back verdict with specific boxes, but final report truncates mid-sentence.",
+    "at": 1796936819449
+  },
+  "a8b1a29d61208bca1": {
+    "grade": "good",
+    "why": "Concrete critique with boxes, but final report cuts off mid-sentence.",
+    "at": 1796936838871
+  },
+  "a16a5270a00df6175": {
+    "grade": "good",
+    "why": "Substantive critique with boxes, but final answer is truncated mid-item.",
+    "at": 1796936873766
+  },
+  "a80ba81fd7e639a1e": {
+    "grade": "good",
+    "why": "Clear, specific payouts verdict; no evidence of verification or look.md output",
+    "at": 1796936939078
+  },
+  "add99513ba2dad09e": {
+    "grade": "good",
+    "why": "Gave both verdicts, but crops and look.md aren't shown.",
+    "at": 1796936958187
+  },
+  "a2f8062709d44699e": {
+    "grade": "good",
+    "why": "Gave both pair verdicts with reasons; no failures, but file write unverified.",
+    "at": 1796937026862
+  },
+  "a84f3b8eefc5569f3": {
+    "grade": "good",
+    "why": "Thorough audit with 29 issues and screenshots, but the answer is truncated and defers detail to an external file.",
+    "at": 1796939415795
+  },
+  "af4abaa09da3c19b7": {
+    "grade": "good",
+    "why": "Strong D1 work with verification, but the answer is truncated and D2–D4 are unreported.",
+    "at": 1796940356816
+  },
+  "aa99316afb9b43f37": {
+    "grade": "good",
+    "why": "Claims all fixes verified, but the final answer is cut off mid-sentence.",
+    "at": 1796942582049
+  },
+  "a7b180b38559a3696": {
+    "grade": "weak",
+    "why": "Final answer just says waiting; no deploy, sizes, or verification reported.",
+    "at": 1796947530188
+  },
+  "aaa90290d7b398517": {
+    "grade": "weak",
+    "why": "Answer cuts off mid-sentence, omits required output tables, and leaves the reference source unfound.",
+    "at": 1796950595147
+  },
+  "a2c51bdcffe12786d": {
+    "grade": "good",
+    "why": "Claims full build and self-check, but the final answer is truncated mid-sentence.",
+    "at": 1796951696808
+  },
+  "ae434f9157714e7ae": {
+    "grade": "good",
+    "why": "Built all five experiments and verified them, but Dome doesn't match the reference.",
+    "at": 1796951946527
+  },
+  "a5e9ad13aa198de7b": {
+    "grade": "good",
+    "why": "Work appears done and verified, but the report is truncated and omits the screenshot path.",
+    "at": 1796952040376
+  },
+  "ab8452ce1d391786e": {
+    "grade": "good",
+    "why": "Claims all four states done with clean placement, but the report is truncated and PNG exports are unverified.",
+    "at": 1796952103346
+  },
+  "aedf5265405d5dcbe": {
+    "grade": "weak",
+    "why": "Final report cuts off mid-list at item 4; Prompt card and verification unconfirmed.",
+    "at": 1796952106113
+  },
+  "a8374f43a90dd9060": {
+    "grade": "good",
+    "why": "Claims all 10 placed correctly, but the answer is truncated and cites private scratch paths.",
+    "at": 1796953183313
+  },
+  "ac87fe091b40b0740": {
+    "grade": "good",
+    "why": "Built Scorecard, verified stills and guard, but answer is truncated.",
+    "at": 1796953530022
+  },
+  "a35c1b82b07c0f235": {
+    "grade": "good",
+    "why": "Claims all 8 cards done with pills cloned, but verification was thin.",
+    "at": 1796955202566
+  },
+  "a11e1dfc7045361b3": {
+    "grade": "weak",
+    "why": "Final answer is truncated and switches to Didot serif in grey, breaking the brief's Inter Tight and palette.",
+    "at": 1796956081514
+  },
+  "ad1d0bb7bb1799075": {
+    "grade": "weak",
+    "why": "Report is cut off mid-sentence and never mentions option 22 or verification.",
+    "at": 1797012835845
+  },
+  "aa63574166cfde3e9": {
+    "grade": "weak",
+    "why": "Admits spec departure on pitch and gap; option 24 never reported; answer truncated.",
+    "at": 1797012942988
+  },
+  "a1fbd7ac706d94a68": {
+    "grade": "weak",
+    "why": "Report is truncated and never mentions option 25; completion is unverified.",
+    "at": 1797013069597
+  },
+  "af7bbaf6e529274cf": {
+    "grade": "good",
+    "why": "Typing artboard changes look correct and sourced; posted artboard summary is truncated, unverifiable.",
+    "at": 1797018779253
+  },
+  "ab9eca2a1a9d59467": {
+    "grade": "weak",
+    "why": "Answer truncates mid-sentence and never reports the second screen, a3EC.",
+    "at": 1797018781536
+  },
+  "a8e536c044d299216": {
+    "grade": "good",
+    "why": "Copy, rename, move and start block look done; upload removal and full report unverified",
+    "at": 1797019155097
+  },
+  "a034203bb75f51571": {
+    "grade": "good",
+    "why": "Edits and verification reported, but the answer is truncated; undo file unconfirmed.",
+    "at": 1797021056447
+  },
+  "a8b76eff48cb862d1": {
+    "grade": "good",
+    "why": "Copy made, source untouched, verified by screenshots and colour search; unconfirmed rules/progress steps.",
+    "at": 1797021731368
+  },
+  "a6953aba251a95ac3": {
+    "grade": "good",
+    "why": "Both artboards built and verified; answer truncated, Upload deletion unexplained.",
+    "at": 1797021842953
+  },
+  "a48d4f876b9f5f937": {
+    "grade": "good",
+    "why": "Claims full artboard with four fonts and verification, but the answer is truncated.",
+    "at": 1797022011700
+  },
+  "a76cbba862543b76c": {
+    "grade": "good",
+    "why": "Edits appear complete with counts, but the report is truncated and doesn't confirm the rollback file or screenshots.",
+    "at": 1797022546793
+  },
+  "a5bc89d49a8f2a670": {
+    "grade": "good",
+    "why": "Built three-version artboard with clear sizes; verification and progress reporting unconfirmed.",
+    "at": 1797022564368
+  },
+  "a9e4029f403efabbe": {
+    "grade": "good",
+    "why": "Completed all nine artboards and verified zero Inter Tight remaining, but rollback file unconfirmed and answer truncated",
+    "at": 1797022575450
+  },
+  "ac50876a742d0ae8e": {
+    "grade": "good",
+    "why": "Claims full completion with counts, but the answer is truncated and unverified.",
+    "at": 1797022583778
+  },
+  "a13f30171c995d724": {
+    "grade": "good",
+    "why": "Artboard built and verified, but headers rewritten rather than copied as briefed.",
+    "at": 1797023172226
+  },
+  "abd614cd8c79b3014": {
+    "grade": "good",
+    "why": "Reports all four changes verified with a clear alignment table; can't confirm fully.",
+    "at": 1797023269543
+  },
+  "a094bf0ac3da9b46e": {
+    "grade": "good",
+    "why": "Claims all three changes on nine artboards with screenshot checks, but the answer is truncated and unverified.",
+    "at": 1797023330419
+  },
+  "a124fb849e5fcf1e0": {
+    "grade": "good",
+    "why": "Reports completing all three edits, but leaves a flagged opacity issue unresolved and the answer truncates.",
+    "at": 1797023489271
+  },
+  "afde003f7dabef216": {
+    "grade": "good",
+    "why": "Claims all six sections done, but verification was partial and unconfirmed against sources.",
+    "at": 1797023543783
+  },
+  "a5d8442717c5bb122": {
+    "grade": "good",
+    "why": "Artboard built and existing ones untouched, but the report is truncated and doesn't describe the CTA changes.",
+    "at": 1797024011369
+  },
+  "abc5d582c648bea70": {
+    "grade": "good",
+    "why": "Claims all six artboards done and verified, but the final answer is cut off mid-sentence.",
+    "at": 1797024131760
+  },
+  "a6df865f0b349ab8e": {
+    "grade": "good",
+    "why": "Claims all five artboards done with checks, but the answer is truncated and clipping is unverified.",
+    "at": 1797024159189
+  },
+  "a1458acd8279df817": {
+    "grade": "good",
+    "why": "Claims all 9 artboards done with token-based radius and verification, but the report is cut off mid-table.",
+    "at": 1797024159483
+  },
+  "a1f246a38b3a636c5": {
+    "grade": "weak",
+    "why": "Never reports updating the design system usage notes and token rows; answer truncated",
+    "at": 1797024201811
+  },
+  "ae047fe7c6a7c7f3f": {
+    "grade": "good",
+    "why": "Built five artboards with verification and a clear table, but the answer is truncated and rule compliance is unverified.",
+    "at": 1797026300498
+  },
+  "a85fa7db73d1f9cb3": {
+    "grade": "good",
+    "why": "Claims both artboards built and verified, but the report is truncated and lacks the required \"board read up to #N\" line.",
+    "at": 1797028486577
+  },
+  "a6cb6e24908a3bb2d": {
+    "grade": "good",
+    "why": "Built the 2x4 Map artboard with tabs and verified it, but the report is truncated and doesn't show Mobbin searches or th",
+    "at": 1797028881575
+  },
+  "ac0af647a53f65c71": {
+    "grade": "good",
+    "why": "Built ball and variant with screenshots, but answer truncated; tab bar and board-read line unverified.",
+    "at": 1797029086289
+  },
+  "a1134a64bb531cadf": {
+    "grade": "good",
+    "why": "Claims a red square and matching label with checks, but the report is truncated and unverifiable.",
+    "at": 1797029508364
+  },
+  "af73435aa6080994a": {
+    "grade": "weak",
+    "why": "Final report cuts off mid-list, omits required 'board read up to #N' line, unverified",
+    "at": 1797030163265
+  },
+  "a672bb7bcb041d053": {
+    "grade": "weak",
+    "why": "Final report is cut off mid-sentence; key, filter, and board line missing",
+    "at": 1797031191100
+  },
+  "ac4e8eafa1fb7e1d5": {
+    "grade": "good",
+    "why": "Claims full completion with screenshots, but the report is truncated and unverifiable.",
+    "at": 1797031927599
+  },
+  "a9ddfd5f5396d61b3": {
+    "grade": "good",
+    "why": "Copy placed and verified via screenshots, but the report is truncated and omits the required board-read line.",
+    "at": 1797032027912
+  },
+  "aa1ade9d719491feb": {
+    "grade": "good",
+    "why": "Duplicated and placed the artboard with clear verification, but the report is truncated and may omit the required board ",
+    "at": 1797032054627
+  },
+  "a1d4d1f942207c87c": {
+    "grade": "good",
+    "why": "Built all three artboards and verified screenshots, but the report is truncated and lacks the required board-read line.",
+    "at": 1797032943230
+  },
+  "a8b2a2a254df7ccf9": {
+    "grade": "good",
+    "why": "Reports both artboards built with node ids, but the answer is cut off and shows no verification.",
+    "at": 1797033632301
+  },
+  "a4d0bad7a41eb4d5a": {
+    "grade": "good",
+    "why": "Built both artboards and verified screenshots, but the report is truncated and unverified.",
+    "at": 1797034347479
+  },
+  "a898182ee038491fd": {
+    "grade": "good",
+    "why": "Reports both artboards built and checked, but the answer is cut off mid-sentence.",
+    "at": 1797034444234
+  },
+  "ad35be07813fcd6e7": {
+    "grade": "good",
+    "why": "Reports three named copies and verification, but the answer is cut off and coordinates aren't confirmed.",
+    "at": 1797037491016
+  },
+  "a8de6a766848d7623": {
+    "grade": "good",
+    "why": "Built all three artboards with verification, but the answer is truncated mid-sentence.",
+    "at": 1797037502767
+  },
+  "a59f37fe033813896": {
+    "grade": "good",
+    "why": "Reports a complete artboard with labels, grid cells and tokens; the answer is truncated, so verification is unconfirmed.",
+    "at": 1797037539325
+  },
+  "a28e511bc9dadf208": {
+    "grade": "good",
+    "why": "Built both artboards with clear IDs and a justified height change; answer truncated, verification unconfirmed.",
+    "at": 1797037569167
+  },
+  "a0cbb9773f781a63a": {
+    "grade": "good",
+    "why": "Core three versions built and verified, but added two unrequested extra artboards.",
+    "at": 1797038375476
+  },
+  "a6361ce1213c45527": {
+    "grade": "good",
+    "why": "Rows added and counts checked, but report truncates before cluster scaling is confirmed.",
+    "at": 1797038729612
+  },
+  "a93402f6209755116": {
+    "grade": "good",
+    "why": "Five artboards placed correctly, but the answer is truncated and blur and content are unverified.",
+    "at": 1797039361949
+  },
+  "a38cabca9240cbbfa": {
+    "grade": "weak",
+    "why": "Answer truncated; uniform layout may undercut 'clearly different'; artboard moved, placement unresolved.",
+    "at": 1797041012448
+  },
+  "a5f93a8ddf78684f0": {
+    "grade": "good",
+    "why": "Built both versions with correct structure, but height 376 differs from the ~440 spec, and the answer is truncated.",
+    "at": 1797041538482
+  },
+  "adf287a76c5ca16cf": {
+    "grade": "good",
+    "why": "Built all six screens in order, but admits the row sits 300px off target.",
+    "at": 1797042362572
+  },
+  "a53463c70dd9e91a0": {
+    "grade": "good",
+    "why": "Built the screen, but placement overlap check was incomplete and summary truncated.",
+    "at": 1797042872556
+  },
+  "a89de3bfad70f44f4": {
+    "grade": "good",
+    "why": "Built the screen and filtered posts, but left an overlap risk unverified and the report truncated.",
+    "at": 1797042906613
+  },
+  "ad757b219051c4f75": {
+    "grade": "good",
+    "why": "Artboard and card placement described; answer truncates mid-sentence, hover-state check unverified.",
+    "at": 1797042909429
+  },
+  "af96985e08d0c9b57": {
+    "grade": "good",
+    "why": "Built both artboards with verification, but answer truncates and admits unchecked items.",
+    "at": 1797043275443
+  },
+  "a1aa38d12606f9041": {
+    "grade": "good",
+    "why": "Built five versions and verified them, but placed the artboard away from the target spot.",
+    "at": 1797043863278
+  },
+  "abdbf8b317398ab95": {
+    "grade": "good",
+    "why": "Built the artboard, verified by screenshot; final answer truncated, unclear on icon and progress reporting.",
+    "at": 1797044210661
+  },
+  "a5aba994c3be7d92c": {
+    "grade": "good",
+    "why": "Built the copy as asked and checked one screenshot; final answer is truncated.",
+    "at": 1797044261816
+  },
+  "a992678108ec8d6a6": {
+    "grade": "good",
+    "why": "Both artboards built and differences listed, but copies inherited Caleb's unfinished post card, a loose end.",
+    "at": 1797044265475
+  },
+  "add0c7fdc5dd8cb11": {
+    "grade": "good",
+    "why": "Built the artboard and four versions, with a verification claim, but the answer is truncated and unverified for progress",
+    "at": 1797045552713
+  },
+  "a50d28fe2f1df252b": {
+    "grade": "good",
+    "why": "Reports all six artboards updated with clear verification, but the answer is truncated mid-sentence.",
+    "at": 1797046805023
+  },
+  "a3ce137f22e482204": {
+    "grade": "good",
+    "why": "Claims all 9 artboards done with verification, but the answer is truncated mid-sentence.",
+    "at": 1797046805316
+  },
+  "a881d0ee6af82f9aa": {
+    "grade": "weak",
+    "why": "Final answer cuts off mid-URL during the third component; incomplete.",
+    "at": 1797048479666
+  },
+  "ae6e7d689de14402f": {
+    "grade": "good",
+    "why": "Core switch works and tests passed, but report omits required items.",
+    "at": 1797104470002
+  },
+  "acdcb7a8f9070e5e2": {
+    "grade": "good",
+    "why": "Hover, orange bar, and search done; motion dropped per board; report truncated, missing required strings list",
+    "at": 1797104636016
+  },
+  "a49f287e9fd40c8eb": {
+    "grade": "weak",
+    "why": "Pagination (#125) was replaced by unrequested board items #126 and #128; the required \"board read up to #N\" line is miss",
+    "at": 1797104691602
+  },
+  "a4e96887f8a01b1ef": {
+    "grade": "weak",
+    "why": "Built out-of-scope Feed work, omitted required 'board read up to #N' ending, report unfinished",
+    "at": 1797105034055
+  },
+  "a54372fbd097e460d": {
+    "grade": "weak",
+    "why": "Final answer cuts off mid-list; most variant recipes are missing or unverifiable.",
+    "at": 1797110479960
+  },
+  "a649bff3fd24a05fb": {
+    "grade": "weak",
+    "why": "Final answer cuts off mid-sentence; requested facts and URLs incomplete",
+    "at": 1797114641303
+  },
+  "aaf6a7eeaf2cc4b69": {
+    "grade": "weak",
+    "why": "Did none of the edits; stopped, claimed Paper was closed, board unread.",
+    "at": 1797121112511
+  },
+  "ad125f344e74ecf89": {
+    "grade": "weak",
+    "why": "Missing required checks, board read line, routes row, and still review; text truncated.",
+    "at": 1797121306936
+  },
+  "aa828d7b86132f3b5": {
+    "grade": "weak",
+    "why": "Final report is truncated and omits frame paths, guard result, and board line.",
+    "at": 1797122854609
+  },
+  "a23411562840c92a8": {
+    "grade": "good",
+    "why": "Claims lighter lines, more space, guard passes, but report is truncated and unverifiable",
+    "at": 1797125102944
+  },
+  "ab996fbec54817f82": {
+    "grade": "good",
+    "why": "Built the artboard in the right spot, but the answer is truncated, omits the required \"board read up to #N\" ending, and ",
+    "at": 1797125482197
+  },
+  "a581516376aae4329": {
+    "grade": "good",
+    "why": "Claims full build, checks passing, and flow update, but the report is truncated and unverified.",
+    "at": 1797125703411
+  },
+  "a125aaf86b918b2cc": {
+    "grade": "good",
+    "why": "Built route transitions with checks passing, but the report is truncated and omits items 2–5 and the required sign-off l",
+    "at": 1797126942516
+  },
+  "af4f5648912b3be2a": {
+    "grade": "weak",
+    "why": "Report truncated; omits post texts, board line, still path, and route row.",
+    "at": 1797127073300
+  },
+  "a33671c0c8839dae6": {
+    "grade": "good",
+    "why": "Claims full motion system and passing checks, but the report is truncated and unverified.",
+    "at": 1797127698767
+  },
+  "a23c85410c69a3373": {
+    "grade": "weak",
+    "why": "Final report cuts off mid-sentence; missing board line, Paper comparison, and console results.",
+    "at": 1797128394782
+  },
+  "a5182b22fe3af2c67": {
+    "grade": "good",
+    "why": "Core Map toolbar reorder claimed and screenshot-verified, but report is truncated and omits usage notes, design system p",
+    "at": 1797128698856
+  },
+  "abccdd5a3170fe74a": {
+    "grade": "good",
+    "why": "Fixed the CLS with verification, but flows fail and the answer is cut off",
+    "at": 1797129092870
+  },
+  "a9bdb2385b1b1b9f3": {
+    "grade": "good",
+    "why": "Claims build and guard pass, but report is truncated; missing still path, Part B list, board line.",
+    "at": 1797129737393
+  },
+  "af021f6097d679c29": {
+    "grade": "good",
+    "why": "Panel unified as claimed, but report is truncated; guard and still missing.",
+    "at": 1797135126481
+  },
+  "a7b51d7aad1925f5a": {
+    "grade": "good",
+    "why": "Deployed and gate-checked, but the answer is truncated and omits several required steps.",
+    "at": 1797136812184
+  },
+  "a6d87350f13e063ff": {
+    "grade": "weak",
+    "why": "Answer is truncated mid-item 1; items 2-5 are missing entirely.",
+    "at": 1797193886919
+  },
+  "aeb5882a8a92d3028": {
+    "grade": "weak",
+    "why": "Answer is truncated mid-sentence, missing required layout details and verification.",
+    "at": 1797196100263
+  },
+  "a6c1cb71e5d3d3e73": {
+    "grade": "good",
+    "why": "Committed and built, but report truncates, daily check unverified, untested live.",
+    "at": 1797220668442
+  },
+  "a0cc1cc2dd762e7dd": {
+    "grade": "good",
+    "why": "Built and committed the feature with lint and build passing; Slack untested, answer truncated.",
+    "at": 1797221401425
+  },
+  "afcbc3bf3fd588f83": {
+    "grade": "weak",
+    "why": "Only one of five must-reads; missing table, patterns, and pattern libraries.",
+    "at": 1797304425305
+  },
+  "a5d2d7c812b4f2674": {
+    "grade": "good",
+    "why": "Both URLs timed out; agent reported this honestly, but gave no answer.",
+    "at": 1797353710794
+  },
+  "aa57886f85a25c137": {
+    "grade": "weak",
+    "why": "Final answer is truncated, omits required article URLs, and questionable claims about missing pages.",
+    "at": 1797358598936
+  },
+  "ac17c4a15fe0f4c05": {
+    "grade": "weak",
+    "why": "Summary cuts off mid-sentence, omits takeaways, and relies on unverified secondhand snippets.",
+    "at": 1797358621660
+  },
+  "a81484ac9807e20ea": {
+    "grade": "good",
+    "why": "Delivered file and findings with honest verification caveat; summary appears truncated, progress calls unverified",
+    "at": 1797358627392
+  },
+  "a516c90d69ffb590c": {
+    "grade": "good",
+    "why": "Substantial, honest research with disclosed limits, but final answer appears truncated.",
+    "at": 1797358641439
+  },
+  "a66c1849700cde3a9": {
+    "grade": "good",
+    "why": "Covered the scope and verified posts via fxtwitter, but summary is truncated.",
+    "at": 1797358668761
+  },
+  "a8f9917009c4ae9c4": {
+    "grade": "good",
+    "why": "Saved the file and covered formats, but the visible summary is truncated and lacks URLs.",
+    "at": 1797358672126
+  },
+  "a03ac9514cf73ecdc": {
+    "grade": "good",
+    "why": "Delivered 10 findings and a file, but the summary is truncated and takeaways are unverified.",
+    "at": 1797358693386
+  },
+  "a64f695b8d0d5d934": {
+    "grade": "weak",
+    "why": "Answer cuts off mid-item 2; items 3-5 are missing or unverifiable.",
+    "at": 1797383115821
+  },
+  "a4c29917dbfb08bc6": {
+    "grade": "weak",
+    "why": "Final answer cuts off after item 1; items 2 through 6 are missing.",
+    "at": 1797383135880
+  },
+  "ad7c928bfb1ea6e57": {
+    "grade": "weak",
+    "why": "Section 2 is empty: no loops, stages, or data stages returned.",
+    "at": 1797383150458
+  },
+  "a85db51db96708d9d": {
+    "grade": "weak",
+    "why": "Free/Pro status missing for every candidate, and the answer is truncated.",
+    "at": 1797390158513
+  },
+  "aace8e728d3fc8d5d": {
+    "grade": "weak",
+    "why": "Answers only library one, truncated mid-list, omitting four libraries and limitations.",
+    "at": 1797398728476
+  },
+  "a29f6dccd43df1a57": {
+    "grade": "weak",
+    "why": "Truncated; covers only item 1 and omits items 2-6 entirely.",
+    "at": 1797408900696
+  },
+  "a478521ade210870d": {
+    "grade": "weak",
+    "why": "Honest about the 403, but delivered no page content and got cut off.",
+    "at": 1797460213519
+  },
+  "aa7048275bb879e94": {
+    "grade": "weak",
+    "why": "Covers only item 1 of seven; the other six URLs are missing.",
+    "at": 1797460761557
+  },
+  "a227af8cf1c1406f0": {
+    "grade": "weak",
+    "why": "Extracted only one cover layout; did not deliver the full guide and layouts.",
+    "at": 1797460800290
+  },
+  "abaf5782cde9397f3": {
+    "grade": "good",
+    "why": "Claims 18 layouts, screenshots, read-only; answer truncated, file path unverified.",
+    "at": 1797461328533
+  },
+  "ac4de5286b66568ca": {
+    "grade": "good",
+    "why": "Work appears implemented, but the final report is cut off and omits tsc, tests, and screenshot.",
+    "at": 1797465918070
+  },
+  "a73272026fdb2d9ec": {
+    "grade": "good",
+    "why": "Reports both tabs built and checks passing, but the summary is truncated and edits went outside the listed files.",
+    "at": 1797473253826
+  },
+  "a8119ab73af17e121": {
+    "grade": "weak",
+    "why": "No component list delivered; pricing undetermined; registry partly from model summary.",
+    "at": 1797474843393
+  },
+  "a044f8e3bda3176a0": {
+    "grade": "weak",
+    "why": "Stopped without building; source panel missing; answer truncated, asks user to choose.",
+    "at": 1797481687329
+  },
+  "a5e9b25172341fc97": {
+    "grade": "good",
+    "why": "Delivered five header variants on the right page, but no visible verification and the answer is truncated.",
+    "at": 1797481853999
+  },
+  "a5ca00f88ae50d91d": {
+    "grade": "weak",
+    "why": "Final answer is cut off mid-sentence; no confirmation of hiding old frame or screenshot check.",
+    "at": 1797524915148
+  },
+  "abdb59ca946a2bbc9": {
+    "grade": "good",
+    "why": "Four colour variants placed on Pe6, but the final answer is truncated mid-list.",
+    "at": 1797525239190
+  },
+  "a53a40e6b45183741": {
+    "grade": "good",
+    "why": "Ran the requested harness steps read-only with a concrete finding, but the answer is truncated and Mobbin paths are unve",
+    "at": 1797526256639
+  },
+  "af1afe069644b793c": {
+    "grade": "good",
+    "why": "Substantial work on four versions, but the summary is cut off mid-sentence and footer verification is unclear.",
+    "at": 1797526857281
+  },
+  "a186c208f9b87e6b1": {
+    "grade": "good",
+    "why": "List and descriptions done, but the answer is truncated and verification is unshown.",
+    "at": 1797527297931
+  },
+  "aae8fcb5cb31ff3bc": {
+    "grade": "weak",
+    "why": "No true chart slides found; notes are from screenshots only, and the answer is truncated.",
+    "at": 1797527851188
+  },
+  "aaf6e35a6e0802a26": {
+    "grade": "good",
+    "why": "Claims a full grid redesign and preserved highlights, but the answer is truncated and verification isn't shown.",
+    "at": 1797528433253
+  },
+  "a439375f0053a3347": {
+    "grade": "good",
+    "why": "Claims most changes done, but the answer is truncated and bar, gap, and margin fixes aren't visibly confirmed.",
+    "at": 1797529735497
+  },
+  "aa594cd874f83f26e": {
+    "grade": "good",
+    "why": "Claims full interactivity, but spacing is self-chosen and the answer is truncated.",
+    "at": 1797529850495
+  },
+  "a8927453ce115cd87": {
+    "grade": "good",
+    "why": "Reports filling GDPx content matching the standard, but no verification shown and output truncated.",
+    "at": 1797530279820
+  },
+  "a624039912d18b063": {
+    "grade": "good",
+    "why": "Claims a full redesign with verification, but the final answer is truncated mid-table.",
+    "at": 1797530490775
+  },
+  "aee417af5f9ba556b": {
+    "grade": "good",
+    "why": "Reports blocking fixed and links added, but the answer is truncated and unverified.",
+    "at": 1797530604075
+  },
+  "aaaad2f8f59efd8c1": {
+    "grade": "weak",
+    "why": "Bullet 3 cut off; agent admits it missed the fully-visible requirement.",
+    "at": 1797530989422
+  },
+  "a6de9c34536b12ad2": {
+    "grade": "weak",
+    "why": "Final report is truncated mid-sentence, skipped artboards unlisted, ordering rationale questionable.",
+    "at": 1797531225435
+  },
+  "a4eea385143718ff1": {
+    "grade": "good",
+    "why": "Claims three dark artboards placed correctly, but the final answer is truncated and verification is unclear.",
+    "at": 1797532124230
+  },
+  "aa4832476b07bb693": {
+    "grade": "good",
+    "why": "Claims all 21 slides fixed and screenshot-verified, but the answer is truncated and unverifiable.",
+    "at": 1797532947570
+  },
+  "a4da3677aa1a943fa": {
+    "grade": "good",
+    "why": "Claims full sync and verification, but admits an Opening slide difference and the answer is truncated.",
+    "at": 1797533356045
+  },
+  "a3758330e94907e09": {
+    "grade": "weak",
+    "why": "Claims five passes but the answer cuts off mid-sentence after describing only Pass A.",
+    "at": 1797533478610
+  },
+  "a0e6277f6024fca10": {
+    "grade": "good",
+    "why": "Four passes made with links removed and copy kept, but verification is unclear.",
+    "at": 1797533606529
+  },
+  "aecd34c6c36e605da": {
+    "grade": "weak",
+    "why": "Pivoted to Agenda slide instead of the specified Opening slide copies.",
+    "at": 1797534103717
+  },
+  "a112e96a51b6e54df": {
+    "grade": "good",
+    "why": "Synced seven slides and reported removal, but no interaction-preservation check is shown.",
+    "at": 1797534440259
+  },
+  "a6376776027006356": {
+    "grade": "good",
+    "why": "Claims four light options, but the report covers only A and B and cuts off mid-sentence.",
+    "at": 1797534540994
+  },
+  "a39a51d13db2faa47": {
+    "grade": "good",
+    "why": "Claims full match with screenshot, but the answer is truncated and never lists the differences.",
+    "at": 1797534749331
+  },
+  "a59376b19e47d6f83": {
+    "grade": "good",
+    "why": "Built a compliant slide on the right page and row; answer truncated, verification unclear.",
+    "at": 1797534823384
+  },
+  "aae1dda5730fe2524": {
+    "grade": "good",
+    "why": "Claims full sync with a clear change list, but the answer is truncated and unverified.",
+    "at": 1797536159488
+  },
+  "ab13f895e045b1eab": {
+    "grade": "good",
+    "why": "Claims a live iframe, verified anchor and Chrome check; final answer is truncated, so details are unconfirmed.",
+    "at": 1797537451054
+  },
+  "ad4a4a77965fe21a6": {
+    "grade": "weak",
+    "why": "Substantive review, but the final report is cut off mid-sentence without the required closing line.",
+    "at": 1797542782438
+  },
+  "a664d5e0025a4c6b5": {
+    "grade": "good",
+    "why": "Built the tab with proven-cell links, but exceeded screenshot limit and answer is truncated",
+    "at": 1797545573335
+  },
+  "a970f3e919dbd17f9": {
+    "grade": "weak",
+    "why": "Known unresolved column cut-off, duplicate fix unreported, report truncated and incomplete.",
+    "at": 1797545973903
+  },
+  "a964a7f1d888fc38d": {
+    "grade": "good",
+    "why": "Claims a data-based rule and passing checks, but the answer is truncated; the required board-read line and re-measure re",
+    "at": 1797546319676
+  },
+  "a0c4654f1b7436841": {
+    "grade": "good",
+    "why": "Implements the requested row change, but the report is truncated and omits checks and screenshots.",
+    "at": 1797546715996
+  },
+  "a0be1fdbad64b4822": {
+    "grade": "good",
+    "why": "Search and filter built and checked, but unrequested #265 layout work and skipped npm run page.",
+    "at": 1797547297342
+  },
+  "ae0b8d83da3e15ddd": {
+    "grade": "good",
+    "why": "Kept rule (a) and tested rule (b), but tv-networks still unsolved and the report is truncated.",
+    "at": 1797548200470
+  },
+  "abb0ecb0dbedc079b": {
+    "grade": "good",
+    "why": "Claims all 29 pass and check passes, but the report is truncated and lacks the required \"board read up to #N\" line.",
+    "at": 1797549039089
+  },
+  "a5a413da2eab2247c": {
+    "grade": "weak",
+    "why": "Final answer is truncated after one complete paper; the other four are missing.",
+    "at": 1797618628790
+  },
+  "aed748cf573feb060": {
+    "grade": "weak",
+    "why": "Delivered only two of five articles, and the second entry is cut off mid-sentence.",
+    "at": 1797618633128
+  },
+  "a1d99fcb524a0fde0": {
+    "grade": "weak",
+    "why": "Report is truncated: covers only arm V, omits Z and C and the required final line.",
+    "at": 1797618650891
+  },
+  "a65fc16c3d45a4f1a": {
+    "grade": "weak",
+    "why": "Returned only two of five requested items, and the second is cut off mid-sentence.",
+    "at": 1797618652671
+  },
+  "a3f9057a38b03088e": {
+    "grade": "weak",
+    "why": "Report covers only arm K, omits required final line, and is garbled.",
+    "at": 1797618730150
+  },
+  "ae7dfa518288e4900": {
+    "grade": "weak",
+    "why": "Final critic.md is cut off mid-sentence; incomplete output.",
+    "at": 1797618936190
+  },
+  "abb3059979213b38f": {
+    "grade": "weak",
+    "why": "Final message is truncated mid-sentence and shows only one picture's critique.",
+    "at": 1797618974282
+  },
+  "a814694549f30d0da": {
+    "grade": "weak",
+    "why": "Lists one issue for one picture, adds stats outside critic.md text",
+    "at": 1797618977005
+  },
+  "a37cb84055a3dd206": {
+    "grade": "good",
+    "why": "Specific, actionable critique with location and fix, but only one finding and extra stats line",
+    "at": 1797618980588
+  },
+  "ab72d2aa0028894e8": {
+    "grade": "good",
+    "why": "Delivers a specific critic document, but appears truncated and completeness is unverifiable.",
+    "at": 1797619014343
+  },
+  "a26ad101e78b9f4b7": {
+    "grade": "weak",
+    "why": "Final critic.md is truncated mid-sentence, so it's incomplete.",
+    "at": 1797619029987
+  },
+  "a402b5bc0dbad7f47": {
+    "grade": "weak",
+    "why": "Final critic text cuts off mid-sentence; output is incomplete.",
+    "at": 1797619273849
+  },
+  "a857e7120e19f5aa6": {
+    "grade": "weak",
+    "why": "Final critic.md output cuts off mid-sentence, so it appears incomplete.",
+    "at": 1797619277938
+  },
+  "a0d6673c24fab749a": {
+    "grade": "weak",
+    "why": "Final message is truncated mid-sentence and covers only one picture.",
+    "at": 1797619287377
+  },
+  "a82a9a8a5824e9cb8": {
+    "grade": "weak",
+    "why": "Output cuts off mid-sentence after one finding; appears incomplete.",
+    "at": 1797619355327
+  },
+  "a89668a3f068287ce": {
+    "grade": "good",
+    "why": "Specific, grounded critique of a screenshot, but the output cuts off mid-sentence.",
+    "at": 1797619374414
+  },
+  "a891021eeb9172dad": {
+    "grade": "weak",
+    "why": "Covers only Picture 1 of a likely multi-picture critique; appears incomplete.",
+    "at": 1797619462989
+  },
+  "a2c8063d87c83aa6b": {
+    "grade": "weak",
+    "why": "Claims seven components but lists three; omits license and registry fields.",
+    "at": 1797624977365
+  },
+  "ad707f5a008794f9b": {
+    "grade": "weak",
+    "why": "Found the folder, but omits most required report fields: git state, root files, routes, deployment.",
+    "at": 1797730793777
+  },
+  "af1747bf0072f5f30": {
+    "grade": "weak",
+    "why": "Identifies the build chat but omits the requested context summary and open items",
+    "at": 1797730836201
+  },
+  "ae92fb23234557d57": {
+    "grade": "good",
+    "why": "Claims shared parts match frames and guard passes; answer truncated, unverified.",
+    "at": 1797731656133
+  },
+  "a1eedb1e2bc9b99c4": {
+    "grade": "good",
+    "why": "Claims both pages match Figma, guard passes, but report is truncated.",
+    "at": 1797732015219
+  },
+  "ad7811d6632df3306": {
+    "grade": "good",
+    "why": "Claims both pages match Figma and guard passes, but admits remaining differences.",
+    "at": 1797732135963
+  },
+  "a8fa834743e36bb49": {
+    "grade": "weak",
+    "why": "Report cuts off mid-sentence, contradicts 'fully matches' with listed unresolved differences, 404s.",
+    "at": 1797732139960
+  },
+  "ab7d6090cd625ca44": {
+    "grade": "good",
+    "why": "Claims all jobs done and guard passes, but the report is truncated and unverified.",
+    "at": 1797734773751
+  },
+  "ab940e2297f15df70": {
+    "grade": "weak",
+    "why": "Did not fetch the fallback URLs the user explicitly requested; returned no content.",
+    "at": 1797803476657
+  },
+  "a1487e98a7514ef7e": {
+    "grade": "good",
+    "why": "Ran the audit with 25 prompts and a report; final summary is truncated and unverified.",
+    "at": 1797804020391
+  },
+  "a5354f240a4d5bfbd": {
+    "grade": "weak",
+    "why": "Honest about failure, but delivered no cancellation steps, URLs, or Muse Code info.",
+    "at": 1797821243880
+  },
+  "aaf8a49bb18ef2485": {
+    "grade": "weak",
+    "why": "Final answer cuts off mid-sentence; tables, voice, and board line missing.",
+    "at": 1797877245770
+  },
+  "a0a05885612191909": {
+    "grade": "weak",
+    "why": "Answer is truncated mid-sentence, omits the catalogue, and lacks the required board-read line.",
+    "at": 1797877357653
+  },
+  "a66663b0595c6f51f": {
+    "grade": "weak",
+    "why": "Answer cuts off mid-sentence, lacks the source list and the required 'board read up to #N' line.",
+    "at": 1797877540386
+  },
+  "ac797f2a9951967e9": {
+    "grade": "weak",
+    "why": "Final answer is truncated, lacks the per-tool table and the required board line.",
+    "at": 1797877651001
+  },
+  "a7c8fcd5422314d94": {
+    "grade": "weak",
+    "why": "Answer truncates mid-sentence; pages 2 and 3 never addressed.",
+    "at": 1797877745377
+  },
+  "ab13fe265f2a3ff2f": {
+    "grade": "good",
+    "why": "Built the step and tests pass, but check.py fails and report is truncated",
+    "at": 1798143132764
+  },
+  "a22483a5db10e4f72": {
+    "grade": "good",
+    "why": "Claims mockup and both stills done, but the report is truncated and lacks the required \"board read up to #N\" line.",
+    "at": 1798240237727
+  },
+  "ad2d4f9e075c6c893": {
+    "grade": "good",
+    "why": "Stills retaken and checked, but the report is cut off and lacks the required 'board read up to #N' ending.",
+    "at": 1798241047844
+  }
+}

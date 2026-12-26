@@ -9,14 +9,16 @@ const OUT = { duration: 0.18, ease: EASE }
 const POP_IN = { duration: 0.16, ease: EASE }
 const POP_OUT = { duration: 0.12, ease: EASE }
 
-/** A block that unfolds (height + fade) when it arrives and folds away when it leaves. Use inside <Rows> or <Appear>. */
-export function Fold({ children }: { children: React.ReactNode }) {
+/** A block that unfolds (height + fade) when it arrives and folds away when it leaves. Use inside <Rows> or <Appear>.
+ *  `slide`: an agent row also comes down from above while it opens, pushing the rows below it down (board #55). */
+export function Fold({ children, slide }: { children: React.ReactNode; slide?: boolean }) {
   const reduce = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
-  const hid = reduce ? { opacity: 0 } : { opacity: 0, height: 0 }
-  const shown = reduce ? { opacity: 1 } : { opacity: 1, height: 'auto' }
+  const hid = reduce ? { opacity: 0 } : slide ? { opacity: 0, height: 0, transform: 'translateY(-8px)' } : { opacity: 0, height: 0 }
+  const shown = reduce ? { opacity: 1 } : slide ? { opacity: 1, height: 'auto', transform: 'translateY(0px)' } : { opacity: 1, height: 'auto' }
   // Clip only while the height is moving, so focus rings and hover backgrounds are never cut at rest.
-  const clip = (on: boolean) => () => ref.current?.classList.toggle('folding', on)
+  // At rest a row keeps no transform, so it never makes a stacking context of its own.
+  const clip = (on: boolean) => () => { ref.current?.classList.toggle('folding', on); if (!on && slide && ref.current) ref.current.style.transform = '' }
   return (
     <m.div ref={ref} className="fold" initial={hid} animate={shown} exit={{ ...hid, transition: OUT }} transition={IN}
       onAnimationStart={clip(true)} onAnimationComplete={clip(false)}>{children}</m.div>

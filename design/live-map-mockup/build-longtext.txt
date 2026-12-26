@@ -1,0 +1,36 @@
+Long-text check for http://localhost:4791 at 1440px, each text 3 times longer
+Report only (31): LT1 overlap, LT2 clipped text, LT3 outside its frame. Not in the gate yet (board #80, "Build reusably").
+check | status | certainty | where | measured | expected
+LT1 | fail | proven | page: Share of tokens Share of tokens Share of tokens | overlaps "Calls Calls Calls" (div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(3) > section > div:nth-of-type(1) > span:nth-of-type(2)) by 574 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: Tokens Tokens Tokens | overlaps "— — —" (div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(3) > section > div:nth-of-type(2) > div:nth-of-type(1) > div > div:nth-of-type(5)) by 58 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: “ “ “i like being able to hover over to bring up i like bein | overlaps "-1 -1 -1" (div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(4) > section > div:nth-of-type(2) > div:nth-of-type(1) > div > div:nth-of-type(5) > span) by 849 px² | no overlap with the text 3 times longer
+LT1 | fail | proven | page: “ “ “alos very sloppy opacity lol alos very sloppy opacity l | overlaps "-1 -1 -1" (div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(4) > section > div:nth-of-type(2) > div:nth-of-type(2) > div > div:nth-of-type(5) > span) by 849 px² | no overlap with the text 3 times longer
+LT2 | fail | flag | page: Rework Agent Observability UI Rework Agent Observability UI  | cut by its own box: 532 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Opus 5.5 Opus 5.5 Opus 5.5 | cut by its own box: 99 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Opus 5.5 Opus 5.5 Opus 5.5 | cut by its own box: 99 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Haiku 5.5 Haiku 5.5 Haiku 5.5 | cut by its own box: 107 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: 6:14 PM 6:14 PM 6:14 PM | cut by its own box: 89 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: 6:04 PM 6:04 PM 6:04 PM | cut by its own box: 89 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: 6:04 PM 6:04 PM 6:04 PM | cut by its own box: 89 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: 5:22 PM 5:22 PM 5:22 PM | cut by its own box: 89 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: i like being able to hover over to bring up the expanded int | cut by its own box: 2208 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Fable Fable Fable: : : | cut by div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(4) > div > button > span:nth-of-type(3): 21 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: 5:21 PM 5:21 PM 5:21 PM | cut by its own box: 89 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: I like seeing the model? too much dark text? alos very slopp | cut by its own box: 442 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Fable Fable Fable: : : | cut by div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(5) > div > button > span:nth-of-type(3): 21 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Rework Agent Observability UI Rework Agent Observability UI  | cut by its own box: 33 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Main chat · Opus 5.5 Main chat · Opus 5.5 Main chat · Opus 5 | cut by its own box: 122 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: “ “ “i like being able to hover over to bring up i like bein | cut by div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(4) > section > div:nth-of-type(2) > div:nth-of-type(1) > div > div:nth-of-type(4): 712 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT3 | fail | proven | page: “ “ “i like being able to hover over to bring up i like bein | 328.02 px outside the page width | inside its frame
+LT2 | fail | flag | page: Fable: declutter live-map mockup Fable: declutter live-map m | cut by its own box: 48 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Subagent · Fable 5.2 Subagent · Fable 5.2 Subagent · Fable 5 | cut by its own box: 163 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: “ “ “alos very sloppy opacity lol alos very sloppy opacity l | cut by div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(4) > section > div:nth-of-type(2) > div:nth-of-type(2) > div > div:nth-of-type(4): 488 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT3 | fail | proven | page: “ “ “alos very sloppy opacity lol alos very sloppy opacity l | 104.39 px outside the page width | inside its frame
+LT2 | fail | flag | page: Keep hover expansion flat, avoid nested layers Keep hover ex | cut by its own box: 367 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Rework Agent Observability UI Rework Agent Observability UI  | cut by its own box: 154 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Use solid lighter colours instead of opacity Use solid light | cut by its own box: 302 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Rework Agent Observability UI Rework Agent Observability UI  | cut by its own box: 154 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Keep working-indicator strokes and dot separators when simpl | cut by its own box: 765 px wider, 0 px taller than the box | the whole text shows, or the box grows
+LT2 | fail | flag | page: Rework Agent Observability UI Rework Agent Observability UI  | cut by its own box: 154 px wider, 0 px taller than the box | the whole text shows, or the box grows
+
+proven fail: 6  flag: 25  pass: 0

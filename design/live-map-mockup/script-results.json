@@ -1,0 +1,1943 @@
+{
+ "format": "harness-check-results/1",
+ "facts": {
+  "kind": "code",
+  "input": "file:///private/tmp/claude-501/-Users-caleb--t3-scratch-2026-12-25-i-want-to-rework-my-f925d2be/1dcfdf76-44eb-4557-8237-2f48a4dbad18/scratchpad/mockup/index.html",
+  "width": 1440,
+  "height": 900
+ },
+ "tokens": "build :root custom properties of file:///private/tmp/claude-501/-Users-caleb--t3-scratch-2026-12-25-i-want-to-rework-my-f925d2be/1dcfdf76-44eb-4557-8237-2f48a4dbad18/scratchpad/mockup/index.html (tokens-from-root)",
+ "config": {
+  "near_miss_min": 1.0,
+  "near_miss_max": 8.0,
+  "pane_min_height": 120,
+  "edge_near": 32,
+  "equal_tolerance": 1.0,
+  "band_share": 0.9,
+  "landmark_share": 0.5,
+  "container_min": 40,
+  "gap_tolerance": 2.0,
+  "gap_max": 160,
+  "filled_alpha": 0.6,
+  "filled_contrast": 3.0,
+  "max_text_levels": 3,
+  "min_font_size": 12,
+  "min_font_weight": 400,
+  "contrast_normal": 4.5,
+  "contrast_large": 3.0,
+  "large_size": 24,
+  "bold_large_size": 18.66,
+  "scale": 4,
+  "color_channel_tolerance": 1,
+  "color_alpha_tolerance": 0.005,
+  "pill_share": 0.5,
+  "overflow_tolerance": 1.0,
+  "pair_tolerance": 1.0,
+  "radius_tolerance": 2.0,
+  "radius_padding_max": 16,
+  "body_max_size": 20,
+  "line_ch": 66,
+  "line_ch_proven": 72,
+  "max_border_depth": 3,
+  "progress_fill_contrast": 1.2,
+  "top_share": 0.25,
+  "nav_gap_max": 16,
+  "icon_max": 24,
+  "icon_box_max": 48,
+  "picture_share": 0.5,
+  "clickable_contrast": 1.1,
+  "divider_tolerance": 1.0,
+  "divider_max_h": 2.0,
+  "divider_min_w": 24,
+  "max_weights": 2,
+  "max_text_greys": 3,
+  "grey_spread": 16,
+  "chroma_min": 24,
+  "accent_tolerance": 6,
+  "grey_tolerance": 3,
+  "on_levels": 2,
+  "row_min_w": 48,
+  "row_max_h": 80,
+  "side_bar_max_w": 4,
+  "side_bar_share": 0.5,
+  "shortcut_right_tol": 2.0,
+  "chart_grey_chroma": 0.035,
+  "chart_grey_l_min": 0.2,
+  "chart_grey_l_max": 0.9,
+  "chart_track_contrast": 1.5,
+  "same_hue_degrees": 8,
+  "same_hue_light_gap": 0.2,
+  "palette_tolerance": 2,
+  "stack_gap_max": 8,
+  "stack_max_lines": 2,
+  "line_overlap": 0.5,
+  "line_join_gap": 32,
+  "stack_side_overlap": 0.5,
+  "control_max_h": 48
+ },
+ "gate": [
+  "S1",
+  "S3",
+  "H19",
+  "S12",
+  "H25",
+  "H26",
+  "H27",
+  "S8",
+  "S18"
+ ],
+ "measured": {
+  "frames": 1,
+  "elements": 381,
+  "buttons": 1,
+  "text_blocks": 138,
+  "content": 220
+ },
+ "empty": false,
+ "gate_cannot_check": [
+  "S3"
+ ],
+ "counts": {
+  "must_fix": 13,
+  "report_only": 53,
+  "fail_proven": 64,
+  "fail_flag": 2,
+  "pass": 21,
+  "cannot_check": 2
+ },
+ "rows": [
+  {
+   "check": "S3",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(1) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 317,
+     "y": 494,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "colour #ddecef on 1 uses (background 1)",
+   "expected": "a token colour",
+   "note": "tokens: build :root custom properties of file:///private/tmp/claude-501/-Users-caleb--t3",
+   "gate": true
+  },
+  {
+   "check": "S3",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(2) > div:nth-of-type(6) > span:nth-of-type(1) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 317,
+     "y": 374,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "colour #e4eefe on 8 uses (background 8)",
+   "expected": "a token colour",
+   "note": "tokens: build :root custom properties of file:///private/tmp/claude-501/-Users-caleb--t3",
+   "gate": true
+  },
+  {
+   "check": "S3",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > section:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(2) > span:nth-of-type(1) > i",
+    "name": "",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 916,
+     "y": 1037,
+     "w": 72,
+     "h": 4
+    }
+   },
+   "measured": "colour #f24e1e on 1 uses (background 1)",
+   "expected": "a token colour",
+   "note": "tokens: build :root custom properties of file:///private/tmp/claude-501/-Users-caleb--t3",
+   "gate": true
+  },
+  {
+   "check": "S3",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(1) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 317,
+     "y": 338,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "colour #fae9dd on 1 uses (background 1)",
+   "expected": "a token colour",
+   "note": "tokens: build :root custom properties of file:///private/tmp/claude-501/-Users-caleb--t3",
+   "gate": true
+  },
+  {
+   "check": "S3",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 317,
+     "y": 146,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "colour #fbe5f1 on 2 uses (background 2)",
+   "expected": "a token colour",
+   "note": "tokens: build :root custom properties of file:///private/tmp/claude-501/-Users-caleb--t3",
+   "gate": true
+  },
+  {
+   "check": "S3",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "fonts: Geist Variable",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S3",
+   "status": "cannot-check",
+   "certainty": null,
+   "where": null,
+   "measured": null,
+   "expected": null,
+   "note": "The tokens have no font sizes. Add it to :root in the theme file in workbench/src/themes/ and run with --tokens root, or add it to the token file.",
+   "gate": false
+  },
+  {
+   "check": "S3",
+   "status": "cannot-check",
+   "certainty": null,
+   "where": null,
+   "measured": null,
+   "expected": null,
+   "note": "The tokens have no radii. Add it to :root in the theme file in workbench/src/themes/ and run with --tokens root, or add it to the token file.",
+   "gate": false
+  },
+  {
+   "check": "H9",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "#page > section:nth-of-type(2) > div:nth-of-type(4)",
+    "name": ".more",
+    "text": "+3 more",
+    "view": "page",
+    "box": {
+     "x": 274,
+     "y": 933,
+     "w": 74.8,
+     "h": 32
+    }
+   },
+   "measured": "left edge x 274 vs x 272 of the element above ('5:38 PM'): 2px off",
+   "expected": "the same left edge, or an offset larger than 8px that is a choice",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H9",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "#page > section:nth-of-type(4) > div:nth-of-type(5)",
+    "name": ".more",
+    "text": "+131 more",
+    "view": "page",
+    "box": {
+     "x": 274,
+     "y": 1293,
+     "w": 84.7,
+     "h": 32
+    }
+   },
+   "measured": "left edge x 274 vs x 272 of the element above ('Main conversation'): 2px off",
+   "expected": "the same left edge, or an offset larger than 8px that is a choice",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H13",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "no near-miss found",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H16",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "no near-miss found",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H17",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "0 edge controls, equal insets",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H15",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "0 cards and boxes, equal insets (page sections not checked)",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H6",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "heading 13/500 to body: 10.5",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H10",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "filled actions per view: page 0",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H5",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page",
+    "name": "#page.page",
+    "text": "All sessions",
+    "view": "page",
+    "box": {
+     "x": 248,
+     "y": 0,
+     "w": 944,
+     "h": 1381
+    }
+   },
+   "measured": "4 text levels: 13/500, 13/400, 12/500, 12/400",
+   "expected": "3 levels or fewer (size/weight)",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H4",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "no text larger than its surface heading",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S6",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > section:nth-of-type(4) > div:nth-of-type(2) > span:nth-of-type(5)",
+    "name": ".sc",
+    "text": "+11",
+    "view": "page",
+    "box": {
+     "x": 1128,
+     "y": 1193,
+     "w": 40,
+     "h": 20
+    }
+   },
+   "measured": "contrast 3.41:1 (#1a9f5c on #ffffff)",
+   "expected": "4.5:1 or more (WCAG AA)",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S6",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > section:nth-of-type(4) > div:nth-of-type(3) > span:nth-of-type(5)",
+    "name": ".sc",
+    "text": "+6",
+    "view": "page",
+    "box": {
+     "x": 1128,
+     "y": 1229,
+     "w": 40,
+     "h": 20
+    }
+   },
+   "measured": "contrast 3.41:1 (#1a9f5c on #ffffff)",
+   "expected": "4.5:1 or more (WCAG AA)",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S6",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > section:nth-of-type(4) > div:nth-of-type(4) > span:nth-of-type(5)",
+    "name": ".sc",
+    "text": "+4",
+    "view": "page",
+    "box": {
+     "x": 1128,
+     "y": 1265,
+     "w": 40,
+     "h": 20
+    }
+   },
+   "measured": "contrast 3.41:1 (#1a9f5c on #ffffff)",
+   "expected": "4.5:1 or more (WCAG AA)",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S10",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 317,
+     "y": 146,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(2) > span:nth-of-type(1))",
+   "expected": "outer radius = inner radius + padding, within 2px",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S10",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(1) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 317,
+     "y": 338,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(5) > span:nth-of-type(1))",
+   "expected": "outer radius = inner radius + padding, within 2px",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S10",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(2) > div:nth-of-type(6) > span:nth-of-type(1) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 317,
+     "y": 374,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(6) > span:nth-of-type(1))",
+   "expected": "outer radius = inner radius + padding, within 2px",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S10",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(2) > div:nth-of-type(7) > span:nth-of-type(1) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 317,
+     "y": 410,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(7) > span:nth-of-type(1))",
+   "expected": "outer radius = inner radius + padding, within 2px",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S10",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(1) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 317,
+     "y": 494,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(2) > span:nth-of-type(1))",
+   "expected": "outer radius = inner radius + padding, within 2px",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S10",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(3) > div:nth-of-type(3) > span:nth-of-type(1) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 317,
+     "y": 530,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(3) > span:nth-of-type(1))",
+   "expected": "outer radius = inner radius + padding, within 2px",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S10",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(3) > div:nth-of-type(4) > span:nth-of-type(1) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 317,
+     "y": 566,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(4) > span:nth-of-type(1))",
+   "expected": "outer radius = inner radius + padding, within 2px",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S10",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(3) > div:nth-of-type(5) > span:nth-of-type(1) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 317,
+     "y": 602,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(5) > span:nth-of-type(1))",
+   "expected": "outer radius = inner radius + padding, within 2px",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S10",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(3) > div:nth-of-type(6) > span:nth-of-type(1) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 317,
+     "y": 638,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(6) > span:nth-of-type(1))",
+   "expected": "outer radius = inner radius + padding, within 2px",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S10",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > section:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(2) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 379,
+     "y": 788,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(3) > span:nth-of-type(2))",
+   "expected": "outer radius = inner radius + padding, within 2px",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S10",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > section:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(3) > span:nth-of-type(2) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 379,
+     "y": 885,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(3) > span:nth-of-type(2))",
+   "expected": "outer radius = inner radius + padding, within 2px",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S10",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > section:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(4) > span:nth-of-type(2) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 379,
+     "y": 913,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(4) > span:nth-of-type(2))",
+   "expected": "outer radius = inner radius + padding, within 2px",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S11",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "0 body text blocks, 66ch or less",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H18",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "no 3 bordered boxes inside each other",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H19",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "15 progress indicators; nothing that cannot be clicked looks like a button",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H20",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "15 progress indicators at the top right",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H21",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "0 Back and Skip controls, grouped with Next",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 272,
+     "y": 101,
+     "w": 18,
+     "h": 18
+    }
+   },
+   "measured": "icon 12x12 in a filled box 18x18 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 308,
+     "y": 137,
+     "w": 18,
+     "h": 18
+    }
+   },
+   "measured": "icon 12x12 in a filled box 18x18 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 317,
+     "y": 146,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "icon 11x11 in a filled box 14x14 (#fbe5f1)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 272,
+     "y": 185,
+     "w": 18,
+     "h": 18
+    }
+   },
+   "measured": "icon 12x12 in a filled box 18x18 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 308,
+     "y": 221,
+     "w": 18,
+     "h": 18
+    }
+   },
+   "measured": "icon 12x12 in a filled box 18x18 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(1)",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 308,
+     "y": 257,
+     "w": 18,
+     "h": 18
+    }
+   },
+   "measured": "icon 12x12 in a filled box 18x18 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(2) > div:nth-of-type(4) > span:nth-of-type(1)",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 308,
+     "y": 293,
+     "w": 18,
+     "h": 18
+    }
+   },
+   "measured": "icon 12x12 in a filled box 18x18 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(1)",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 308,
+     "y": 329,
+     "w": 18,
+     "h": 18
+    }
+   },
+   "measured": "icon 12x12 in a filled box 18x18 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(1) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 317,
+     "y": 338,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "icon 11x11 in a filled box 14x14 (#fae9dd)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(2) > div:nth-of-type(6) > span:nth-of-type(1)",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 308,
+     "y": 365,
+     "w": 18,
+     "h": 18
+    }
+   },
+   "measured": "icon 12x12 in a filled box 18x18 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(2) > div:nth-of-type(6) > span:nth-of-type(1) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 317,
+     "y": 374,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "icon 11x11 in a filled box 14x14 (#e4eefe)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(2) > div:nth-of-type(7) > span:nth-of-type(1)",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 308,
+     "y": 401,
+     "w": 18,
+     "h": 18
+    }
+   },
+   "measured": "icon 12x12 in a filled box 18x18 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(2) > div:nth-of-type(7) > span:nth-of-type(1) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 317,
+     "y": 410,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "icon 11x11 in a filled box 14x14 (#e4eefe)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1)",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 272,
+     "y": 449,
+     "w": 18,
+     "h": 18
+    }
+   },
+   "measured": "icon 12x12 in a filled box 18x18 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(1)",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 308,
+     "y": 485,
+     "w": 18,
+     "h": 18
+    }
+   },
+   "measured": "icon 12x12 in a filled box 18x18 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(1) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 317,
+     "y": 494,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "icon 11x11 in a filled box 14x14 (#ddecef)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(3) > div:nth-of-type(3) > span:nth-of-type(1)",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 308,
+     "y": 521,
+     "w": 18,
+     "h": 18
+    }
+   },
+   "measured": "icon 12x12 in a filled box 18x18 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(3) > div:nth-of-type(3) > span:nth-of-type(1) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 317,
+     "y": 530,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "icon 11x11 in a filled box 14x14 (#e4eefe)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(3) > div:nth-of-type(4) > span:nth-of-type(1)",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 308,
+     "y": 557,
+     "w": 18,
+     "h": 18
+    }
+   },
+   "measured": "icon 12x12 in a filled box 18x18 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(3) > div:nth-of-type(4) > span:nth-of-type(1) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 317,
+     "y": 566,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "icon 11x11 in a filled box 14x14 (#e4eefe)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(3) > div:nth-of-type(5) > span:nth-of-type(1)",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 308,
+     "y": 593,
+     "w": 18,
+     "h": 18
+    }
+   },
+   "measured": "icon 12x12 in a filled box 18x18 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(3) > div:nth-of-type(5) > span:nth-of-type(1) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 317,
+     "y": 602,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "icon 11x11 in a filled box 14x14 (#e4eefe)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(3) > div:nth-of-type(6) > span:nth-of-type(1)",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 308,
+     "y": 629,
+     "w": 18,
+     "h": 18
+    }
+   },
+   "measured": "icon 12x12 in a filled box 18x18 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#blocks > div:nth-of-type(3) > div:nth-of-type(6) > span:nth-of-type(1) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 317,
+     "y": 638,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "icon 11x11 in a filled box 14x14 (#e4eefe)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > section:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 340,
+     "y": 751,
+     "w": 18,
+     "h": 18
+    }
+   },
+   "measured": "icon 12x12 in a filled box 18x18 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > section:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(2)",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 370,
+     "y": 779,
+     "w": 18,
+     "h": 18
+    }
+   },
+   "measured": "icon 12x12 in a filled box 18x18 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > section:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(2) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 379,
+     "y": 788,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "icon 11x11 in a filled box 14x14 (#fbe5f1)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > section:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(1)",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 340,
+     "y": 848,
+     "w": 18,
+     "h": 18
+    }
+   },
+   "measured": "icon 12x12 in a filled box 18x18 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > section:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(3) > span:nth-of-type(2)",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 370,
+     "y": 876,
+     "w": 18,
+     "h": 18
+    }
+   },
+   "measured": "icon 12x12 in a filled box 18x18 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > section:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(3) > span:nth-of-type(2) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 379,
+     "y": 885,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "icon 11x11 in a filled box 14x14 (#e4eefe)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > section:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(4) > span:nth-of-type(2)",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 370,
+     "y": 904,
+     "w": 18,
+     "h": 18
+    }
+   },
+   "measured": "icon 12x12 in a filled box 18x18 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > section:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(4) > span:nth-of-type(2) > span",
+    "name": ".role",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 379,
+     "y": 913,
+     "w": 14,
+     "h": 14
+    }
+   },
+   "measured": "icon 11x11 in a filled box 14x14 (#e4eefe)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > section:nth-of-type(4) > div:nth-of-type(2) > span:nth-of-type(1)",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 272,
+     "y": 1194,
+     "w": 18,
+     "h": 18
+    }
+   },
+   "measured": "icon 12x12 in a filled box 18x18 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > section:nth-of-type(4) > div:nth-of-type(3) > span:nth-of-type(1)",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 272,
+     "y": 1230,
+     "w": 18,
+     "h": 18
+    }
+   },
+   "measured": "icon 12x12 in a filled box 18x18 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H22",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > section:nth-of-type(4) > div:nth-of-type(4) > span:nth-of-type(1)",
+    "name": ".logo",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 272,
+     "y": 1266,
+     "w": 18,
+     "h": 18
+    }
+   },
+   "measured": "icon 12x12 in a filled box 18x18 (#d97757)",
+   "expected": "the icon on its own, aligned with the first text line",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H23",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "0 top pictures, full bleed",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S12",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "0 pill buttons, card radius large enough",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H25",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "1 forward action or none per card (each row of a list is its own card)",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "H26",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > div > span:nth-of-type(3) > svg",
+    "name": ".ring",
+    "text": "",
+    "view": "page",
+    "box": {
+     "x": 994.8,
+     "y": 18,
+     "w": 16,
+     "h": 16
+    }
+   },
+   "measured": "1 outlined and 16 other icons in one set ('page')",
+   "expected": "all outlined or all filled",
+   "note": null,
+   "gate": true
+  },
+  {
+   "check": "H27",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "no icon cramps its list",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S8",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#costb",
+    "name": "#costb.costb",
+    "text": "$66.80",
+    "view": "page",
+    "box": {
+     "x": 898.2,
+     "y": 12,
+     "w": 84.6,
+     "h": 28
+    }
+   },
+   "measured": "button '$66.80': fill none at 1.00:1, no border",
+   "expected": "a fill at 1.1:1 or more, or a visible border",
+   "note": null,
+   "gate": true
+  },
+  {
+   "check": "S16",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "0 row dividers, all full width",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S17",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "no chart on the page",
+   "expected": null,
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "S18",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > section:nth-of-type(2) > div:nth-of-type(2) > span",
+    "name": ".tm",
+    "text": "3:01 PM",
+    "view": "page",
+    "box": {
+     "x": 272,
+     "y": 718,
+     "w": 323.4,
+     "h": 80
+    },
+    "examples": [
+     {
+      "selector": "#page > section:nth-of-type(2) > div:nth-of-type(2) > span",
+      "name": ".tm",
+      "text": "3:01 PM",
+      "view": "page",
+      "box": {
+       "x": 272,
+       "y": 718,
+       "w": 56,
+       "h": 28
+      }
+     },
+     {
+      "selector": "#page > section:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(2)",
+      "name": ".mdl",
+      "text": "Opus 5.5",
+      "view": "page",
+      "box": {
+       "x": 366,
+       "y": 750,
+       "w": 53.5,
+       "h": 20
+      }
+     },
+     {
+      "selector": "#page > section:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(3)",
+      "name": ".mdl",
+      "text": "Opus 5.5",
+      "view": "page",
+      "box": {
+       "x": 396,
+       "y": 778,
+       "w": 53.5,
+       "h": 20
+      }
+     }
+    ]
+   },
+   "measured": "3 lines of text stacked with 4, 8px between them: 3:01 PM / Opus 5.5 / Opus 5.5",
+   "expected": "2 lines or fewer per stack: put a number and its tag on one line, move secondary text into a tooltip (a heading with clear space below it, or a link or button as the last line, is allowed)",
+   "note": null,
+   "gate": true
+  },
+  {
+   "check": "S18",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > section:nth-of-type(2) > div:nth-of-type(3) > span",
+    "name": ".tm",
+    "text": "5:38 PM",
+    "view": "page",
+    "box": {
+     "x": 272,
+     "y": 815,
+     "w": 481.3,
+     "h": 108
+    },
+    "examples": [
+     {
+      "selector": "#page > section:nth-of-type(2) > div:nth-of-type(3) > span",
+      "name": ".tm",
+      "text": "5:38 PM",
+      "view": "page",
+      "box": {
+       "x": 272,
+       "y": 815,
+       "w": 56,
+       "h": 28
+      }
+     },
+     {
+      "selector": "#page > section:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(2)",
+      "name": ".mdl",
+      "text": "Fable 5.2",
+      "view": "page",
+      "box": {
+       "x": 366,
+       "y": 847,
+       "w": 54.9,
+       "h": 20
+      }
+     },
+     {
+      "selector": "#page > section:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(3) > span:nth-of-type(3)",
+      "name": ".mdl",
+      "text": "Opus 5.5",
+      "view": "page",
+      "box": {
+       "x": 396,
+       "y": 875,
+       "w": 53.5,
+       "h": 20
+      }
+     }
+    ]
+   },
+   "measured": "4 lines of text stacked with 4, 8, 8px between them: 5:38 PM / Fable 5.2 / Opus 5.5 / Opus 5.5",
+   "expected": "2 lines or fewer per stack: put a number and its tag on one line, move secondary text into a tooltip (a heading with clear space below it, or a link or button as the last line, is allowed)",
+   "note": null,
+   "gate": true
+  },
+  {
+   "check": "none",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "no cut-off text, no overflow",
+   "expected": null,
+   "note": "cut-off and overflow: no check line",
+   "gate": false
+  },
+  {
+   "check": "none",
+   "status": "pass",
+   "certainty": "proven",
+   "where": null,
+   "measured": "no console errors",
+   "expected": null,
+   "note": "console errors: no check line",
+   "gate": false
+  },
+  {
+   "check": "S1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > section:nth-of-type(2) > div:nth-of-type(4)",
+    "name": ".more",
+    "text": "+3 more",
+    "view": "page",
+    "box": {
+     "x": 272,
+     "y": 933,
+     "w": 896,
+     "h": 32
+    },
+    "examples": [
+     {
+      "selector": "#page > section:nth-of-type(2) > div:nth-of-type(4)",
+      "name": ".more",
+      "text": "+3 more",
+      "view": "page",
+      "box": {
+       "x": 272,
+       "y": 933,
+       "w": 896,
+       "h": 32
+      }
+     },
+     {
+      "selector": "#page > section:nth-of-type(4) > div:nth-of-type(5)",
+      "name": ".more",
+      "text": "+131 more",
+      "view": "page",
+      "box": {
+       "x": 272,
+       "y": 1293,
+       "w": 896,
+       "h": 32
+      }
+     }
+    ]
+   },
+   "measured": "2px on 2 uses (padding 2)",
+   "expected": "a multiple of 4px or a token value",
+   "note": null,
+   "gate": true
+  },
+  {
+   "check": "S1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > div > span:nth-of-type(1)",
+    "name": ".switch",
+    "text": "All sessions",
+    "view": "page",
+    "box": {
+     "x": 264,
+     "y": 10,
+     "w": 181.2,
+     "h": 32
+    },
+    "examples": [
+     {
+      "selector": "#page > div > span:nth-of-type(1)",
+      "name": ".switch",
+      "text": "All sessions",
+      "view": "page",
+      "box": {
+       "x": 264,
+       "y": 10,
+       "w": 181.2,
+       "h": 32
+      }
+     },
+     {
+      "selector": "#page > section:nth-of-type(2) > div:nth-of-type(2)",
+      "name": ".req",
+      "text": "3:01 PM",
+      "view": "page",
+      "box": {
+       "x": 272,
+       "y": 712,
+       "w": 896,
+       "h": 96
+      }
+     },
+     {
+      "selector": "#page > section:nth-of-type(2) > div:nth-of-type(3)",
+      "name": ".req",
+      "text": "5:38 PM",
+      "view": "page",
+      "box": {
+       "x": 272,
+       "y": 808,
+       "w": 896,
+       "h": 125
+      }
+     }
+    ]
+   },
+   "measured": "6px on 24 uses (margin 2, padding 5, radius 17)",
+   "expected": "a multiple of 4px or a token value",
+   "note": null,
+   "gate": true
+  },
+  {
+   "check": "S1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > section:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1)",
+    "name": ".req-q",
+    "text": "yes, build mockup first",
+    "view": "page",
+    "box": {
+     "x": 340,
+     "y": 718,
+     "w": 828,
+     "h": 28
+    },
+    "examples": [
+     {
+      "selector": "#page > section:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1)",
+      "name": ".req-q",
+      "text": "yes, build mockup first",
+      "view": "page",
+      "box": {
+       "x": 340,
+       "y": 718,
+       "w": 828,
+       "h": 28
+      }
+     },
+     {
+      "selector": "#page > section:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1)",
+      "name": ".req-q",
+      "text": "find the alara enactus website. find the...",
+      "view": "page",
+      "box": {
+       "x": 340,
+       "y": 815,
+       "w": 828,
+       "h": 28
+      }
+     },
+     {
+      "selector": "#page > section:nth-of-type(4) > div:nth-of-type(2)",
+      "name": ".memrow",
+      "text": "Main conversation",
+      "view": "page",
+      "box": {
+       "x": 272,
+       "y": 1185,
+       "w": 896,
+       "h": 36
+      }
+     }
+    ]
+   },
+   "measured": "10px on 6 uses (gap 5, margin 1)",
+   "expected": "a multiple of 4px or a token value",
+   "note": null,
+   "gate": true
+  },
+  {
+   "check": "S1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "#page > div > span:nth-of-type(1) > span:nth-of-type(2)",
+    "name": ".name",
+    "text": "All sessions",
+    "view": "page",
+    "box": {
+     "x": 288,
+     "y": 16,
+     "w": 72.1,
+     "h": 20
+    },
+    "examples": [
+     {
+      "selector": "#page > div > span:nth-of-type(1) > span:nth-of-type(2)",
+      "name": ".name",
+      "text": "All sessions",
+      "view": "page",
+      "box": {
+       "x": 288,
+       "y": 16,
+       "w": 72.1,
+       "h": 20
+      }
+     },
+     {
+      "selector": "#page > div > span:nth-of-type(1) > span:nth-of-type(3)",
+      "name": ".st",
+      "text": "Working",
+      "view": "page",
+      "box": {
+       "x": 368.1,
+       "y": 16,
+       "w": 49.0,
+       "h": 20
+      }
+     },
+     {
+      "selector": "#page > section:nth-of-type(1) > div:nth-of-type(1) > h2",
+      "name": "",
+      "text": "Session orchestrators",
+      "view": "page",
+      "box": {
+       "x": 272,
+       "y": 59.5,
+       "w": 812,
+       "h": 20
+      }
+     }
+    ]
+   },
+   "measured": "13px on 79 uses (font-size 79)",
+   "expected": "a multiple of 4px or a token value",
+   "note": null,
+   "gate": true
+  }
+ ],
+ "seconds": 1.27
+}

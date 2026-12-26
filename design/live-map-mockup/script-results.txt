@@ -1,0 +1,82 @@
+Measured: 1 frames (data-frame), 381 elements, 1 buttons, 138 text blocks
+Checks for file:///private/tmp/claude-501/-Users-caleb--t3-scratch-2026-12-25-i-want-to-rework-my-f925d2be/1dcfdf76-44eb-4557-8237-2f48a4dbad18/scratchpad/mockup/index.html at 1440px
+Tokens: build :root custom properties of file:///private/tmp/claude-501/-Users-caleb--t3-scratch-2026-12-25-i-want-to-rework-my-f925d2be/1dcfdf76-44eb-4557-8237-2f48a4dbad18/scratchpad/mockup/index.html (tokens-from-root)
+Gate (PROPOSED): S1, S3, H19, S12, H25, H26, H27, S8, S18
+
+Must fix (13): proven fail rows of the gate checks. The builder fixes these before the build goes to Caleb. 1 gate checks cannot check (S3): the gate did not run in full.
+check | status | certainty | where | measured | expected
+S3 | fail | proven | of-type(3) > div:nth-of-type(2) > span:nth-of-type(1) > span [317,494,14,14] | colour #ddecef on 1 uses (background 1) | a token colour
+S3 | fail | proven | of-type(2) > div:nth-of-type(6) > span:nth-of-type(1) > span [317,374,14,14] | colour #e4eefe on 8 uses (background 8) | a token colour
+S3 | fail | proven | h-of-type(2) > span:nth-of-type(2) > span:nth-of-type(1) > i [916,1037,72,4] | colour #f24e1e on 1 uses (background 1) | a token colour
+S3 | fail | proven | of-type(2) > div:nth-of-type(5) > span:nth-of-type(1) > span [317,338,14,14] | colour #fae9dd on 1 uses (background 1) | a token colour
+S3 | fail | proven | of-type(1) > div:nth-of-type(2) > span:nth-of-type(1) > span [317,146,14,14] | colour #fbe5f1 on 2 uses (background 2) | a token colour
+H26 | fail | proven | #page > div > span:nth-of-type(3) > svg [994.8,18,16,16] | 1 outlined and 16 other icons in one set ('page') | all outlined or all filled
+S8 | fail | proven | #costb "$66.80" [898.2,12,84.6,28] | button '$66.80': fill none at 1.00:1, no border | a fill at 1.1:1 or more, or a visible border
+S18 | fail | proven | #page > section:nth-of-type(2) > div:nth-of-type(2) > span "3:01 PM" [272,718,323.4,80] (also: "Opus 5.5"; "Opus 5.5") | 3 lines of text stacked with 4, 8px between them: 3:01 PM / Opus 5.5 / Opus 5.5 | 2 lines or fewer per stack: put a number and its tag on one line, move secondary text into a tooltip (a heading with clear space below it, or a link or button as the last line, is allowed)
+S18 | fail | proven | #page > section:nth-of-type(2) > div:nth-of-type(3) > span "5:38 PM" [272,815,481.3,108] (also: "Fable 5.2"; "Opus 5.5") | 4 lines of text stacked with 4, 8, 8px between them: 5:38 PM / Fable 5.2 / Opus 5.5 / Opus 5.5 | 2 lines or fewer per stack: put a number and its tag on one line, move secondary text into a tooltip (a heading with clear space below it, or a link or button as the last line, is allowed)
+S1 | fail | proven | #page > section:nth-of-type(2) > div:nth-of-type(4) "+3 more" [272,933,896,32] (also: "+131 more") | 2px on 2 uses (padding 2) | a multiple of 4px or a token value
+S1 | fail | proven | #page > div > span:nth-of-type(1) "All sessions" [264,10,181.2,32] (also: "3:01 PM"; "5:38 PM") | 6px on 24 uses (margin 2, padding 5, radius 17) | a multiple of 4px or a token value
+S1 | fail | proven | ion:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) "yes, build mockup first" [340,718,828,28] (also: "find the alara enact"; "Main conversation") | 10px on 6 uses (gap 5, margin 1) | a multiple of 4px or a token value
+S1 | fail | proven | #page > div > span:nth-of-type(1) > span:nth-of-type(2) "All sessions" [288,16,72.1,20] (also: "Working"; "Session orchestrator") | 13px on 79 uses (font-size 79) | a multiple of 4px or a token value
+
+Report only (53): flags, and proven fail rows of checks that are not in the gate.
+check | status | certainty | where | measured | expected
+H9 | fail | flag | #page > section:nth-of-type(2) > div:nth-of-type(4) "+3 more" [274,933,74.8,32] | left edge x 274 vs x 272 of the element above ('5:38 PM'): 2px off | the same left edge, or an offset larger than 8px that is a choice
+H9 | fail | flag | #page > section:nth-of-type(4) > div:nth-of-type(5) "+131 more" [274,1293,84.7,32] | left edge x 274 vs x 272 of the element above ('Main conversation'): 2px off | the same left edge, or an offset larger than 8px that is a choice
+H5 | fail | proven | #page "All sessions" [248,0,944,1381] | 4 text levels: 13/500, 13/400, 12/500, 12/400 | 3 levels or fewer (size/weight)
+S6 | fail | proven | on:nth-of-type(4) > div:nth-of-type(2) > span:nth-of-type(5) "+11" [1128,1193,40,20] | contrast 3.41:1 (#1a9f5c on #ffffff) | 4.5:1 or more (WCAG AA)
+S6 | fail | proven | on:nth-of-type(4) > div:nth-of-type(3) > span:nth-of-type(5) "+6" [1128,1229,40,20] | contrast 3.41:1 (#1a9f5c on #ffffff) | 4.5:1 or more (WCAG AA)
+S6 | fail | proven | on:nth-of-type(4) > div:nth-of-type(4) > span:nth-of-type(5) "+4" [1128,1265,40,20] | contrast 3.41:1 (#1a9f5c on #ffffff) | 4.5:1 or more (WCAG AA)
+S10 | fail | proven | of-type(1) > div:nth-of-type(2) > span:nth-of-type(1) > span [317,146,14,14] | top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(2) > span:nth-of-type(1)) | outer radius = inner radius + padding, within 2px
+S10 | fail | proven | of-type(2) > div:nth-of-type(5) > span:nth-of-type(1) > span [317,338,14,14] | top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(5) > span:nth-of-type(1)) | outer radius = inner radius + padding, within 2px
+S10 | fail | proven | of-type(2) > div:nth-of-type(6) > span:nth-of-type(1) > span [317,374,14,14] | top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(6) > span:nth-of-type(1)) | outer radius = inner radius + padding, within 2px
+S10 | fail | proven | of-type(2) > div:nth-of-type(7) > span:nth-of-type(1) > span [317,410,14,14] | top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(7) > span:nth-of-type(1)) | outer radius = inner radius + padding, within 2px
+S10 | fail | proven | of-type(3) > div:nth-of-type(2) > span:nth-of-type(1) > span [317,494,14,14] | top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(2) > span:nth-of-type(1)) | outer radius = inner radius + padding, within 2px
+S10 | fail | proven | of-type(3) > div:nth-of-type(3) > span:nth-of-type(1) > span [317,530,14,14] | top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(3) > span:nth-of-type(1)) | outer radius = inner radius + padding, within 2px
+S10 | fail | proven | of-type(3) > div:nth-of-type(4) > span:nth-of-type(1) > span [317,566,14,14] | top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(4) > span:nth-of-type(1)) | outer radius = inner radius + padding, within 2px
+S10 | fail | proven | of-type(3) > div:nth-of-type(5) > span:nth-of-type(1) > span [317,602,14,14] | top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(5) > span:nth-of-type(1)) | outer radius = inner radius + padding, within 2px
+S10 | fail | proven | of-type(3) > div:nth-of-type(6) > span:nth-of-type(1) > span [317,638,14,14] | top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(6) > span:nth-of-type(1)) | outer radius = inner radius + padding, within 2px
+S10 | fail | proven | of-type(2) > div:nth-of-type(3) > span:nth-of-type(2) > span [379,788,14,14] | top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(3) > span:nth-of-type(2)) | outer radius = inner radius + padding, within 2px
+S10 | fail | proven | of-type(3) > div:nth-of-type(3) > span:nth-of-type(2) > span [379,885,14,14] | top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(3) > span:nth-of-type(2)) | outer radius = inner radius + padding, within 2px
+S10 | fail | proven | of-type(3) > div:nth-of-type(4) > span:nth-of-type(2) > span [379,913,14,14] | top-left: outer 4 vs inner 4 + padding 9 = 13 (outer box div:nth-of-type(4) > span:nth-of-type(2)) | outer radius = inner radius + padding, within 2px
+H22 | fail | proven | iv:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1) [272,101,18,18] | icon 12x12 in a filled box 18x18 (#d97757) | the icon on its own, aligned with the first text line
+H22 | fail | proven | iv:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1) [308,137,18,18] | icon 12x12 in a filled box 18x18 (#d97757) | the icon on its own, aligned with the first text line
+H22 | fail | proven | of-type(1) > div:nth-of-type(2) > span:nth-of-type(1) > span [317,146,14,14] | icon 11x11 in a filled box 14x14 (#fbe5f1) | the icon on its own, aligned with the first text line
+H22 | fail | proven | iv:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1) [272,185,18,18] | icon 12x12 in a filled box 18x18 (#d97757) | the icon on its own, aligned with the first text line
+H22 | fail | proven | iv:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1) [308,221,18,18] | icon 12x12 in a filled box 18x18 (#d97757) | the icon on its own, aligned with the first text line
+H22 | fail | proven | iv:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(1) [308,257,18,18] | icon 12x12 in a filled box 18x18 (#d97757) | the icon on its own, aligned with the first text line
+H22 | fail | proven | iv:nth-of-type(2) > div:nth-of-type(4) > span:nth-of-type(1) [308,293,18,18] | icon 12x12 in a filled box 18x18 (#d97757) | the icon on its own, aligned with the first text line
+H22 | fail | proven | iv:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(1) [308,329,18,18] | icon 12x12 in a filled box 18x18 (#d97757) | the icon on its own, aligned with the first text line
+H22 | fail | proven | of-type(2) > div:nth-of-type(5) > span:nth-of-type(1) > span [317,338,14,14] | icon 11x11 in a filled box 14x14 (#fae9dd) | the icon on its own, aligned with the first text line
+H22 | fail | proven | iv:nth-of-type(2) > div:nth-of-type(6) > span:nth-of-type(1) [308,365,18,18] | icon 12x12 in a filled box 18x18 (#d97757) | the icon on its own, aligned with the first text line
+H22 | fail | proven | of-type(2) > div:nth-of-type(6) > span:nth-of-type(1) > span [317,374,14,14] | icon 11x11 in a filled box 14x14 (#e4eefe) | the icon on its own, aligned with the first text line
+H22 | fail | proven | iv:nth-of-type(2) > div:nth-of-type(7) > span:nth-of-type(1) [308,401,18,18] | icon 12x12 in a filled box 18x18 (#d97757) | the icon on its own, aligned with the first text line
+H22 | fail | proven | of-type(2) > div:nth-of-type(7) > span:nth-of-type(1) > span [317,410,14,14] | icon 11x11 in a filled box 14x14 (#e4eefe) | the icon on its own, aligned with the first text line
+H22 | fail | proven | iv:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1) [272,449,18,18] | icon 12x12 in a filled box 18x18 (#d97757) | the icon on its own, aligned with the first text line
+H22 | fail | proven | iv:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(1) [308,485,18,18] | icon 12x12 in a filled box 18x18 (#d97757) | the icon on its own, aligned with the first text line
+H22 | fail | proven | of-type(3) > div:nth-of-type(2) > span:nth-of-type(1) > span [317,494,14,14] | icon 11x11 in a filled box 14x14 (#ddecef) | the icon on its own, aligned with the first text line
+H22 | fail | proven | iv:nth-of-type(3) > div:nth-of-type(3) > span:nth-of-type(1) [308,521,18,18] | icon 12x12 in a filled box 18x18 (#d97757) | the icon on its own, aligned with the first text line
+H22 | fail | proven | of-type(3) > div:nth-of-type(3) > span:nth-of-type(1) > span [317,530,14,14] | icon 11x11 in a filled box 14x14 (#e4eefe) | the icon on its own, aligned with the first text line
+H22 | fail | proven | iv:nth-of-type(3) > div:nth-of-type(4) > span:nth-of-type(1) [308,557,18,18] | icon 12x12 in a filled box 18x18 (#d97757) | the icon on its own, aligned with the first text line
+H22 | fail | proven | of-type(3) > div:nth-of-type(4) > span:nth-of-type(1) > span [317,566,14,14] | icon 11x11 in a filled box 14x14 (#e4eefe) | the icon on its own, aligned with the first text line
+H22 | fail | proven | iv:nth-of-type(3) > div:nth-of-type(5) > span:nth-of-type(1) [308,593,18,18] | icon 12x12 in a filled box 18x18 (#d97757) | the icon on its own, aligned with the first text line
+H22 | fail | proven | of-type(3) > div:nth-of-type(5) > span:nth-of-type(1) > span [317,602,14,14] | icon 11x11 in a filled box 14x14 (#e4eefe) | the icon on its own, aligned with the first text line
+H22 | fail | proven | iv:nth-of-type(3) > div:nth-of-type(6) > span:nth-of-type(1) [308,629,18,18] | icon 12x12 in a filled box 18x18 (#d97757) | the icon on its own, aligned with the first text line
+H22 | fail | proven | of-type(3) > div:nth-of-type(6) > span:nth-of-type(1) > span [317,638,14,14] | icon 11x11 in a filled box 14x14 (#e4eefe) | the icon on its own, aligned with the first text line
+H22 | fail | proven | iv:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1) [340,751,18,18] | icon 12x12 in a filled box 18x18 (#d97757) | the icon on its own, aligned with the first text line
+H22 | fail | proven | iv:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(2) [370,779,18,18] | icon 12x12 in a filled box 18x18 (#d97757) | the icon on its own, aligned with the first text line
+H22 | fail | proven | of-type(2) > div:nth-of-type(3) > span:nth-of-type(2) > span [379,788,14,14] | icon 11x11 in a filled box 14x14 (#fbe5f1) | the icon on its own, aligned with the first text line
+H22 | fail | proven | iv:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(1) [340,848,18,18] | icon 12x12 in a filled box 18x18 (#d97757) | the icon on its own, aligned with the first text line
+H22 | fail | proven | iv:nth-of-type(3) > div:nth-of-type(3) > span:nth-of-type(2) [370,876,18,18] | icon 12x12 in a filled box 18x18 (#d97757) | the icon on its own, aligned with the first text line
+H22 | fail | proven | of-type(3) > div:nth-of-type(3) > span:nth-of-type(2) > span [379,885,14,14] | icon 11x11 in a filled box 14x14 (#e4eefe) | the icon on its own, aligned with the first text line
+H22 | fail | proven | iv:nth-of-type(3) > div:nth-of-type(4) > span:nth-of-type(2) [370,904,18,18] | icon 12x12 in a filled box 18x18 (#d97757) | the icon on its own, aligned with the first text line
+H22 | fail | proven | of-type(3) > div:nth-of-type(4) > span:nth-of-type(2) > span [379,913,14,14] | icon 11x11 in a filled box 14x14 (#e4eefe) | the icon on its own, aligned with the first text line
+H22 | fail | proven | on:nth-of-type(4) > div:nth-of-type(2) > span:nth-of-type(1) [272,1194,18,18] | icon 12x12 in a filled box 18x18 (#d97757) | the icon on its own, aligned with the first text line
+H22 | fail | proven | on:nth-of-type(4) > div:nth-of-type(3) > span:nth-of-type(1) [272,1230,18,18] | icon 12x12 in a filled box 18x18 (#d97757) | the icon on its own, aligned with the first text line
+H22 | fail | proven | on:nth-of-type(4) > div:nth-of-type(4) > span:nth-of-type(1) [272,1266,18,18] | icon 12x12 in a filled box 18x18 (#d97757) | the icon on its own, aligned with the first text line
+
+Cannot check (2):
+S3 | cannot-check | - | - | - | The tokens have no font sizes. Add it to :root in the theme file in workbench/src/themes/ and run with --tokens root, or add it to the token file.
+S3 | cannot-check | - | - | - | The tokens have no radii. Add it to :root in the theme file in workbench/src/themes/ and run with --tokens root, or add it to the token file.
+
+must fix: 13  report only: 53  cannot-check: 2  pass: 21  GATE NOT RUN IN FULL: 1 gate checks cannot check (S3)

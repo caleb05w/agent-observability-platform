@@ -1,0 +1,97 @@
+/* An agent's card (components/card/AgentCard.tsx; board #51–#54): one flat panel, no folds. It floats under the
+   hovered row, or opens in place under a pinned row. Header (avatar, title, "<model> · started <time>", Close), then
+   a body indented to the title: the request and its step, the activity rows, the facts in two columns, the quiet
+   links. Lines are 24px; hairlines separate the blocks. Text is 13px, or 12px grey for labels and figures. */
+.card { position: relative; padding: 12px; border-radius: 8px; background: var(--panel); box-shadow: var(--menu-shadow); cursor: default; text-align: left; }
+.card-float { position: absolute; z-index: 5; right: 8px; }
+.card-h { display: flex; align-items: flex-start; gap: 8px; }
+.card-h > .logo { margin-top: 1px; }
+.card-tt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.card-name { color: var(--fg2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-name .aw { color: var(--fg); }
+.card-name .desc { color: var(--fg2); }
+.card-name.main { color: var(--fg); font-weight: 500; }
+.card-sub { font-size: 12px; line-height: 16px; color: var(--fg3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-close { flex: none; height: 24px; padding: 0 8px; border-radius: 6px; font-size: 12px; line-height: 24px; color: var(--fg2); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.card-close:hover { color: var(--fg); background: var(--hover); }
+.card-b { margin-left: 26px; }
+.card-b > * + * { margin-top: 0; }
+.card-b > :not(:first-child):is(.d-time, .card-facts, .orch) { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+.card-req { margin-top: 8px; }
+.card-req p { margin: 0; overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+.card-q { color: var(--fg); }
+.card-step { color: var(--fg2); }
+.card-step b { font-weight: 500; }
+.card-step code { font-family: var(--mono); font-size: 12px; }
+.card-b > .d-time:first-child, .card-b > .card-facts:first-child { margin-top: 12px; }
+/* Activity rows: icon and name, a thin bar on the agent's own time axis, time, tokens (the lanes' colours and icons). */
+.d-time { display: grid; grid-template-columns: 116px minmax(0, 1fr) minmax(48px, max-content) minmax(40px, max-content); column-gap: 12px; align-items: center; font-size: 12px; }
+.d-time .lane { display: contents; }
+.d-time .lane > * { height: 24px; display: flex; align-items: center; }
+.d-time .lane .who { gap: 8px; min-width: 0; font-size: 13px; }
+.d-time .lane .who svg { flex: none; margin: 0 1px; color: var(--c); }
+.d-time .lane .who b { font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.d-time .lane .track { position: relative; min-width: 0; }
+.d-time .lane .track::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: var(--line); }
+.d-time .lane .track i { position: absolute; top: 50%; height: 4px; margin-top: -2px; min-width: 3px; border-radius: 2px; background: var(--c); }
+.d-time .lane .track i::before { content: ''; position: absolute; inset: -6px -4px; }
+.d-time .lane .track i:hover { height: 6px; margin-top: -3px; }
+.d-time .lane .track i:hover::before { inset: -4px -4px; }
+.d-time .lane .num { justify-content: flex-end; color: var(--fg2); }
+.d-time .lane .l-tok { color: var(--fg2); }
+/* Facts: two columns of grey label then value. */
+.card-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; margin: 0; }
+.card-facts > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: 12px; }
+.card-facts dt, .card-facts dd { margin: 0; height: 24px; line-height: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-facts dt { font-size: 12px; color: var(--fg2); }
+.card-facts dd { color: var(--fg); font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; display: flex; align-items: center; }
+.card-facts dd .rx { display: inline-flex; align-items: center; gap: 5px; color: var(--fg); }
+.card-facts dd .rx .xy { font-size: 13px; }
+/* Quiet links: Past requests, Prompt; Remove (board #11) at the far end. */
+.card-links { display: flex; align-items: center; gap: 16px; margin-top: 8px; font-size: 12px; line-height: 20px; color: var(--fg2); }
+.card-links button { color: var(--fg2); border-radius: 4px; }
+.card-links button:hover, .card-links button[aria-expanded="true"] { color: var(--fg); }
+.card-links em { font-style: normal; color: var(--fg3); margin-left: 4px; }
+.card-links .card-rm { margin-left: auto; }
+.card-prompt { margin: 4px 0 0; max-height: 240px; overflow: auto; color: var(--fg2); white-space: pre-wrap; overflow-wrap: anywhere; }
+.card .d-sec .ask-past { display: none; }
+.card .d-sec > .tasks { margin-top: 4px; }
+.card-after { margin-top: 4px; }
+.card-after .hist-h { margin-top: 0; }
+.card .orch-h { margin-top: 0; }
+/* A card grows open from its row's avatar corner (the fold opens the room; rowItems.tsx and Agents.tsx play the scale). */
+.pin-slot > .card, .card-float { transform-origin: 12px 0; }
+
+/* The agent's checklist (the prompt sits behind "Show prompt"). */
+.tasks { list-style: none; margin: 4px 0 0; padding: 0; }
+.tk { display: flex; align-items: flex-start; gap: 10px; padding: 2px 0; line-height: 20px; }
+.tk-m { flex: none; width: 18px; height: 20px; display: grid; place-items: center; }
+.tk-m svg { width: 16px; height: 16px; }
+.tk-t { min-width: 0; overflow-wrap: anywhere; }
+.tk-n { flex: none; margin-left: auto; padding-left: 12px; font-size: 12px; color: var(--fg2); font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
+.tk.done .tk-m { color: var(--task-ok); }
+.tk.failed .tk-m { color: var(--task-fail); }
+.tk.failed .tk-t { color: var(--fg2); }
+.tk.done .tk-t { color: var(--fg2); }
+.tk.in_progress .tk-m { color: var(--working); }
+.tk.in_progress .tk-t { color: var(--fg); }
+/* Not started, and planned steps: the same circle, empty. */
+.tk.pending .tk-m svg path, .tk.planned .tk-m svg path { display: none; }
+.tk.pending .tk-m { color: var(--fg2); }
+.tk.pending .tk-t { color: var(--fg2); }
+.tk.planned .tk-m { color: var(--fg3); }
+.tk.planned .tk-t { color: var(--fg2); }
+.tk.planned .tk-m svg circle { stroke-dasharray: 2.5 2.5; }
+.tasks + .more { display: block; }
+/* Past requests in the card: one line each (state, title, steps done, chevron), opening to the steps taken for it. */
+.ask-h { text-align: left; margin: 0 -8px; padding: 2px 8px; width: calc(100% + 16px); border-radius: 6px; }
+.ask-h:hover:not(:disabled) { background: var(--hover); }
+.ask-h:disabled { color: inherit; cursor: default; padding-right: 28px; }
+.ask-h:focus-visible { outline: 1px solid var(--line-strong); outline-offset: -1px; }
+.ask-h.done .tk-t { color: var(--fg2); }
+.ask-h .dchev { flex: none; margin-left: -10px; }
+.ask-h:hover .dchev, .ask.open .dchev { color: var(--fg); }
+.ask.open .dchev svg { transform: rotate(180deg); }
+.tasks.steps { margin: 0 0 4px 28px; }
+.d-sec > .tasks { margin-top: 0; }
+

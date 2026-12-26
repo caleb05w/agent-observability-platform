@@ -1,0 +1,819 @@
+{
+ "format": "harness-longtext/1",
+ "page": "http://localhost:4791",
+ "factor": 3,
+ "width": 1440,
+ "rows": [
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(3) > section > div:nth-of-type(1) > span:nth-of-type(1)",
+    "text": "Share of tokens Share of tokens Share of tokens",
+    "view": null,
+    "box": [
+     800,
+     721.5,
+     266.17,
+     16
+    ],
+    "base_box": [
+     800,
+     721.5,
+     86.73,
+     16
+    ]
+   },
+   "measured": "overlaps \"Calls Calls Calls\" (div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(3) > section > div:nth-of-type(1) > span:nth-of-type(2)) by 574 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(3) > section > div:nth-of-type(1) > span:nth-of-type(3)",
+    "text": "Tokens Tokens Tokens",
+    "view": null,
+    "box": [
+     1129.41,
+     701.5,
+     38.59,
+     56
+    ],
+    "base_box": [
+     1129.41,
+     721.5,
+     38.59,
+     16
+    ]
+   },
+   "measured": "overlaps \"— — —\" (div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(3) > section > div:nth-of-type(2) > div:nth-of-type(1) > div > div:nth-of-type(5)) by 58 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(4) > section > div:nth-of-type(2) > div:nth-of-type(1) > div > div:nth-of-type(4) > span",
+    "text": "“ “ “i like being able to hover over to bring up i like bein",
+    "view": null,
+    "box": [
+     1056,
+     924,
+     712.02,
+     16
+    ],
+    "base_box": [
+     612.91,
+     924,
+     231.36,
+     16
+    ]
+   },
+   "measured": "overlaps \"-1 -1 -1\" (div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(4) > section > div:nth-of-type(2) > div:nth-of-type(1) > div > div:nth-of-type(5) > span) by 849 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT1",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(4) > section > div:nth-of-type(2) > div:nth-of-type(2) > div > div:nth-of-type(4) > span",
+    "text": "“ “ “alos very sloppy opacity lol alos very sloppy opacity l",
+    "view": null,
+    "box": [
+     1056,
+     960,
+     488.39,
+     16
+    ],
+    "base_box": [
+     631.66,
+     960,
+     156.81,
+     16
+    ]
+   },
+   "measured": "overlaps \"-1 -1 -1\" (div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(4) > section > div:nth-of-type(2) > div:nth-of-type(2) > div > div:nth-of-type(5) > span) by 849 px²",
+   "expected": "no overlap with the text 3 times longer",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2) > span:nth-of-type(2)",
+    "text": "Rework Agent Observability UI Rework Agent Observability UI ",
+    "view": null,
+    "box": [
+     288,
+     22,
+     31.95,
+     20
+    ],
+    "base_box": [
+     288,
+     22,
+     185.77,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 532 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(1) > section > div:nth-of-type(1) > div > div:nth-of-type(3) > div:nth-of-type(1) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+    "text": "Opus 5.5 Opus 5.5 Opus 5.5",
+    "view": null,
+    "box": [
+     300,
+     106,
+     68,
+     20
+    ],
+    "base_box": [
+     300,
+     106,
+     68,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 99 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(1) > section > div:nth-of-type(1) > div > div:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+    "text": "Opus 5.5 Opus 5.5 Opus 5.5",
+    "view": null,
+    "box": [
+     336,
+     142,
+     68,
+     20
+    ],
+    "base_box": [
+     336,
+     142,
+     68,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 99 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(1) > section > div:nth-of-type(1) > div > div:nth-of-type(3) > div:nth-of-type(3) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+    "text": "Haiku 5.5 Haiku 5.5 Haiku 5.5",
+    "view": null,
+    "box": [
+     300,
+     182,
+     68,
+     20
+    ],
+    "base_box": [
+     300,
+     182,
+     68,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 107 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(1) > div > span",
+    "text": "6:14 PM 6:14 PM 6:14 PM",
+    "view": null,
+    "box": [
+     272,
+     320,
+     56,
+     28
+    ],
+    "base_box": [
+     272,
+     320,
+     56,
+     28
+    ]
+   },
+   "measured": "cut by its own box: 89 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(2) > div > span",
+    "text": "6:04 PM 6:04 PM 6:04 PM",
+    "view": null,
+    "box": [
+     272,
+     389,
+     56,
+     28
+    ],
+    "base_box": [
+     272,
+     389,
+     56,
+     28
+    ]
+   },
+   "measured": "cut by its own box: 89 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(3) > div > span",
+    "text": "6:04 PM 6:04 PM 6:04 PM",
+    "view": null,
+    "box": [
+     272,
+     486,
+     56,
+     28
+    ],
+    "base_box": [
+     272,
+     486,
+     56,
+     28
+    ]
+   },
+   "measured": "cut by its own box: 89 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(4) > div > span",
+    "text": "5:22 PM 5:22 PM 5:22 PM",
+    "view": null,
+    "box": [
+     272,
+     555,
+     56,
+     28
+    ],
+    "base_box": [
+     272,
+     555,
+     56,
+     28
+    ]
+   },
+   "measured": "cut by its own box: 89 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(4) > div > div > span:nth-of-type(1)",
+    "text": "i like being able to hover over to bring up the expanded int",
+    "view": null,
+    "box": [
+     340,
+     559,
+     706.56,
+     20
+    ],
+    "base_box": [
+     340,
+     559,
+     770.19,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 2208 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(4) > div > button > span:nth-of-type(3) > span:nth-of-type(1)",
+    "text": "Fable Fable Fable: : :",
+    "view": null,
+    "box": [
+     567.13,
+     588,
+     125.17,
+     17
+    ],
+    "base_box": [
+     450.88,
+     588,
+     37.52,
+     17
+    ]
+   },
+   "measured": "cut by div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(4) > div > button > span:nth-of-type(3): 21 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(5) > div > span",
+    "text": "5:21 PM 5:21 PM 5:21 PM",
+    "view": null,
+    "box": [
+     272,
+     624,
+     56,
+     28
+    ],
+    "base_box": [
+     272,
+     624,
+     56,
+     28
+    ]
+   },
+   "measured": "cut by its own box: 89 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(5) > div > div > span:nth-of-type(1)",
+    "text": "I like seeing the model? too much dark text? alos very slopp",
+    "view": null,
+    "box": [
+     340,
+     628,
+     706.56,
+     20
+    ],
+    "base_box": [
+     340,
+     628,
+     380.69,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 442 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(5) > div > button > span:nth-of-type(3) > span:nth-of-type(1)",
+    "text": "Fable Fable Fable: : :",
+    "view": null,
+    "box": [
+     567.13,
+     657,
+     125.17,
+     17
+    ],
+    "base_box": [
+     450.88,
+     657,
+     37.52,
+     17
+    ]
+   },
+   "measured": "cut by div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(2) > section > div:nth-of-type(2) > div:nth-of-type(5) > div > button > span:nth-of-type(3): 21 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(4) > section > div:nth-of-type(2) > div:nth-of-type(1) > div > div:nth-of-type(2)",
+    "text": "Rework Agent Observability UI Rework Agent Observability UI ",
+    "view": null,
+    "box": [
+     300,
+     922,
+     517.36,
+     20
+    ],
+    "base_box": [
+     300,
+     922,
+     181.25,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 33 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(4) > section > div:nth-of-type(2) > div:nth-of-type(1) > div > div:nth-of-type(3)",
+    "text": "Main chat · Opus 5.5 Main chat · Opus 5.5 Main chat · Opus 5",
+    "view": null,
+    "box": [
+     827.36,
+     922,
+     218.64,
+     20
+    ],
+    "base_box": [
+     491.25,
+     922,
+     111.66,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 122 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(4) > section > div:nth-of-type(2) > div:nth-of-type(1) > div > div:nth-of-type(4) > span",
+    "text": "“ “ “i like being able to hover over to bring up i like bein",
+    "view": null,
+    "box": [
+     1056,
+     924,
+     712.02,
+     16
+    ],
+    "base_box": [
+     612.91,
+     924,
+     231.36,
+     16
+    ]
+   },
+   "measured": "cut by div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(4) > section > div:nth-of-type(2) > div:nth-of-type(1) > div > div:nth-of-type(4): 712 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT3",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(4) > section > div:nth-of-type(2) > div:nth-of-type(1) > div > div:nth-of-type(4) > span",
+    "text": "“ “ “i like being able to hover over to bring up i like bein",
+    "view": null,
+    "box": [
+     1056,
+     924,
+     712.02,
+     16
+    ],
+    "base_box": [
+     612.91,
+     924,
+     231.36,
+     16
+    ]
+   },
+   "measured": "328.02 px outside the page width",
+   "expected": "inside its frame",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(4) > section > div:nth-of-type(2) > div:nth-of-type(2) > div > div:nth-of-type(2)",
+    "text": "Fable: declutter live-map mockup Fable: declutter live-map m",
+    "view": null,
+    "box": [
+     300,
+     958,
+     557.23,
+     20
+    ],
+    "base_box": [
+     300,
+     958,
+     199.64,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 48 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(4) > section > div:nth-of-type(2) > div:nth-of-type(2) > div > div:nth-of-type(3)",
+    "text": "Subagent · Fable 5.2 Subagent · Fable 5.2 Subagent · Fable 5",
+    "view": null,
+    "box": [
+     867.23,
+     958,
+     178.77,
+     20
+    ],
+    "base_box": [
+     509.64,
+     958,
+     112.02,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 163 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(4) > section > div:nth-of-type(2) > div:nth-of-type(2) > div > div:nth-of-type(4) > span",
+    "text": "“ “ “alos very sloppy opacity lol alos very sloppy opacity l",
+    "view": null,
+    "box": [
+     1056,
+     960,
+     488.39,
+     16
+    ],
+    "base_box": [
+     631.66,
+     960,
+     156.81,
+     16
+    ]
+   },
+   "measured": "cut by div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(4) > section > div:nth-of-type(2) > div:nth-of-type(2) > div > div:nth-of-type(4): 488 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT3",
+   "status": "fail",
+   "certainty": "proven",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(4) > section > div:nth-of-type(2) > div:nth-of-type(2) > div > div:nth-of-type(4) > span",
+    "text": "“ “ “alos very sloppy opacity lol alos very sloppy opacity l",
+    "view": null,
+    "box": [
+     1056,
+     960,
+     488.39,
+     16
+    ],
+    "base_box": [
+     631.66,
+     960,
+     156.81,
+     16
+    ]
+   },
+   "measured": "104.39 px outside the page width",
+   "expected": "inside its frame",
+   "note": null,
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(4) > section > ul > li:nth-of-type(1) > span:nth-of-type(1)",
+    "text": "Keep hover expansion flat, avoid nested layers Keep hover ex",
+    "view": null,
+    "box": [
+     272,
+     1112,
+     459.77,
+     20
+    ],
+    "base_box": [
+     272,
+     1112,
+     675.38,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 367 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(4) > section > ul > li:nth-of-type(1) > span:nth-of-type(2) > b",
+    "text": "Rework Agent Observability UI Rework Agent Observability UI ",
+    "view": null,
+    "box": [
+     763.77,
+     1112,
+     354.31,
+     20
+    ],
+    "base_box": [
+     979.38,
+     1112,
+     167.31,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 154 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(4) > section > ul > li:nth-of-type(2) > span:nth-of-type(1)",
+    "text": "Use solid lighter colours instead of opacity Use solid light",
+    "view": null,
+    "box": [
+     272,
+     1148,
+     461.14,
+     20
+    ],
+    "base_box": [
+     272,
+     1148,
+     675.83,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 302 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(4) > section > ul > li:nth-of-type(2) > span:nth-of-type(2) > b",
+    "text": "Rework Agent Observability UI Rework Agent Observability UI ",
+    "view": null,
+    "box": [
+     765.14,
+     1148,
+     354.31,
+     20
+    ],
+    "base_box": [
+     979.83,
+     1148,
+     167.31,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 154 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(4) > section > ul > li:nth-of-type(3) > span:nth-of-type(1)",
+    "text": "Keep working-indicator strokes and dot separators when simpl",
+    "view": null,
+    "box": [
+     272,
+     1184,
+     461.14,
+     20
+    ],
+    "base_box": [
+     272,
+     1184,
+     675.83,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 765 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  },
+  {
+   "check": "LT2",
+   "status": "fail",
+   "certainty": "flag",
+   "where": {
+    "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div:nth-of-type(4) > section > ul > li:nth-of-type(3) > span:nth-of-type(2) > b",
+    "text": "Rework Agent Observability UI Rework Agent Observability UI ",
+    "view": null,
+    "box": [
+     765.14,
+     1184,
+     354.31,
+     20
+    ],
+    "base_box": [
+     979.83,
+     1184,
+     167.31,
+     20
+    ]
+   },
+   "measured": "cut by its own box: 154 px wider, 0 px taller than the box",
+   "expected": "the whole text shows, or the box grows",
+   "note": "ellipsis or line clamp: a planned cut? A model or Caleb decides.",
+   "gate": false
+  }
+ ],
+ "counts": {
+  "fail_proven": 6,
+  "fail_flag": 25,
+  "pass": 0
+ }
+}

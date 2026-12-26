@@ -1,14 +1,18 @@
-// Agents: the tree of live rows, the background helper row, Earlier agents, and (All sessions) Previous orchestrators.
+// Agents: the agent map of live rows, the background helper row, Earlier agents, and (All sessions) Previous orchestrators.
+// Hovering a row lights its line and floats its card after a short wait; a click or Enter pins the card in place; Escape closes.
 import { useEffect } from 'react'
+import { AnimatePresence, m as M, useReducedMotion } from 'motion/react'
 import { useDeck } from '../../data/store'
 import { Icon } from '../../icons/Icon'
-import { Appear, Rows } from '../motion'
+import { Appear, Rows, EASE } from '../motion'
 import { isMainRow, lastActivity } from '../../lib/agents'
 import { plural } from '../../lib/format'
 import { askDone, askGrades, askTitles } from '../../lib/modAsks'
 import { earlierAgents, visibleTree, type Model } from '../../lib/tree'
 import type { Run } from '../../lib/types'
-import { chatRowItems, chatRun, earlierRowItems, liveRowItems, triageRowItems } from './rowItems'
+import { cards, chatRowItems, chatRun, earlierRowItems, liveRowItems, triageRowItems } from './rowItems'
+import { AgentCard } from '../card/AgentCard'
+import { hover, useHover } from './hover'
 import { onRowClick, onRowKey } from './rowEvents'
 import { useReveal } from './useReveal'
 import { ShowMore } from '../common'
@@ -38,7 +42,7 @@ export function Agents({ m, mainUsd, showAgents, showChats }: { m: Model; mainUs
     const key = 'earlier:' + sessionId, open = deck.isOpen(key)
     return <div>
       <EarlierToggle open={open} n={list.length} onToggle={e => { e.stopPropagation(); deck.toggleFold(key) }} />
-      <Appear>{open && <div className="rows hist"><Rows key={key}>{earlierRowItems(list)}</Rows></div>}</Appear>
+      <Appear>{open && <div className="rows hist"><Rows key={key}>{earlierRowItems(list, 'agents')}</Rows></div>}</Appear>
     </div>
   }
 
@@ -56,6 +60,18 @@ export function Agents({ m, mainUsd, showAgents, showChats }: { m: Model; mainUs
 
   useReveal(m, v, past, showAgents)
 
+  // Escape closes the pinned card and puts focus back on its row. A row that is pinned has no floating card.
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || deck.menuOpen || deck.settingsOpen || deck.costOpen) return
+      hover.clear()
+      const id = deck.closeDetail()
+      if (id) requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-run="${CSS.escape(id)}"]`)?.focus())
+    }
+    document.addEventListener('keydown', key)
+    return () => document.removeEventListener('keydown', key)
+  }, [deck])
+
   // Ask the mod for short titles, done lists and grades it doesn't have yet (after paint, never during it).
   useEffect(() => {
     askTitles([...m.tree, ...past, ...idle.map(chatRun)])
@@ -67,12 +83,28 @@ export function Agents({ m, mainUsd, showAgents, showChats }: { m: Model; mainUs
   })
 
   const tops = m.roots.length, subs = m.tree.length - tops
-  const colHeads = <><span className="c-tok">Tokens</span><span className="c-usd">Cost</span><span className="c-dchev" /></>
+  const colHeads = <><span className="c-usd">Cost</span><span className="c-dchev" /></>
+  // A list's hover handling and its floating card. While a card is pinned, hovering does nothing (the pinned card stays the focus).
+  useHover() // the map lights the hovered row's line: re-render when it changes
+  const pinned = Object.values(deck.detailState).some(Boolean)
+  useEffect(() => { if (pinned) hover.clear() }, [pinned])
+  const listProps = (list: string) => ({
+    onClick: onRowClick, onKeyDown: onRowKey,
+    className: 'rows',
+    onMouseOver: (e: React.MouseEvent) => {
+      const t = e.target as Element
+      if (pinned || t.closest('.card')) return
+      const row = t.closest<HTMLElement>('[data-run]')
+      if (row && e.currentTarget.contains(row)) hover.enter(list, row)
+    },
+    onMouseLeave: () => hover.clear(),
+  })
+  const floating = (list: string) => <HoverCard list={list} />
   // Rows are keyed by agent id inside <Rows>: a new agent unfolds once, a leaving one folds away, the rest stay still.
   // Earlier agents sit at the end of the Agents section (All sessions keeps them inside each orchestrator instead).
   const earlier = <Appear>{past.length > 0 && <div>
     <EarlierToggle open={deck.histOpen} n={past.length} onToggle={() => deck.toggleHist()} />
-    <Appear>{deck.histOpen && <div className="rows hist" id="hist" onClick={onRowClick} onKeyDown={onRowKey}><Rows key={sid}>{earlierRowItems(past)}</Rows></div>}</Appear>
+    <Appear>{deck.histOpen && <div id="hist" {...listProps('hist')}><Rows key={sid}>{earlierRowItems(past)}</Rows>{floating('hist')}</div>}</Appear>
   </div>}</Appear>
   return <>
     <Appear>{(showAgents || (!isAll && past.length > 0)) && (
@@ -80,16 +112,33 @@ export function Agents({ m, mainUsd, showAgents, showChats }: { m: Model; mainUs
         <Appear>{showAgents && <div><div className="head"><h2>{isAll ? 'Session orchestrators' : 'Agents'} <em>{isAll ? `${v.active.size}` : `${m.tree.length} · ${tops} main, ${plural(subs, 'subagent', 'subagents')}`}</em></h2>
           {colHeads}</div>
         <div className="empty" hidden={items.length > 0}>{isAll ? 'No agents working' : 'No agents yet'}</div>
-        <div className="rows" id="agents" onClick={onRowClick} onKeyDown={onRowKey}><Rows key={sid}>{items}</Rows></div></div>}</Appear>
+        <div id="agents" {...listProps('agents')}><Rows key={sid}>{items}</Rows>{floating('agents')}</div></div>}</Appear>
         {!isAll && earlier}
       </section>
     )}</Appear>
     <Appear>{prevShown && (
       <section className="sec" id="sec-chats">
         <div className="head"><h2>Previous orchestrators <em>{idle.length}</em></h2>{colHeads}</div>
-        <div className="rows" id="chats" onClick={onRowClick} onKeyDown={onRowKey}><Rows key={sid}>{chatItems}</Rows></div>
+        <div id="chats" {...listProps('chats')}><Rows key={sid}>{chatItems}</Rows>{floating('chats')}</div>
         <ShowMore open={prevMore} hiddenCount={idle.length - MEM_TOP} hidden={idle.length <= MEM_TOP} onToggle={() => deck.toggleMemMore('chats')} />
       </section>
     )}</Appear>
   </>
+}
+
+// The card floating under the hovered row of this list (board #52): it grows out of the row and goes quickly.
+function HoverCard({ list }: { list: string }) {
+  const h = useHover()
+  const deck = useDeck()
+  const reduce = useReducedMotion()
+  const c = h.card && h.card.list === list && !deck.detailOpen(h.card.id) ? h.card : null
+  const p = c ? cards.get(c.id) : undefined
+  const hid = reduce ? { opacity: 0 } : { opacity: 0, transform: 'translateY(-4px) scale(0.98)' }
+  return <AnimatePresence>
+    {c && p && <M.div key={c.id} className="card-float" style={{ top: c.top, left: c.inset }}
+      initial={hid} animate={{ opacity: 1, transform: 'translateY(0px) scale(1)' }} exit={{ opacity: 0, transition: { duration: 0.1, ease: EASE } }}
+      transition={{ duration: 0.16, ease: EASE }}>
+      <AgentCard r={p.r} end={p.end} after={p.after} onClose={() => hover.clear()} />
+    </M.div>}
+  </AnimatePresence>
 }

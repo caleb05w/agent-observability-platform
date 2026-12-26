@@ -1,10 +1,15 @@
 /* Tasks: your recent requests and where each went, drawn like the Agents tree. */
 .req-list { margin-top: 4px; }
-.req { padding: 6px 0; }
+.req { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 12px; padding: 6px 0; }
+.req > .tm { grid-row: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 12px; line-height: 28px; color: var(--fg2); white-space: nowrap; font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
+.req > :not(.tm) { grid-column: 2; }
 .req-list > .fold + .fold > .req { border-top: 1px solid var(--line); }
 .req-q { display: flex; align-items: center; gap: 10px; height: 28px; min-width: 0; }
 .req-q .q { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg); }
-.req-st { flex: none; white-space: nowrap; }
+.req-st { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; white-space: nowrap; }
+.req-st > svg { width: 14px; height: 14px; }
+.req-st .rx { display: inline-flex; }
+.req-st .rx .pr { width: 13px; height: 13px; }
 .req-st.working { color: var(--working); }
 .req-st.queued, .req-st.done { color: var(--fg2); }
 .req-a { display: flex; align-items: center; gap: 8px; width: calc(100% + 8px); height: 28px; min-width: 0; margin-left: -8px; padding: 0 8px; border-radius: 6px; color: var(--fg); text-align: left; }
@@ -14,3 +19,5 @@ button.req-a:focus-visible { outline: 1px solid var(--line-strong); outline-offs
 .req-a .t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
 .req-a .t .desc { color: var(--fg2); font-weight: 400; }
 @media (max-width: 380px) { .req-a .mdl { display: none; } }
+/* The guide into each agent ends in a rounded elbow at its avatar. */
+.req-a .lead .g:nth-last-child(2)::before { bottom: 50%; width: 9px; background: none; border-left: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); border-bottom-left-radius: 6px; }

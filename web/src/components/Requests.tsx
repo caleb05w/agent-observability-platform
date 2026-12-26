@@ -4,7 +4,10 @@
 import { useDeck } from '../data/store'
 import { Logo, ModelName, ShowMore, Title } from './common'
 import { Appear, Fold, Rows } from './motion'
-import { cleanMsg } from '../lib/format'
+import { cleanMsg, clock } from '../lib/format'
+import { Icon } from '../icons/Icon'
+import { Ring } from './Ring'
+import { SPIN_FRAC } from './agents/RowParts'
 import { isMainRow, isQueued, isWorking, shortOf } from '../lib/agents'
 import type { Model } from '../lib/tree'
 import { isAsk, runForRoute } from '../lib/routes'
@@ -78,8 +81,11 @@ export function Requests({ m, show }: { m: Model; show: boolean }) {
   const childRuns = (r: Run) => (r.session && deck.childSnaps.get(String(r.session))?.runs?.filter(k => k.id !== 'main' && k.id !== 'triage' && k.type !== 'triage')) || []
   const block = (a: Ask, i: number) => {
     const { nodes, state } = treeOf(a, asks[i - 1], runs, childRuns)
+    // When you sent it, in its own column; the state with its mark at the right (a turning ring, a check, a dashed ring).
     return <Fold key={a.at}><div className="req">
-      <div className="req-q"><span className="q">{cleanMsg(a.text)}</span><span className={'req-st ' + state}>{WORD[state]}</span></div>
+      <span className="tm">{clock(a.at)}</span>
+      <div className="req-q"><span className="q">{cleanMsg(a.text)}</span><span className={'req-st ' + state}>
+        {state === 'done' ? <Icon name="check" /> : <span className={'rx ' + (state === 'working' ? 'spin' : 'queued')}><Ring className="pr" frac={state === 'working' ? SPIN_FRAC : 0} /></span>}{WORD[state]}</span></div>
       {nodes.map(n => <AgentLine key={n.key} n={n} />)}
     </div></Fold>
   }

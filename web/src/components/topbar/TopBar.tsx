@@ -1,4 +1,5 @@
-// Top bar: back button (inside a helper's session), session switcher + menu, settings menu, weekly ring.
+// Top bar, one line: back button (inside a helper's session), session switcher + menu, the helpers working now,
+// total cost (its timeframe menu), weekly ring, settings menu.
 import { useEffect, useRef } from 'react'
 import { useDeck } from '../../data/store'
 import { Icon } from '../../icons/Icon'
@@ -7,6 +8,8 @@ import type { Session } from '../../lib/types'
 import { Fold, Pop, Rows } from '../motion'
 import { SessionLimit, UsageRings } from './Limits'
 import { SettingsMenu } from './SettingsMenu'
+import { NowDots } from './NowDots'
+import { CostButton } from './CostButton'
 
 // A session is Working (something is running), Idle (open, waiting on you) or Closed: [dot class, word].
 const stateOf = (s?: Session | null): [string, string] => !s ? ['idle', ''] : !s.isLive ? ['idle', 'Closed'] : (s.working ?? 0) > 0 ? ['working', 'Working'] : ['live', 'Idle']
@@ -27,11 +30,15 @@ export function TopBar() {
   useEffect(() => { document.title = snap ? 'Agents · ' + (nameOf(curSess) || snap.project || '') : 'Agents' })
   // Click outside the top bar closes its menus; Escape closes and returns focus to the button.
   useEffect(() => {
-    const click = (e: MouseEvent) => { if (!(e.target as Element).closest?.('.top')) { deck.setMenu(false); deck.setSettings(false) } }
+    const click = (e: MouseEvent) => { const t = e.target as Element
+      if (!t.closest?.('.top')) { deck.setMenu(false); deck.setSettings(false) }
+      if (!t.closest?.('.costw')) deck.setCost(false)
+    }
     const key = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
       if (deck.menuOpen) { deck.setMenu(false); sw.current?.focus() }
       if (deck.settingsOpen) { deck.setSettings(false); document.getElementById('setb')?.focus() }
+      if (deck.costOpen) { deck.setCost(false); document.getElementById('costb')?.focus() }
     }
     document.addEventListener('click', click)
     document.addEventListener('keydown', key)
@@ -44,7 +51,7 @@ export function TopBar() {
         {parentSess && <><Icon name="chev" /><span>{sessionName(parentSess) || 'Back'}</span></>}
       </button>
       <button ref={sw} className="switch" aria-haspopup="menu" aria-expanded={deck.menuOpen}
-        onClick={() => { if (sessions.length) { deck.setSettings(false); deck.setMenu(!deck.menuOpen) } }}>
+        onClick={() => { if (sessions.length) { deck.setSettings(false); deck.setCost(false); deck.setMenu(!deck.menuOpen) } }}>
         <span className={'dot ' + stateOf(curSess)[0]} />
         <span className="name">{name}</span>
         <span className="num" id="sw-usd">{snap ? stateOf(curSess)[1] : ''}</span>
@@ -65,8 +72,10 @@ export function TopBar() {
           </div></Fold>
         ))}</Rows>
       </Pop>
-      <SettingsMenu />
+      <NowDots />
+      <CostButton />
       <UsageRings />
+      <SettingsMenu />
     </div>
   )
 }

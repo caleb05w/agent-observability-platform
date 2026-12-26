@@ -8,10 +8,9 @@
   .c-usd { width: 64px; }
 }
 @media (max-width: 600px) {
-  .stat { padding: 10px 12px 12px; }
-  .stat .v { font-size: 20px; line-height: 28px; }
-  .stat .v small { display: block; margin: 0; font-size: 12px; line-height: 16px; }
   .menu .st-l { display: none; }
+  /* The top bar keeps one line: the words its neighbours already say give way ("N working" sits beside the switcher). */
+  #sw-usd, .wk .wk-x { display: none; }
   .srv .share { display: none; }
   .head .c-share { width: 40px; margin-left: 0; display: flex; justify-content: flex-end; }
   .c-calls { width: 56px; }
@@ -20,10 +19,7 @@
 }
 @media (max-width: 480px) {
   #sw-usd { display: none; }
-  /* Narrow: the name gets the room. Tokens move into the opened row's details; secondary words drop. */
-  #agents .c-tok, #hist .c-tok, #chats .c-tok, .sec:has(#agents) > .head .c-tok, #sec-chats > .head .c-tok { display: none; }
-  .d-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .d-meta .m-tok { display: block; }
+  /* Narrow: secondary words drop. */
   .act span { display: none; }
   .act { padding: 0 5px; }
   .wk .wk-x, .menu .ofw { display: none; }
@@ -31,13 +27,13 @@
   .back span { display: none; }
 }
 @media (max-width: 420px) {
-  .d-time { grid-template-columns: 112px minmax(0, 1fr) minmax(52px, max-content); }
+  .d-time { grid-template-columns: 104px minmax(0, 1fr) minmax(48px, max-content); }
+  .card-facts { grid-template-columns: minmax(0, 1fr); }
   .lane .l-tok { display: none; }
 }
 @media (max-width: 380px) {
-  /* Narrowest: the titles get the model column's room. */
-  .mid .mdl { display: none; }
-  .d-meta .m-mdl { display: block; }
+  /* Narrowest: the titles get the model column's room, except in agent rows, which keep it at every width (board #47). */
+  .mid .mdl:not(.col) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lg .cv svg, .lg .logo, .lg .cv, .srv .lg > *, .tog, .tog::after, .dchev svg, .hist-h .cv svg { transition: none; }

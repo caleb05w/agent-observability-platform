@@ -1,5 +1,6 @@
 /* Section heads and column widths shared by Agents, MCP servers and Project memory. */
-.sec { margin-top: 36px; }
+.sec { margin-top: 28px; }
+#body > .fold:first-child > .sec { margin-top: 12px; }
 .head {
   display: flex; align-items: center; height: 32px; border-bottom: 1px solid var(--line);
   color: var(--fg2); font-size: 12px;

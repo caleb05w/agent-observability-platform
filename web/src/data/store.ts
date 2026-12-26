@@ -60,6 +60,7 @@ class Deck {
   grades: Record<string, Grade> | null = null
   done: Record<string, DoneEntry> | null = null // finished agents' completed items, by agent id
   loadedOnce = false
+  introUntil = 0 // until then the page is painting a session for the first time: nothing plays its entrance
   firstSnapAt = 0
 
   // ----- yours -----
@@ -78,6 +79,7 @@ class Deck {
   memOpen = new Set<string>(readJSON<string[]>('session', KEY.memOpen, []))
   memMore: Record<string, boolean> = readJSON('session', KEY.memMore, {})
   menuOpen = false
+  costOpen = false // the timeframe menu under the top bar's total cost
   settingsOpen = false
   prefs: Prefs = { ...defaultPrefs, ...readJSON<Partial<Prefs>>('local', KEY.prefs, {}) }
   ring: Subscription = readJSON<Subscription>('local', KEY.ring, 'claude') // which subscription the top-bar ring shows
@@ -312,6 +314,7 @@ class Deck {
   isOpen = (id: string) => this.openState[this.openKey(id)] ?? (id === 'main' || String(id).endsWith(':main') || String(id).startsWith('project:'))
   detailOpen = (id: string) => !!this.detailState[this.openKey(id)]
   setMenu(open: boolean) { if (this.menuOpen !== open) { this.menuOpen = open; this.render() } }
+  setCost(open: boolean) { if (this.costOpen !== open) { this.costOpen = open; this.render() } }
   setSettings(open: boolean) { if (this.settingsOpen !== open) { this.settingsOpen = open; this.render() } }
   // Switching shows the skeleton at once (and the new name), instead of the old session lingering.
   startSwitch(id: string | null | undefined) {
@@ -347,9 +350,21 @@ class Deck {
     writeJSON('session', KEY.open, this.openState)
     this.render()
   }
+  // Pin or unpin a row's card (board #52). A card may hold rows with cards of their own (an orchestrator's earlier agents).
   toggleDetail(id: string) {
-    this.detailState[this.openKey(id)] = !this.detailOpen(id)
+    const key = this.openKey(id)
+    if (this.detailState[key]) delete this.detailState[key]
+    else this.detailState[key] = true
     this.render()
+  }
+  // Escape: close every pinned card. Returns the row id of the last one pinned, or null when none was.
+  closeDetail(): string | null {
+    const pre = (this.snap?.sessionId ?? '') + ':'
+    const keys = Object.keys(this.detailState).filter(k => this.detailState[k] && k.startsWith(pre))
+    if (!keys.length) return null
+    this.detailState = {}
+    this.render()
+    return keys[keys.length - 1].slice(pre.length)
   }
   toggleAsk(key: string, wasOpen: boolean) { this.askOpen.set(key, !wasOpen); this.render() }
   toggleBrief(id: string) { this.briefOpen.has(id) ? this.briefOpen.delete(id) : this.briefOpen.add(id); this.render() }
