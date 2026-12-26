@@ -159,14 +159,6 @@ function roleKey(word: string): string | null {
   }
   return null
 }
-// The role a word names ("App", "Paper", "QA", "fixes"), for a routes lane with no live owner (board #19).
-export function roleOfWord(text: string): { name: string; icon: string; c: string } | null {
-  for (const w of String(text).toLowerCase().match(/[a-z]+/g) ?? []) {
-    const k = roleKey(w)
-    if (k) return { name: k, ...ROLES[k] }
-  }
-  return null
-}
 export function roleOf(r: Named): { name: string; icon: string; c: string } | null {
   if (r.type === 'project' || r.type === 'triage' || isMainRow(r)) return null
   const title = shortOf(r)

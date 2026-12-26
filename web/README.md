@@ -3,6 +3,7 @@
 The page at http://localhost:4791. Vite + React + TypeScript, built into ONE self-contained file: `../live/index.html`
 (server.mjs serves it, adds the auto-reload script before `</body>`, and answers `/api/*`). Open tabs reload when it changes.
 
+- `npm run check`: typecheck, build (writes ../live/index.html) and the server tests (`node --test ../live/test/*.test.mjs`). Run it before handing work back.
 - `npm run build`: writes ../live/index.html (the live page). `DECK_OUT=<dir> npm run build` writes it elsewhere instead.
 - `npm run dev`: dev server on http://localhost:4792 with hot reload, /api forwarded to :4791
 - `npm run typecheck`: TypeScript check
@@ -14,49 +15,50 @@ Icons are Central Icons (iconists license, see LICENSE); add new ones with gen-i
 
 | Area | Code | CSS |
 |---|---|---|
-| Page layout, skeleton/content crossfade | src/App.tsx | styles/base.css (tokens, light/dark), styles/sections.css |
-| Top bar: back button, session switcher + menu | src/components/topbar/TopBar.tsx | styles/topbar.css |
-| 5-hour limit bar, weekly ring | src/components/topbar/Limits.tsx | styles/topbar.css |
-| Show/hide sections menu | src/components/topbar/SettingsMenu.tsx | styles/settings.css |
-| Stat boxes | src/components/stats/Stats.tsx | styles/stats.css |
-| Cost card (HTML shown in the tooltip) | src/components/stats/costCard.ts | styles/stats.css |
-| Timeframe picker (All sessions) | src/components/stats/WinPicker.tsx | styles/stats.css |
-| Agents section, Earlier agents, Previous orchestrators | src/components/agents/Agents.tsx | styles/agents.css |
-| Row lists (live tree, background helper, earlier, chats) | src/components/agents/rowItems.tsx | styles/agents.css |
-| One row: frame, title + note, count, progress ring, save button | src/components/agents/RowParts.tsx | styles/agents.css |
+| Page layout, skeleton/content crossfade | src/App.tsx | styles/base.css (tokens, light/dark, motion tokens), styles/sections.css |
+| Section header with its chevron, and the white panel under it | src/components/Section.tsx | styles/sections.css, styles/panel.css |
+| Header: back button, project icon, session switcher + menu, Tokens and Cost (timeframe menu) | src/components/header/Header.tsx, Totals.tsx | styles/header.css, styles/cost.css |
+| Usage graph: running cost total, timeframe menu, hover readout | src/components/header/UsageGraph.tsx | styles/usage-graph.css |
+| Bottom bar: Plan (usage rings + card), Settings | src/components/footer/Footer.tsx, header/Limits.tsx, header/usageCard.ts, header/SettingsMenu.tsx | styles/footer.css, styles/settings.css |
+| Project icons (header tile, session rows) | src/components/ProjectIcon.tsx | styles/project-icon.css |
+| Agents / Session orchestrators, Earlier agents, Previous orchestrators | src/components/agents/Agents.tsx | styles/agents.css, styles/map.css, styles/sbox.css |
+| Row lists (live map, background helper, earlier, chats) | src/components/agents/rowItems.tsx | styles/map.css, styles/sbox.css |
+| The map's lines and marks beside each row | src/components/agents/Gut.tsx | styles/map.css |
+| One row: frame, title, count, progress ring, save / Resolve | src/components/agents/RowParts.tsx | styles/agents.css |
+| Hover (lit rows, painted on the DOM) and the floating card's timing | src/components/agents/hover.ts | styles/map.css |
 | Row click/keyboard handling | src/components/agents/rowEvents.ts | |
-| Resolve (clears a stopped/failed/error marker, dashboard only) | RowParts.tsx `RowAction` → rowEvents.ts → `deck.resolve` → POST /api/resolve | styles/agents.css (`.act.res`) |
 | Scroll to an agent asked for from Tasks | src/components/agents/useReveal.ts | |
-| Opened agent: heading, current requests, result; "More details" fold (past requests, prompt, meta, View details, thumbs, lanes) | src/components/breakdown/Breakdown.tsx | styles/breakdown.css |
-| Its checklist (to-dos, done items, planned steps, helper jobs) | src/components/breakdown/Checklist.tsx | styles/breakdown.css |
-| Its lanes timeline | src/components/breakdown/Lanes.tsx | styles/breakdown.css |
-| Light Markdown for results | src/components/breakdown/MdLite.tsx | styles/breakdown.css |
-| Your prompts as balls: an avatar-style stack per row ("+n" past three), the bubble that becomes a ball, the traveller that rides the tree line to a helper's row, the row's flash | src/components/messages/MessageBalls.tsx (the `.balls` column is in RowParts.tsx) | styles/agents.css (`.balls`, `.ball`, `.mf*`) |
+| An agent's card (hover) and nested details (pinned) | src/components/card/AgentCard.tsx | styles/card.css |
+| In the card: requests and steps, activity lanes, Markdown results, routes | src/components/breakdown/AskList.tsx, Lanes.tsx, MdLite.tsx, Orchestration.tsx | styles/card.css, styles/orch.css |
+| Your prompts as balls on the rows, and the traveller along the line | src/components/messages/MessageBalls.tsx | styles/agents.css, styles/map.css |
 | Tasks (your recent requests and where they went) | src/components/Requests.tsx | styles/requests.css |
 | MCP servers | src/components/McpServers.tsx | styles/mcp.css |
-| Project memory | src/components/ProjectMemory.tsx | styles/memory.css |
+| Project memory, Rules learned | src/components/ProjectMemory.tsx | styles/memory.css |
 | Saved helpers (+ the .tog switch) | src/components/Helpers.tsx | styles/helpers.css |
-| Tooltip (data-tip / data-sub, cost card box) | src/components/Tooltip.tsx | styles/tooltip.css |
+| Tooltip (data-tip / data-sub, usage card box) | src/components/Tooltip.tsx | styles/tooltip.css |
 | Loading skeleton | src/components/Skeleton.tsx | styles/skeleton.css |
 | Shared pieces: logo, model name, two-tone title, markers, thumbs, "+N more" | src/components/common.tsx | |
-| Progress ring SVG | src/components/Ring.tsx | |
+| Progress ring SVG, rolling numbers | src/components/Ring.tsx, Roll.tsx | styles/roll.css |
 | Keeps the page up if drawing throws (retries on the next poll) | src/components/RetryOnPoll.tsx | |
-| Motion: Fold, Rows, Appear, Pop | src/components/motion.tsx | |
-| Narrow widths (820/600/480/420/380), reduced motion | | styles/responsive.css (imported last) |
+| Motion: Fold, Rows, Appear, Pop (board #84: tokens only) | src/components/motion.tsx | styles/base.css (motion tokens) |
+| Fonts (only the subsets used) | | styles/fonts.css |
+| Narrow widths, reduced motion | | styles/responsive.css (imported last) |
 
 Data and logic:
-- `src/data/store.ts`: all state. Polls /api/sessions + /api/session every 1.5s; fetches math, history, mcp-history, memory, titles, grades, done; every action (choose session, fold, open, save, vote, settings). Components read it with `useDeck()`.
+- `src/data/store.ts`: all state. Polls /api/sessions + /api/session (1.5s, or 5s while the live socket is up); side data (math, history, mcp-history, memory, titles, grades, done, usage-hours) after the session changed (at most every 10s) or every 60s, and a few seconds after asking the mod for titles/grades/done lists. Every action (choose session, fold, open, save, vote, settings).
+  - Re-rendering: your actions call `deck.render()` and redraw every subscriber. Polled data goes through `share()` (`src/lib/share.ts`), so unchanged parts keep their identity, and calls `deck.changed()` only when something changed. `useDeck()` re-renders on every change; `useDeckOn(() => [...])` only on your actions and when one of the watched values changed. The sections are `memo` components; rows reuse their element while their run is unchanged (`keep` in rowItems.tsx).
+  - Failed requests are logged once per kind in the console (`[deck] … failed`); the page keeps going.
 - `src/data/api.ts`: every server call. `src/data/storage.ts`: browser storage that never throws.
-- `src/lib/agents.ts`: rules about one agent (states, Queued, live note, steps, checklist, short titles, memory ids).
-- `src/lib/tree.ts`: the agent tree (`buildModel`), what Agents keeps on screen, and Earlier agents.
+- `src/lib/agents.ts`: rules about one agent (states, roles, live note, steps, current request, short titles, memory ids).
+- `src/lib/tree.ts`: the agent tree (`buildModel`, built once per snap through `deck.model()`), what Agents keeps on screen, and Earlier agents.
 - `src/lib/modAsks.ts`: asking the mod for short titles, grades and done lists (once per agent per page load).
 - `src/lib/segments.ts`: work stretches → lanes. `src/lib/models.ts`: model names/logos. `src/lib/servers.ts`: server names/colours/icons.
-- `src/lib/format.ts`: usd/tok/dur/time/escape. `src/lib/sessions.ts`: session names. `src/lib/ids.ts`: `localId` (a run's id inside its own session). `src/lib/theme.ts`: dark-mode query. `src/lib/types.ts`: what the server sends.
+- `src/lib/format.ts`: usd/num/tok/dur/time/escape. `src/lib/sessions.ts`: session names. `src/lib/ids.ts`: `localId` (a run's id inside its own session). `src/lib/theme.ts`: dark-mode query. `src/lib/size.ts`: row and map sizes (copied into CSS variables). `src/lib/types.ts`: what the server sends.
 
 Notes:
 - CSS is plain global CSS, imported in `main.tsx`; the order matters for the cascade.
-- Fonts: Geist and Geist Mono (OFL) come from `@fontsource-variable/*` and are inlined into the built page, so it needs no network.
-- Rows are keyed by agent id, so the 1.5s refresh never remounts them; row lists are flat arrays of `<Fold>`s because `<Rows>` animates only its direct children.
+- Fonts: Geist (latin, latin-ext) and Geist Mono (latin), OFL, from `@fontsource-variable/*` files via `styles/fonts.css`, inlined into the built page so it needs no network.
+- Rows are keyed by agent id, so a refresh never remounts them; row lists are flat arrays of `<Fold>`s because `<Rows>` animates only its direct children.
 - App icons for MCP servers come from `../live/app-icons/*.png`, and some icons from `../live/icons.json` (both are source files, not runtime data).
 
 ## Data from the mod

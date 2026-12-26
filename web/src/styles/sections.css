@@ -17,8 +17,7 @@
 .head .c-share { width: calc(var(--share-w) + 56px); margin-left: 16px; text-align: left; white-space: nowrap; }
 .c-tok { width: 80px; text-align: right; }
 .c-usd { width: 72px; text-align: right; }
-.c-dchev { width: 20px; flex-shrink: 0; }
 .dchev { width: 20px; height: 20px; display: grid; place-items: center; color: var(--fg3); }
-.dchev svg { transition: transform 0.15s var(--ease-fast); }
+.dchev svg { transition: transform var(--dur-2) var(--ease-out); }
 .row.sel .dchev svg { transform: rotate(180deg); }
 .row:hover .dchev, .row.sel .dchev { color: var(--fg); }

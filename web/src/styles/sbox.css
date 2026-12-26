@@ -1,34 +1,24 @@
-/* Session boxes (components/agents/rowItems.tsx; board #68), in the Vercel deployments manner: each session is its own
-   bordered box. Its first row, the session row, is the box header on one line, lightly shaded with a hairline under
-   it, on the same columns as the helper rows; hairlines run full width between the helper rows, and the map's lines
-   are painted over them. The box keeps the page's content edges; its rows keep their own inset. */
-.sbox { --head: color-mix(in srgb, var(--fg) 2.5%, var(--bg)); --r: 12px;
+/* Session blocks in the Agents panel (components/agents/rowItems.tsx; board #68, #72): one per session, its first row
+   the session row, on the same columns as the helper rows. The panel draws the frame and the hairline between
+   blocks (panel.css); this file keeps the blocks' inner columns, corners and the "Earlier agents" fold. */
+.sbox { --r: 12px;
   /* Even inner padding (#68): rows sit this much further in, so the first mark on the left and the cost on the right
      are --space-3 from the box edge, about the 13px from the box edge to the session row's centred content. */
-  --box-in: calc(var(--space-3) - var(--map-av));
-  margin: var(--space-4) var(--space-2) 0; border: 1px solid var(--line-strong); border-radius: var(--r); }
-.rows > .fold:first-child > .sbox { margin-top: var(--space-2); }
+  --box-in: calc(var(--space-3) - var(--map-av)); }
 .sbox .row.map { border-radius: 0; }
 .sbox > .fold:first-child > .row.map { border-radius: calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0; }
 .sbox > .fold:last-child > :is(.row.map, .pin-slot) { border-radius: 0 0 calc(var(--r) - 1px) calc(var(--r) - 1px); }
 .sbox > .fold:only-child > .row.map { border-radius: calc(var(--r) - 1px); }
-/* The only line inside the box: the hairline under the session row (#68), drawn inside it. No lines between helpers. */
-.sbox > .fold:not(:only-child) > .row.map.orch { box-shadow: inset 0 -1px 0 var(--line); }
 /* Even padding: everything in a row moves in by --box-in on both sides, the map's drawing with it. */
 .sbox .row { padding-inline: calc(var(--map-av) + var(--box-in)); }
 .sbox .row > .gut { left: var(--box-in); }
 .sbox .row:is(.map, .triage) > .balls { translate: var(--box-in) 0; }
 .sbox .trunk-on { left: calc(var(--map-trunk) + var(--box-in) - 0.75px); }
-/* The session row: shaded like a table header; its marks ringed in that same shade (#50). */
-.sbox .row.map.orch { background: var(--head); --cut: var(--head); }
-.sbox .row.map.orch:hover, .sbox .row.map.orch.sel { background: var(--hover-solid); --cut: var(--hover-solid); }
 /* The session's mark: its project icon on a small dark tile in the gutter, centred on the trunk; the block's line
    drops out of its bottom (Gut.tsx). Then its model and name with a helper row's gaps, so the session row sits one
    indent step left of its helpers (as before the boxes); ring and cost stay on the shared columns. */
 .logo.stile { width: var(--map-tile); height: var(--map-tile); margin: 0 calc((var(--map-av-size) - var(--map-tile)) / 2); border-radius: 6px; background: var(--tile); }
 .logo.stile .pjic { width: 12px; height: 12px; border-radius: 3px; }
-/* The "Cost" label sits over the boxed cost column. */
-.sec:has(#agents) .head .c-usd { margin-right: calc(var(--space-2) + 1px + var(--space-3) - var(--map-av)); }
 /* A session's own extra rows, inside its box below the helpers: the background helper (a helper row on the trunk),
    then the "Earlier agents" fold, its text on the name column, and its rows on the helpers' columns. A hairline
    above each. */

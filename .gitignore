@@ -22,3 +22,4 @@ node_modules/
 design/**/*.mp4
 design/live-map-mockup/video/
 design/live-map-mockup/build/
+live/transcript-index/

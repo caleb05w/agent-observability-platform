@@ -14,7 +14,7 @@ const RECENT_MS = 15 * MINUTE // replies kept in memory for the "last 10 min" pa
 const PACE_MS = 10 * MINUTE
 const READ_CHUNK_BYTES = 8 << 20
 const BACKGROUND_BUDGET_BYTES = 16 << 20 // per step, so a big file never blocks page requests for long
-const SAVE_EVERY_MS = 10 * SECOND
+const SAVE_GAP_MS = MINUTE // the store is ~1 MB: written at most this often, and only when its numbers changed
 const CATCH_UP_EVERY_MS = 2 * SECOND
 const CATCH_UP_MAX_AGE_MS = 2 * DAY
 const WINDOW_CACHE_MS = 3 * SECOND
@@ -32,7 +32,9 @@ const BUCKET_SIZE = 8
 let files = {}
 try { files = JSON.parse(readFileSync(storePath, 'utf8')).files ?? {} } catch {}
 const reading = new Map() // file -> { rest, seen, pos } for this run only
-let dirty = false
+let dirty = false // buckets changed since the last write
+let moved = false // only read offsets moved (written with the next change, or on exit)
+let savedAt = 0
 const recent = [] // [at, usd, id] of replies read in this run within RECENT_MS
 
 // A subagent transcript belongs to the session folder it sits in.
@@ -59,6 +61,7 @@ function listTranscripts(since) {
 }
 
 function addToBucket(f, hour, model, v, sign) {
+  dirty = true
   const models = (f.h[hour] ??= {})
   const b = (models[model] ??= new Array(BUCKET_SIZE).fill(0))
   for (let i = 0; i < BUCKET_SIZE; i++) b[i] += sign * v[i]
@@ -72,6 +75,7 @@ function readNew(path, budget = Infinity) {
   if (!f || st.size < f.p) {
     f = files[path] = { s: sessionOfFile(path), b: isSubagentFile(path) ? 1 : 0, p: 0, m: 0, a: 0, h: {} }
     reading.delete(path)
+    dirty = true
   }
   f.m = st.mtimeMs
   const r = reading.get(path) ?? reading.set(path, { rest: '', seen: new Set(), pos: f.p }).get(path)
@@ -91,7 +95,7 @@ function readNew(path, budget = Infinity) {
     }
   } finally { closeSync(fd) }
   f.p = r.pos - Buffer.byteLength(r.rest)
-  dirty = true
+  moved = true
   return r.pos >= st.size
 }
 
@@ -127,11 +131,16 @@ function prune() {
   while (recent.length && Date.now() - recent[0][0] > RECENT_MS) recent.shift()
 }
 
-function save() {
-  if (!dirty) return
-  dirty = false
+// Writes the store when its numbers changed, at most every SAVE_GAP_MS. A write holds the read offsets and the
+// buckets of the same moment, so a restart goes on from there whichever write it finds.
+function save(force = false) {
+  if (!(dirty || (force && moved)) || (!force && Date.now() - savedAt < SAVE_GAP_MS)) return
+  dirty = moved = false
+  savedAt = Date.now()
   try { writeFileSync(storePath + '.tmp', JSON.stringify({ v: 1, files })); renameSync(storePath + '.tmp', storePath) } catch {}
 }
+// On exit: writes what changed since the last write.
+export const flushUsage = () => save(true)
 
 let refreshing = false
 // False until the first full pass after the server starts; until then results are not cached for long.
@@ -142,12 +151,11 @@ export const isUsageReady = () => ready
 export async function refreshUsage() {
   if (refreshing) return
   refreshing = true
-  let savedAt = Date.now()
   try {
     for (const f of listTranscripts(Date.now() - KEEP_MS)) {
       while (!readNew(f, BACKGROUND_BUDGET_BYTES)) await yieldToEventLoop()
       await yieldToEventLoop()
-      if (Date.now() - savedAt > SAVE_EVERY_MS) { save(); savedAt = Date.now() }
+      save()
     }
     prune()
     save()

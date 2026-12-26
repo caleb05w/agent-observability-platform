@@ -1,13 +1,13 @@
 // The bottom bar's Settings: a gear (Central IconSettingsGear1, outlined; filled while the menu is open; board #79).
 // Show/hide sections, folder rows in All sessions, and the light/dark switch; a hairline between each kind. Remembered in localStorage.
 import { Fragment } from 'react'
-import { useDeck, PREF_GROUPS } from '../../data/store'
+import { useDeckOn, PREF_GROUPS } from '../../data/store'
 import { isDark, setTheme } from '../../lib/theme'
 import { Icon } from '../../icons/Icon'
 import { Pop } from '../motion'
 
 export function SettingsMenu() {
-  const deck = useDeck()
+  const deck = useDeckOn(() => [])
   const open = deck.settingsOpen
   const dark = isDark()
   return <>

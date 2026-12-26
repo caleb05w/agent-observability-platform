@@ -134,3 +134,18 @@ graph single vs all).
 
 Known gaps: hover card still 4px left of the pinned details (unchanged). The graph hides when Settings → "Cost &
 tokens" is off (my choice). `sbox.css` cleanup above.
+
+## Update from Opus page builder 4 (2026-12-26): #81, #82, performance and cleanup (live, not committed)
+
+- Checks: `cd web && npm run check` runs the typecheck, the build and the server tests in one go.
+- #81: orchestrator rows show `workingOn(r)` (lib/agents.ts) in grey after the name (`.orch-now`, map.css); nothing while idle.
+- #82: the usage graph is a running total with "Cost" + the shared timeframe menu (`WinMenu` in Totals.tsx, the same
+  deck.win as the header). `/api/usage-hours` counts the same hours and replies as the header's window, with tokens.
+  The single-session header (whole life, session records) still differs from the graph (spend log); not changed.
+- Re-rendering (README "Data and logic"): `deck.render()` = your actions, `deck.changed()` = new data only when it
+  differs (`lib/share.ts` keeps unchanged parts' identity). `useDeckOn(() => [...])` for components that watch only
+  some data; sections are `memo`; rows reuse their element while their run is unchanged (`keep` in rowItems.tsx).
+  Hover lights rows on the DOM (`paintLit` in hover.ts), so it re-renders nothing. Side data refetches after the
+  session changed (10s floor) or every 60s.
+- Scripts: `build/perf-v6.mjs` (render counts per commit, hover, API calls; `PAGE=<built html>` to measure another
+  build), `build/real-v6.mjs <prefix>` (both views top and bottom).

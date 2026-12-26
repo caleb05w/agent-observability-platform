@@ -1,9 +1,11 @@
 // Reading Claude Code's transcript files (~/.claude/projects/<project>/<session>.jsonl,
 // with subagents under <session>/subagents/agent-<id>.jsonl).
 import { closeSync, existsSync, fstatSync, openSync, readdirSync, readSync, statSync } from 'node:fs'
+import { open } from 'node:fs/promises'
 import { StringDecoder } from 'node:string_decoder'
 import { basename, join } from 'node:path'
 import { PROJECTS_DIR } from './paths.mjs'
+import { yieldToEventLoop } from './time.mjs'
 
 // Where a session's main transcript is. Found by scanning every project folder once, then remembered;
 // a session not found yet is looked for again after MISS_RETRY_MS (its transcript may appear later).
@@ -89,16 +91,91 @@ export function forEachLine(path, onLine, from = 0) {
   return state.end ?? from
 }
 
+// forEachLine in chunks, letting other work (page requests) run between them: a big transcript takes seconds to read.
+const ASYNC_CHUNK_BYTES = 1 << 20
+export async function forEachLineAsync(path, onLine, from = 0) {
+  const fh = await open(path, 'r')
+  let pos = from, rest = ''
+  try {
+    const { size } = await fh.stat()
+    const buf = Buffer.alloc(Math.max(0, Math.min(ASYNC_CHUNK_BYTES, size - from)))
+    const decoder = new StringDecoder('utf8')
+    while (pos < size) {
+      const { bytesRead: n } = await fh.read(buf, 0, Math.min(buf.length, size - pos), pos)
+      if (n <= 0) break
+      pos += n
+      const lines = (rest + decoder.write(buf.subarray(0, n))).split('\n')
+      rest = lines.pop()
+      for (const line of lines) onLine(line)
+      await yieldToEventLoop()
+    }
+  } finally { await fh.close() }
+  if (rest) {
+    try { JSON.parse(rest) } catch { return pos - Buffer.byteLength(rest) }
+    onLine(rest)
+  }
+  return pos
+}
+
+// What one kind of reader has made of each file so far, kept up to date by reading only the bytes added since.
+// `fresh()`: empty data; `fold(data, line)`: adds a line to it. A file that shrank was rewritten: it starts over.
+// read(path) catches up at once; readAsync(path) in chunks (use it before a request reads a file that may be big).
+// While an async read of a file is under way, read() returns what it has so far without reading (so no line is
+// folded twice) and `entry(path).busy` is set. Options: restore(path) gives a saved { offset, size, data } for a
+// file not read yet in this run; saved(path, entry) is told after each read that moved on.
+export function incrementalReader(fresh, fold, { restore = () => null, saved = () => {} } = {}) {
+  const entries = new Map() // path -> { offset, size, data, busy }
+  const entry = path => {
+    let e = entries.get(path)
+    if (!e) entries.set(path, e = { offset: 0, size: -1, data: fresh(), busy: null, ...restore(path) })
+    return e
+  }
+  // The file's size, after starting over when it shrank; null when there is nothing new to read.
+  const due = (path, e) => {
+    const size = statSync(path).size
+    if (size === e.size) return null
+    if (size < e.offset) Object.assign(e, { offset: 0, data: fresh() })
+    return size
+  }
+  return {
+    entry,
+    read(path) {
+      const e = entry(path)
+      if (e.busy) return e.data
+      const size = due(path, e)
+      if (size === null) return e.data
+      const data = e.data
+      e.offset = forEachLine(path, line => fold(data, line), e.offset)
+      e.size = size
+      saved(path, e)
+      return e.data
+    },
+    async readAsync(path) {
+      const e = entry(path)
+      if (!e.busy) {
+        const size = due(path, e)
+        if (size === null) return e.data
+        const data = e.data
+        e.busy = forEachLineAsync(path, line => fold(data, line), e.offset)
+          .then(offset => { if (e.data === data) { e.offset = offset; e.size = size; saved(path, e) } })
+          .finally(() => { e.busy = null })
+      }
+      await e.busy
+      return e.data
+    },
+    forget: path => entries.delete(path),
+  }
+}
+
+// Brings `reader` up to date for each file, one file at a time, without blocking requests for long.
+export async function readAllAsync(reader, files) {
+  for (const f of files) { try { await reader.readAsync(f) } catch {} }
+}
+
 // Every billed reply in a transcript: message id -> { model, u: usage, at }.
 // A reply can span several lines; the last one wins. Only the bytes added since the last read are read.
-const repliesCache = new Map() // path -> { offset, byMsg }
-export function readReplies(path) {
-  const size = statSync(path).size
-  let hit = repliesCache.get(path)
-  if (!hit || size < hit.offset) repliesCache.set(path, hit = { offset: 0, byMsg: new Map() })
-  if (size > hit.offset) hit.offset = forEachLine(path, line => addReply(hit.byMsg, line), hit.offset)
-  return hit.byMsg
-}
+export const replies = incrementalReader(() => new Map(), (byMsg, line) => addReply(byMsg, line))
+export const readReplies = path => replies.read(path)
 
 // Adds a line's billed reply (if it is one) to `byMsg`.
 export function addReply(byMsg, line) {

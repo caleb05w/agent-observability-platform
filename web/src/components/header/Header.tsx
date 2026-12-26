@@ -3,7 +3,7 @@
 // menu) over one line of facts (Tokens, Cost). Plan and Settings sit in
 // the bottom bar (Footer); the click-outside and Escape handlers here close its Settings menu too.
 import { useEffect, useRef } from 'react'
-import { useDeck } from '../../data/store'
+import { deck as d_, useDeckOn } from '../../data/store'
 import { Icon } from '../../icons/Icon'
 import { sessionName } from '../../lib/sessions'
 import type { Session } from '../../lib/types'
@@ -28,7 +28,7 @@ function Tile({ id, name }: { id?: string; name: string }) {
 }
 
 export function Header() {
-  const deck = useDeck()
+  const deck = useDeckOn(() => [d_.snap, d_.sessions])
   const { snap, sessions } = deck
   const sw = useRef<HTMLButtonElement>(null)
   const curSess = snap ? sessions.find(x => x.id === snap.sessionId) : undefined

@@ -7,16 +7,6 @@
 /* Tree: the line runs down from the parent's logo; each level steps in by one logo width. */
 .g { width: 22px; align-self: stretch; position: relative; }
 .g::before { content: ''; position: absolute; left: 8.5px; top: 0; bottom: 0; width: 1px; background: var(--line-strong); }
-/* A parent's logo turns into the fold chevron on hover. */
-.lg { position: relative; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 4px; flex: none; }
-.lg .logo, .lg .cv { grid-area: 1 / 1; transition: opacity 0.15s var(--ease-fast), transform 0.15s var(--ease-fast); }
-.lg .cv { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; color: var(--fg); opacity: 0; transform: scale(0.8); box-shadow: inset 0 0 0 1px var(--line-strong); background: var(--bg); }
-.row:hover .lg .logo, .lg:focus-visible .logo { opacity: 0; transform: scale(0.8); }
-.row:hover .lg .cv, .lg:focus-visible .cv { opacity: 1; transform: none; }
-.lg::before { content: ''; position: absolute; inset: -5px; }
-.lg:hover .cv { background: linear-gradient(var(--hover), var(--hover)), var(--bg); }
-.lg .cv svg { width: 14px; height: 14px; transition: transform 0.15s var(--ease-fast); }
-.row.open .lg .cv svg { transform: rotate(90deg); }
 .logo { width: 18px; height: 18px; flex: none; display: grid; place-items: center; border-radius: 4px; color: #fff; background: var(--c); }
 .logo svg { width: 12px; height: 12px; }
 .logo.light { color: #0d0d0d; background: #fff; box-shadow: inset 0 0 0 1px var(--line-strong); }
@@ -70,7 +60,7 @@
 .hist-h:hover { color: var(--fg); background: var(--hover); }
 .hist-h em { font-style: normal; color: var(--fg2); }
 .hist-h .cv { width: 18px; height: 16px; display: grid; place-items: center; }
-.hist-h .cv svg { width: 14px; height: 14px; transition: transform 0.15s var(--ease-fast); }
+.hist-h .cv svg { width: 14px; height: 14px; transition: transform var(--dur-2) var(--ease-out); }
 .hist-h[aria-expanded="true"] .cv svg { transform: rotate(90deg); }
 /* Finished rows (Earlier agents, Previous orchestrators) step back in grey text; avatars and role badges stay full strength. */
 .row.past .name { font-weight: 400; color: var(--fg2); }
@@ -87,12 +77,12 @@
 .rx .pr { width: 13px; height: 13px; flex: none; transform: rotate(-90deg); }
 .rx .pr circle { fill: none; stroke-width: 2.5; }
 .rx .pr .bg { stroke: var(--line-strong); }
-.rx .pr .fg { stroke: var(--working); stroke-linecap: round; transition: stroke-dasharray 0.3s var(--ease-fast); }
+.rx .pr .fg { stroke: var(--working); stroke-linecap: round; transition: stroke-dasharray var(--dur-3) var(--ease-out); }
 .rx.finished .pr .fg { stroke: var(--task-ok); }
 .rx.attn .pr .bg { stroke: var(--alert); opacity: 0.35; }
 .rx.attn .pr .fg { stroke: var(--alert); }
 .rx.queued .pr .bg { stroke: var(--fg3); stroke-dasharray: 2.5 2.5; }
-.rx.spin .pr { animation: ring-spin 1.6s linear infinite; }
+.rx.spin .pr { animation: ring-spin var(--dur-loop) linear infinite; }
 @keyframes ring-spin { from { transform: rotate(-90deg); } to { transform: rotate(270deg); } }
 .rx .xy { font-size: 12px; font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .rx.spin .pr { animation: none; } .rx .pr .fg { transition: none; }  }

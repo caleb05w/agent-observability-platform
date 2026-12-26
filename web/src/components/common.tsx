@@ -2,7 +2,7 @@
 import { Icon, AppIcon } from '../icons/Icon'
 import { modelInfo } from '../lib/models'
 import { ATTN, ctxPct, shortOf, plainName, roleOf } from '../lib/agents'
-import { useDeck } from '../data/store'
+import { deck as d_, useDeckOn } from '../data/store'
 import type { Run } from '../lib/types'
 import { ProjectIcon } from './ProjectIcon'
 
@@ -55,7 +55,7 @@ const WHY: Record<string, string> = {
 // The memory marker shows from this share of the context window.
 const CONTEXT_WARN_PCT = 80
 export function Marks({ r }: { r: Run }) {
-  const deck = useDeck()
+  const deck = useDeckOn(() => [d_.grades])
   const g = r.now === 'done' ? deck.grades?.[r.id] : null
   const pct = ctxPct(r)
   return <>
@@ -67,7 +67,7 @@ export function Marks({ r }: { r: Run }) {
 
 // Thumbs up/down on an agent (one vote each; clicking the same thumb again removes it).
 export function Thumbs({ a, sessionId }: { a: { id: string; label: string; model?: string; kind: string }; sessionId: string }) {
-  const deck = useDeck()
+  const deck = useDeckOn(() => [d_.memory])
   const cur = (deck.memory?.agents ?? []).find(x => x.id === a.id)?.thumb ?? 0
   const vote = (score: number) => (e: React.MouseEvent) => {
     e.stopPropagation()

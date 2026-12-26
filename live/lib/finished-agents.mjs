@@ -1,12 +1,12 @@
 // Every agent that finished in a timeframe, from every session (open or closed): subagents rebuilt from
 // transcripts, and T3 helpers from the session that delegated them. Ids match the All view's live rows
 // ("<session>:<run>"), so the page can de-duplicate.
-import { sessionHistory } from './history.mjs'
+import { readHistoryAsync, sessionHistory } from './history.mjs'
 import { orcaRunsBySession } from './orca-workers.mjs'
 import { listSessions, listSessionsWeek, readSessionFile } from './sessions.mjs'
 import { isResolved } from './resolved.mjs'
 import { DAY, SECOND, yieldToEventLoop } from './time.mjs'
-import { displayTitle } from './titles.mjs'
+import { displayTitle, readTitleAsync } from './titles.mjs'
 import { isUsageReady, usageWindow } from './usage-store.mjs'
 
 const WARM_DAYS_MS = 30 * DAY
@@ -16,15 +16,16 @@ const CACHE_MS_LONG = 20 * SECOND
 const CACHE_MS_WARMING = 1 * SECOND
 
 // Long timeframes would read every session's subagents at once. Instead they are read one session at a time in
-// the background after start-up; until that finishes, long timeframes list only the sessions read so far (and
-// the last day's), so one request never blocks the page for seconds.
+// the background after start-up, a chunk at a time; until that finishes, long timeframes list only the sessions
+// read so far (and the last day's), so one request never blocks the page for seconds. What was read is kept on
+// disk (transcript-index), so after a restart this reads only what changed.
 let warming = false, warmDone = false
 const warmed = new Set()
 export async function warmLongTimeframes() {
   if (warming) return
   warming = true
   for (const sid of usageWindow(WARM_DAYS_MS).sessions) {
-    try { displayTitle(sid); sessionHistory(sid) } catch {}
+    try { await readTitleAsync(sid); await readHistoryAsync(sid); displayTitle(sid); sessionHistory(sid) } catch {}
     warmed.add(sid)
     await yieldToEventLoop()
   }
@@ -55,7 +56,7 @@ export function finishedAgents(ms = DAY) {
     try { hist = sessionHistory(sid) } catch {}
     for (const h of hist) {
       if ((h.endedAt || h.startedAt) < from) continue
-      rows.push({ ...h, id: `${sid}:${h.id}`, sessionOf: sid, where: where(sid) })
+      rows.push(subagentRow(h, sid, where(sid)))
     }
   }
   for (const parent of all) {
@@ -74,9 +75,23 @@ export function finishedAgents(ms = DAY) {
     }
   }
   rows.sort((a, b) => (b.endedAt || b.startedAt) - (a.endedAt || a.startedAt))
-  cache.set(ms, { at: Date.now(), rows, orca })
-  return rows
+  // Nothing changed: the same array as before, so its JSON (megabytes for 30 days) isn't built again.
+  const same = hit && sameRows(hit.rows, rows)
+  cache.set(ms, { at: Date.now(), rows: same ? hit.rows : rows, orca })
+  return same ? hit.rows : rows
 }
+
+// A subagent's row in the list: the same object while its history row and session name are the same.
+const listed = new WeakMap() // history row -> { sid, where, row }
+function subagentRow(h, sid, where) {
+  const hit = listed.get(h)
+  if (hit && hit.sid === sid && hit.where === where) return hit.row
+  const row = { ...h, id: `${sid}:${h.id}`, sessionOf: sid, where }
+  listed.set(h, { sid, where, row })
+  return row
+}
+// Rows are rebuilt from session files every time (helpers, Orca workers): those are compared by their JSON.
+const sameRows = (a, b) => a.length === b.length && a.every((x, i) => x === b[i] || JSON.stringify(x) === JSON.stringify(b[i]))
 
 // A T3 helper run `r` of `parent`, merged with its own session's main run when that session is known.
 // (Exported for tests.)

@@ -56,3 +56,11 @@ test('spend per hour: the same hours as the window, oldest first, the hour now l
   assert.equal(usageHours(24 * HOUR, new Set(['b'])).usd[21], 2)
   assert.equal(usageHours(24 * HOUR, new Set(['b'])).usd[23], 0)
 })
+
+test('the store is written only when its numbers changed', async () => {
+  const { statSync } = await import('node:fs')
+  const { flushUsage } = await import('../lib/usage-store.mjs')
+  const before = statSync(join(dir, 'usage-hours.json')).mtimeMs
+  flushUsage()
+  assert.equal(statSync(join(dir, 'usage-hours.json')).mtimeMs, before)
+})

@@ -5,12 +5,11 @@ import { deck } from '../../data/store'
 import { Logo, ModelName, Name, Marks } from '../common'
 import { AgentCard, type CardProps } from '../card/AgentCard'
 import { useLayoutEffect, useRef } from 'react'
-import { EASE, Fold, Rows } from '../motion'
+import { Fold, Rows } from '../motion'
 import { ProjectIcon } from '../ProjectIcon'
 import { Count, Prog, RowAction, RowShell, SPIN_FRAC, StepRing, TitleNote } from './RowParts'
 import { Gut, TrunkOn } from './Gut'
 import { AV, STEP } from '../../lib/size'
-import { hover } from './hover'
 import { Ring } from '../Ring'
 import { usd, tok, clock } from '../../lib/format'
 import { isMainRow, isQueued, lastActivity, roleOf, workingOn } from '../../lib/agents'
@@ -21,11 +20,25 @@ const detailKey = (key: string) => key + '\u0000detail'
 const plainLead = (r: Run) => <div className="lead"><Logo r={r} role /></div>
 const costOf = (r: Run) => r.costKnown === false ? '—' : usd(r.usd ?? 0)
 
+// A row's element, reused while everything it is drawn from is the same (by reference: polled runs keep their
+// identity while unchanged, lib/share.ts). React skips an element it already has, so a poll that changed one agent
+// re-renders that agent's row only. Your actions (deck.ui) redraw every row.
+const rowCache = new Map<string, { deps: unknown[]; el: JSX.Element }>()
+const ROW_CACHE_MAX = 600
+function keep(key: string, deps: unknown[], make: () => JSX.Element): JSX.Element {
+  const hit = rowCache.get(key)
+  if (hit && hit.deps.length === deps.length && hit.deps.every((d, i) => Object.is(d, deps[i]))) return hit.el
+  if (rowCache.size > ROW_CACHE_MAX) rowCache.clear()
+  const el = make()
+  rowCache.set(key, { deps, el })
+  return el
+}
+
 // Every row's card, by row id, with the list it sits in (a hover card shows inside that list).
 export const cards = new Map<string, CardProps & { list: string }>()
 
 // A row's details, pinned under it in place: a nested section on the list's own surface, not a floating card (board
-// #71). It pushes the rows below down (#53). Its content starts on the row's name column (measured, so it follows the
+// #71). It unfolds from its row and pushes the rows below down (#53, #55: the <Fold> around it). Its content starts on the row's name column (measured, so it follows the
 // row at every width and depth) and ends on the row's cost column. In the map the block's line carries on past it.
 function Pinned({ p, inset, trunk }: { p: CardProps; inset: number; trunk: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -46,10 +59,6 @@ function Pinned({ p, inset, trunk }: { p: CardProps; inset: number; trunk: boole
     const ro = new ResizeObserver(place)
     ro.observe(row)
     return () => ro.disconnect()
-  }, [])
-  // The section opens from its row, once, when it is pinned (#55).
-  useLayoutEffect(() => {
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) ref.current?.querySelector(':scope > .card')?.animate([{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: `cubic-bezier(${EASE.join(',')})` })
   }, [])
   return <div ref={ref} className="pin-slot" style={{ paddingLeft: inset }}>{trunk && <TrunkOn />}<AgentCard {...p} nested /></div>
 }
@@ -82,13 +91,8 @@ export function liveRowItems({ m, v, isAll, now, mainUsd, earlierFor, triage, ea
     if (open) for (const k of kidsShown) walk(k, depth + 1, blk)
   }
   for (const r of m.roots) if (!v.gone.has(r.id)) walk(r, 0, r.id)
-  // The lit block: the pinned row's, else the hovered row's. Its line stays strong while the rest steps back.
-  const hv = hover.get()
-  const selBlk = seq.find(x => deck.detailOpen(x.r.id))?.blk
-  const litBlk = selBlk ?? hv.blk
-  // An orchestrator lit (hovered, or pinned) lights its whole tree: every helper row in its block (board #56).
-  const litId = seq.find(x => deck.detailOpen(x.r.id))?.r.id ?? hv.id
-  const wholeTree = !!litBlk && litId === litBlk
+  // Which rows light up (.hov, .blk-on: the pinned or hovered row's block, #56) is painted on the DOM by paintLit
+  // (hover.ts), so a hover never re-renders the list.
   // The box the extra rows join: the main conversation's, else the first.
   const tailBlk = seq.find(x => x.depth === 0 && isMainRow(x.r))?.blk ?? seq[0]?.blk
   const boxes = new Map<string, JSX.Element[]>()
@@ -105,11 +109,12 @@ export function liveRowItems({ m, v, isAll, now, mainUsd, earlierFor, triage, ea
     const lineOn = !!triage || (!!earlier && !!earlierOpen)
     const blockGoesOn = seq[i + 1]?.blk === blk || (lineOn && blk === tailBlk)
     const cls = 'row map' + (working ? ' working' : ' done') + (isQueued(r) ? ' queued' : '') + (sub ? ' sub' : ' orch') +
-      (kids ? ' parent open' : '') + (sel ? ' sel' : '') + (sel || (!selBlk && hv.id === r.id) || (wholeTree && blk === litBlk) ? ' hov' : '') + (blk === litBlk ? ' blk-on' : '')
+      (kids ? ' parent open' : '') + (sel ? ' sel' : '')
     const p: CardProps = { r, end, after: isAll && isMainRow(r) ? earlierFor(String(r.sessionOf)) : undefined }
     cards.set(r.id, { ...p, list: 'agents' })
     const color = roleOf(r)?.c ?? (working ? 'var(--working)' : 'var(--fg3)') // no role: orange while working (#62)
-    items.push(<Fold key={r.id} slide><RowShell id={r.id} className={cls} sel={sel} blk={blk} inset={MAP_INSET} mark={sub ? color : undefined}
+    items.push(keep('live:' + r.id, [r, depth, blk, kids, sel, cnt, blockGoesOn, r.id === 'main' ? mainUsd : 0, r.type === 'project' ? m : null, deck.snap?.sessionId, deck.ui, deck.titles],
+      () => <Fold key={r.id} slide><RowShell id={r.id} className={cls} sel={sel} blk={blk} inset={MAP_INSET} mark={sub ? color : undefined}
       gut={<Gut depth={depth} down={kids > 0} last={!blockGoesOn} working={working} color={color} />}
       // The session row's tile sits in the gutter on the trunk: the root the block's line drops out of (#68).
       lead={<div className="lead">{Array.from({ length: depth }, (_, k) => <span key={k} className="g" />)}{sub
@@ -120,7 +125,7 @@ export function liveRowItems({ m, v, isAll, now, mainUsd, earlierFor, triage, ea
         {!isMainRow(r) && r.type !== 'project' && !working ? <RowAction r={r} /> : null}
       </>}
       tokens={r.type === 'delegated' && !r.tokens ? '—' : tok(r.tokens ?? 0)}
-      cost={r.id === 'main' ? usd(mainUsd) : costOf(r)} /></Fold>)
+      cost={r.id === 'main' ? usd(mainUsd) : costOf(r)} /></Fold>))
     if (sel) items.push(<Fold key={detailKey(r.id)}><Pinned p={p} inset={MAP_INSET} trunk={blockGoesOn} /></Fold>)
   })
   if (tailBlk) {
@@ -130,8 +135,7 @@ export function liveRowItems({ m, v, isAll, now, mainUsd, earlierFor, triage, ea
       const named: Run = { ...r, label: 'Background helper', short: 'Background helper' }
       const p: CardProps = { r: named, end: working ? now : lastActivity(r) }
       cards.set(r.id, { ...p, list: 'agents' })
-      const cls = 'row map sub triage' + (working ? ' working' : ' done') + (sel ? ' sel' : '') +
-        (sel || (!selBlk && hv.id === r.id) || (wholeTree && tailBlk === litBlk) ? ' hov' : '') + (tailBlk === litBlk ? ' blk-on' : '')
+      const cls = 'row map sub triage' + (working ? ' working' : ' done') + (sel ? ' sel' : '')
       tail.push(<Fold key={r.id} slide><RowShell id={r.id} className={cls} sel={sel} blk={tailBlk} inset={MAP_INSET} mark={working ? 'var(--working)' : undefined}
         gut={<Gut depth={1} down={false} last={!(earlier && earlierOpen)} working={working} color={working ? 'var(--working)' : 'var(--fg3)'} />}
         lead={<div className="lead"><span className="g" /><Logo r={r} role /></div>}
@@ -169,11 +173,12 @@ export function earlierRowItems(list: Run[], listName = 'hist', inset = 0): JSX.
     const sel = deck.detailOpen(h.id)
     const p: CardProps = { r: h, end: h.endedAt ?? h.startedAt! }
     cards.set(h.id, { ...p, list: listName })
-    out.push(<Fold key={h.id} slide><RowShell id={h.id} className={'row done past' + (sel ? ' sel' : '')} sel={sel} inset={inset || undefined}
+    out.push(keep(listName + ':' + h.id, [h0, i === list.length - 1, sel, inset, deck.ui, deck.titles],
+      () => <Fold key={h.id} slide><RowShell id={h.id} className={'row done past' + (sel ? ' sel' : '')} sel={sel} inset={inset || undefined}
       gut={inset ? <Gut depth={1} down={false} last={i === list.length - 1} working={false} color="var(--fg3)" dead /> : undefined}
       lead={inset ? <div className="lead"><span className="g" /><Logo r={h} role /></div> : plainLead(h)}
       mid={<><ModelName model={h.model} col /><Name r={h} /><Prog r={h} /><Marks r={h} /><span className="kids">{clock(h.startedAt!)}</span></>}
-      tokens={h.tokens ? tok(h.tokens) : '—'} cost={costOf(h)} /></Fold>)
+      tokens={h.tokens ? tok(h.tokens) : '—'} cost={costOf(h)} /></Fold>))
     if (sel) out.push(<Fold key={detailKey(h.id)}><Pinned p={p} inset={inset} trunk={false} /></Fold>)
   })
   return out
@@ -185,7 +190,7 @@ export function chatRowItems(chats: Chat[], earlierCount: (sessionId: string) =>
   const items: JSX.Element[] = []
   for (const c of chats) {
     const r = chatRun(c), sel = deck.detailOpen(r.id), n = earlierCount(c.id)
-    if (sel || hover.get().id === r.id) deck.ensureChildSnap(c.id)
+    if (sel) deck.ensureChildSnap(c.id) // hovered: Agents asks for it (listProps)
     const child = deck.childSnaps.get(c.id)
     const listed = deck.sessions.some(s => s.id === c.id)
     const full: Run = { ...(child?.runs?.find(x => x.id === 'main') ?? {}), ...r, now: 'done', tokens: c.tokens, usd: c.usd, session: listed ? c.id : undefined, lastAskAt: child?.lastAsk?.at }

@@ -33,7 +33,7 @@
   .mid .mdl:not(.col) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lg .cv svg, .lg .logo, .lg .cv, .srv .lg > *, .tog, .tog::after, .dchev svg, .hist-h .cv svg { transition: none; }
+  .tog, .tog::after, .dchev svg, .hist-h .cv svg, .sec-cv svg { transition: none; }
   /* Reduced motion: fades only, nothing moves. (Height and scale are switched off in components/motion.tsx.) */
   #body.intro > * { animation-name: fade-in; animation-delay: 0s; }
 }

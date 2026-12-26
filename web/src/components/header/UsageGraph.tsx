@@ -30,7 +30,6 @@ function niceTop(max: number) {
   const p = 10 ** Math.floor(Math.log10(max))
   return ([1, 1.5, 2, 2.5, 5, 10].find(k => k * p >= max) ?? 10) * p
 }
-const money = (v: number) => '$' + (v >= 10 || v === 0 ? Math.round(v) : v.toFixed(v < 1 ? 2 : 1).replace(/\.0+$/, ''))
 const hourOf = (t: number) => new Date(t).toLocaleTimeString([], { hour: 'numeric' }).replace(/\s/g, '').toLowerCase()
 const dateOf = (t: number) => new Date(t).toLocaleDateString([], { month: 'short', day: 'numeric' })
 // An x label: the hour ("1pm") for a day or less, else the date ("Dec 19"). The readout adds the hour to a date.
@@ -87,7 +86,7 @@ function Chart({ d, usdAt, tokAt }: { d: Hours; usdAt: number[]; tokAt: number[]
         <stop offset="0" className="ug-stop0" /><stop offset="1" className="ug-stop1" />
       </linearGradient></defs>
       {[0, 0.5, 1].map(f => <line key={f} className="ug-grid" x1={LEFT} x2={w} y1={y(top * f)} y2={y(top * f)} />)}
-      {[0, top / 2, top].map(v => <text key={v} x={0} y={y(v) + 3}>{money(v)}</text>)}
+      {[0, top / 2, top].map(v => <text key={v} x={0} y={y(v) + 3}>{usd(v, true)}</text>)}
       {xs.map((i, k) => <text key={k} x={x(i)} y={H - 2} textAnchor={k === 0 ? 'start' : k === 2 ? 'end' : 'middle'}>{tick(timeAt(i), span)}</text>)}
       <path className="ug-area" d={area} fill={`url(#${grad})`} />
       <path className="ug-line" d={line} />

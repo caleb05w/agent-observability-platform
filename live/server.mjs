@@ -8,11 +8,11 @@ import { mkdirSync, readFileSync, statSync } from 'node:fs'
 import { activeSessionIds, allMcpHistory, allSessions, knownWin, usageFor, windowChats, windowMs } from './lib/all-view.mjs'
 import { costMath } from './lib/cost.mjs'
 import { finishedAgents, warmLongTimeframes } from './lib/finished-agents.mjs'
-import { sessionHistory, sessionMcp } from './lib/history.mjs'
-import { readJsonBody, send, sendJson, sendJsonOr, sendStore } from './lib/http.mjs'
+import { mcpCalls, readHistoryAsync, sessionHistory, sessionMcp } from './lib/history.mjs'
+import { readJsonBody, send, sendJson, sendJsonListOr, sendJsonOr, sendStore } from './lib/http.mjs'
 import { MAX_BODY_BYTES, refusal, upgradeRefusal } from './lib/guard.mjs'
-import { handleAction } from './lib/inbox.mjs'
-import { backfill, EMPTY_MEMORY, readMemory, recordVote } from './lib/memory.mjs'
+import { compactInbox, handleAction } from './lib/inbox.mjs'
+import { EMPTY_MEMORY, readMemory, recordVote } from './lib/memory.mjs'
 import { isId, PAGE_PATH, PORT, SESSIONS_DIR } from './lib/paths.mjs'
 import { setResolved, trimResolved } from './lib/resolved.mjs'
 import { sessionOrchestration } from './lib/orchestration.mjs'
@@ -20,23 +20,31 @@ import { sessionIcon } from './lib/project-icon.mjs'
 import { deleteOldSessionFiles, forgetSessionLists, hiddenVersion, isHidden, trimHidden, listSessions, rateLimits, rateLimitsAt, readSessionFile, setHidden, setRunHidden, isRunHidden } from './lib/sessions.mjs'
 import { codexLimits } from './lib/codex-limits.mjs'
 import { createStreamHandler } from './lib/stream.mjs'
+import { flushIndex, pruneIndex } from './lib/transcript-index.mjs'
+import { readAllAsync, replies, transcriptFiles } from './lib/transcripts.mjs'
 import { refuseUpgrade } from './lib/websocket.mjs'
-import { HOUR, SECOND } from './lib/time.mjs'
-import { refreshUsage, usageHours } from './lib/usage-store.mjs'
+import { HOUR, MINUTE, SECOND } from './lib/time.mjs'
+import { flushUsage, refreshUsage, usageHours } from './lib/usage-store.mjs'
 
 const USAGE_REFRESH_MS = 15 * SECOND // also picks up new transcripts
 const WARM_START_DELAY_MS = 1 * SECOND
 const RELOAD_POLL_MS = 2 * SECOND
 const RELOAD_POLL_HIDDEN_MS = 30 * SECOND
+const INBOX_COMPACT_MS = MINUTE
 
 mkdirSync(SESSIONS_DIR, { recursive: true }) // first run: the mod may not have written any yet
 function tidyUp() {
   deleteOldSessionFiles()
   trimHidden()
   trimResolved()
+  pruneIndex()
 }
 tidyUp()
 setInterval(tidyUp, HOUR)
+// The mod can't read an inbox over 4 MiB (see lib/inbox.mjs): keep it small.
+const compactInboxSafe = () => { try { compactInbox() } catch (error) { console.error('inbox compaction:', error.message) } }
+compactInboxSafe()
+setInterval(compactInboxSafe, INBOX_COMPACT_MS)
 setTimeout(warmLongTimeframes, WARM_START_DELAY_MS) // the usage store is already loaded from disk
 refreshUsage()
 setInterval(refreshUsage, USAGE_REFRESH_MS)
@@ -80,6 +88,22 @@ function visibleFinishedAgents(ms) {
   return list
 }
 
+// One session's earlier agents without its hidden ones. The same array while neither changes (see sessionHistory),
+// so its JSON is built once.
+const historyCache = new Map() // sessionId -> { rows, hidden, list }
+function visibleHistory(id) {
+  const rows = sessionHistory(id), hidden = hiddenVersion()
+  const hit = historyCache.get(id)
+  if (hit && hit.rows === rows && hit.hidden === hidden) return hit.list
+  const list = rows.filter(h => !isRunHidden(id, h))
+  historyCache.set(id, { rows, hidden, list })
+  return list
+}
+
+// Reads a session's transcripts' new bytes in chunks before a route reads them at once: opening a big session
+// (hundreds of MB) then doesn't stop the server answering everything else.
+const readSessionAsync = (id, reader) => readAllAsync(reader, transcriptFiles(id))
+
 // Read-only routes (any method). `id=all` means the All sessions view.
 const codexLimitsSafe = () => { try { return codexLimits() } catch { return null } }
 
@@ -97,7 +121,7 @@ const routes = {
     sendJsonOr(res, 'null', () => readSessionFile(id))
   },
 
-  '/api/math': (res, url) => {
+  '/api/math': async (res, url) => {
     const id = param(url, 'id') ?? ''
     if (id === 'all') {
       const win = knownWin(param(url, 'win'))
@@ -105,6 +129,7 @@ const routes = {
       return sendJson(res, { win, usd: d.usd, models: d.models, pace: d.pace, cache: null })
     }
     if (!isId(id)) return send(res, 200, 'application/json', 'null')
+    await readSessionAsync(id, replies)
     sendJsonOr(res, 'null', () => costMath(id))
   },
 
@@ -123,20 +148,25 @@ const routes = {
   },
 
   // Earlier agents: one session's subagents, or every finished agent in a timeframe.
-  '/api/history': (res, url) => {
+  '/api/history': async (res, url) => {
     const id = param(url, 'id') ?? ''
-    if (id === 'all') return sendJsonOr(res, '[]', () => visibleFinishedAgents(windowMs(knownWin(param(url, 'win')))))
+    if (id === 'all') return sendJsonListOr(res, '[]', () => visibleFinishedAgents(windowMs(knownWin(param(url, 'win')))))
     if (!isId(id)) return send(res, 200, 'application/json', '[]')
-    sendJsonOr(res, '[]', () => sessionHistory(id).filter(h => !isRunHidden(id, h)))
+    await readHistoryAsync(id)
+    sendJsonListOr(res, '[]', () => visibleHistory(id))
   },
 
   // The All view's "Previous orchestrators" for a timeframe.
   '/api/chats': (res, url) => sendJsonOr(res, '[]', () => windowChats(knownWin(param(url, 'win')))),
 
-  '/api/mcp-history': (res, url) => {
+  '/api/mcp-history': async (res, url) => {
     const id = param(url, 'id') ?? ''
-    if (id === 'all') return sendJson(res, allMcpHistory())
+    if (id === 'all') {
+      for (const s of listSessions()) if (s.isLive && !s.parentId && !s.hidden) await readSessionAsync(s.id, mcpCalls)
+      return sendJson(res, allMcpHistory())
+    }
     if (!isId(id)) return send(res, 200, 'application/json', '[]')
+    await readSessionAsync(id, mcpCalls)
     sendJsonOr(res, '[]', () => sessionMcp(id))
   },
 
@@ -165,9 +195,8 @@ const routes = {
     sendJson(res, project ? readMemory(project) : EMPTY_MEMORY)
   },
 
-  // Stores the mod writes: the server registry, short agent titles, what each finished agent did
-  // ("main:<session>" for a session's main run), and agent grades.
-  '/api/servers': (res) => sendStore(res, 'servers.json'),
+  // Stores the mod writes: short agent titles, what each finished agent did ("main:<session>" for a session's main
+  // run), and agent grades.
   '/api/titles': (res) => sendStore(res, 'titles.json'),
   '/api/done': (res) => sendStore(res, 'done.json'),
   '/api/grades': (res) => sendStore(res, 'grades.json'),
@@ -195,13 +224,6 @@ const postRoutes = {
     } catch {
       send(res, 400, 'text/plain', '')
     }
-  },
-
-  '/api/memory/backfill': (res, url) => {
-    const id = param(url, 'id') ?? ''
-    let queued = 0
-    try { if (isId(id)) queued = backfill(id) } catch {}
-    sendJson(res, { queued })
   },
 
   // Hide a session from the dashboard, or show it again with { unhide: true }. Never touches its files.
@@ -259,7 +281,7 @@ const server = createServer(async (req, res) => {
       }
       await post(res, url, body)
       forgetShared()
-    } else if (routes[url.pathname]) routes[url.pathname](res, url)
+    } else if (routes[url.pathname]) await routes[url.pathname](res, url)
     else sendPage(res)
   } catch (error) {
     console.error(error)
@@ -286,3 +308,13 @@ server.on('error', error => {
   process.exit(1)
 })
 server.listen(PORT, '127.0.0.1', () => console.log(`subagent-deck on http://localhost:${PORT}`))
+
+// launchd stops the server with SIGTERM: write what the stores read since their last write, so the next start
+// goes on from here.
+for (const signal of ['SIGTERM', 'SIGINT']) {
+  process.on(signal, () => {
+    flushUsage()
+    flushIndex({ all: true })
+    process.exit(0)
+  })
+}

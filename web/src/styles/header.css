@@ -10,7 +10,7 @@
 .hd-tile {
   width: 56px; height: 56px; flex: none; display: grid; place-items: center; border-radius: 14px;
   background: var(--bg); box-shadow: inset 0 0 0 1px var(--card-line); color: var(--fg2); font-size: 20px; line-height: 28px; font-weight: 500;
-  transition: background-color 0.2s var(--ease-fast);
+  transition: background-color var(--dur-2) var(--ease-out);
 }
 /* With no icon, the letter sits on a card tile with the panel border, so it shows on the grey page (#72). */
 .hd-tile.has { background: var(--tile); box-shadow: none; }
@@ -32,19 +32,10 @@
 .hd-f dt { flex: none; color: var(--fg3); }
 .hd-f dd { margin: 0; min-width: 0; display: flex; align-items: center; color: var(--fg); }
 .hd-f dd.num { font-size: 13px; font-weight: 500; }
-/* First load: the tile settles, then the name and the facts rise in after it, once. Filled backwards only: a finished
-   animation that still fills would keep each block in its own layer, and the menus would open under the facts. */
-.hd-tile { animation: hd-tile 0.4s var(--ease-fast) backwards; }
-.hd-sw, .hd-f { animation: rise 0.32s var(--ease-fast) backwards; animation-delay: calc(60ms + var(--i, 0) * 40ms); }
-.hd-f:nth-child(1) { --i: 1; } .hd-f:nth-child(2) { --i: 2; } .hd-f:nth-child(3) { --i: 3; } .hd-f:nth-child(4) { --i: 4; }
-@keyframes hd-tile { from { opacity: 0; transform: scale(0.9); } }
-@media (prefers-reduced-motion: reduce) {
-  .hd-tile { animation-name: fade-in; transition: none; }
-  .hd-sw, .hd-f { animation-name: fade-in; animation-delay: 0s; }
-}
+@media (prefers-reduced-motion: reduce) { .hd-tile { transition: none; } }
 .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .dot.live { background: var(--fg3); }
-.dot.working { background: var(--live); box-shadow: 0 0 0 3px color-mix(in srgb, var(--live) 25%, transparent); animation: pulse 2s ease-in-out infinite; }
+.dot.working { background: var(--live); box-shadow: 0 0 0 3px color-mix(in srgb, var(--live) 25%, transparent); animation: pulse var(--dur-loop) var(--ease-in-out) infinite; }
 .menu .st-l { color: var(--fg2); font-size: 12px; white-space: nowrap; }
 .dot.idle { box-shadow: inset 0 0 0 1.5px var(--fg3); }
 .menu {
@@ -64,7 +55,7 @@
 /* Hide button: sits over the week share (same spot, so the row never changes width). */
 .menu .mhide {
   position: absolute; top: 4px; right: 32px; width: 24px; height: 24px; padding: 0; justify-content: center;
-  border-radius: 4px; color: var(--fg2); opacity: 0; pointer-events: none; transition: opacity 120ms ease;
+  border-radius: 4px; color: var(--fg2); opacity: 0; pointer-events: none; transition: opacity var(--dur-1) var(--ease-out);
 }
 .menu .mhide:hover { background: var(--line); color: var(--fg); }
 .menu .mrow:hover .mhide, .menu .mrow:focus-within .mhide { opacity: 1; pointer-events: auto; }
@@ -78,6 +69,7 @@
 .lim-bar i { display: block; height: 100%; background: var(--fg2); border-radius: 2px; }
 .lim-bar i.hot { background: var(--warn); }
 @keyframes pulse { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .dot.working { animation: none; } .menu .mhide { transition: none; } }
 /* Back to the parent session (inside a helper's own session). */
 .back { display: flex; align-items: center; gap: 4px; height: 32px; padding: 0 8px 0 4px; border-radius: 6px; color: var(--fg2); white-space: nowrap; flex: none; min-width: 0; max-width: 60%; margin: 0 0 0 calc(-1 * var(--space-1)); }
 .back span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }

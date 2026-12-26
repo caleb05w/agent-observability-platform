@@ -1,10 +1,9 @@
 // Header facts: Tokens and Cost for the chosen window. The cost carries its timeframe in grey (All sessions); hover
 // shows the last 10 minutes; click (All sessions) opens the timeframe menu (Active, 24h, 7d, 30d), the page's menu part.
 import { useRef } from 'react'
-import { useDeck } from '../../data/store'
+import { deck as d_, useDeckOn } from '../../data/store'
 import { Icon } from '../../icons/Icon'
 import { MINUTE, tok, usd } from '../../lib/format'
-import { buildModel } from '../../lib/tree'
 import { WINS, type Win } from '../../lib/types'
 import { Pop } from '../motion'
 import { Roll } from '../Roll'
@@ -15,12 +14,12 @@ const MIN_PACE_USD = 0.01
 const CACHE_WARN_MS = 10 * MINUTE
 
 export function Totals() {
-  const deck = useDeck()
+  const deck = useDeckOn(() => [d_.snap, d_.math, d_.sessionsFor(d_.snap), d_.childV])
   const btn = useRef<HTMLButtonElement>(null)
   const snap = deck.snap
   if (!snap || !deck.prefs.stats) return null
   const day = snap.sessionId === 'all' ? snap.day : undefined
-  const m = day ? null : buildModel(snap)
+  const m = day ? null : deck.model(snap)
   const total = day ? day.usd : snap.totalUsd ?? 0
   const tokens = day ? day.tokens : m!.runs.reduce((a, r) => a + (r.tokens ?? 0), m!.removed.tokens)
   const mm = deck.math?.id === snap.sessionId ? deck.math : null

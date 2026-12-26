@@ -12,3 +12,5 @@ One owner per lane. Every helper reads RULES-BOARD.md first and before each batc
 | Audit: server performance | read-only audit of live/ (file reads, parsing, caches, polling, ws, big files) | any edits | RULES-BOARD | Opus audit helper (2026-12-25) | idle: done (scratchpad/audit) |
 | Audit: data plumbing | read-only audit of hooks → live → web data flow (desync, races, stale state) | any edits | RULES-BOARD + 2026-11-24 audit | Opus audit helper (2026-12-25) | idle: done (scratchpad/audit) |
 | Audit: code hygiene | read-only audit of dead code, duplication, leftovers after the rework, CSS/token drift | any edits | RULES-BOARD | Opus audit helper (2026-12-25) | idle: done (scratchpad/audit) |
+| Motion | web/ animation and transitions (CSS keyframes, transitions, motion JS) | layout, data | RULES-BOARD (#55 motion) | Fable motion helper (2026-12-26) | done: overhaul #84 (repaints 184→4/s) |
+| Server performance | live/ speed fixes (file reads, caches, polling, inbox growth) | web/, hooks/ | RULES-BOARD + 2026-12-25 server audit | Opus server-perf helper (2026-12-26) | done: 7 fixes, restart 20s→1.8s, inbox 66MB→≤2MB |

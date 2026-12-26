@@ -2,12 +2,10 @@
 // moves it up, frustration down) and the lessons collected. Thumbs from the page are written here directly.
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { appendInbox } from './inbox.mjs'
 import { MEMORY_DIR } from './paths.mjs'
-import { pastPrompts } from './prompts.mjs'
-import { listSessions, openSessions } from './sessions.mjs'
+import { listSessions } from './sessions.mjs'
 
-const BACKFILLED_FILE = 'backfilled.json' // { [sessionId]: time of the last message queued for rating }
+const BACKFILLED_FILE = 'backfilled.json' // written by an older version; not a project's memory
 const MAX_EVENTS = 200
 
 // Same file name rule as the mod.
@@ -80,24 +78,4 @@ export function recordVote(v) {
   }
   writeFileSync(path, JSON.stringify(mem, null, 1) + '\n')
   return changed ? score : 0
-}
-
-// Queues a session's past messages for the newest open session's mod to rate (each message once).
-// Returns how many were queued.
-export function backfill(id) {
-  const all = listSessions()
-  const [target] = openSessions(all)
-  const me = all.find(s => s.id === id)
-  if (!target || !me) return 0
-  const donePath = join(MEMORY_DIR, BACKFILLED_FILE)
-  let done = {}
-  try { done = JSON.parse(readFileSync(donePath, 'utf8')) } catch {}
-  const since = done[id] ?? 0
-  const items = pastPrompts(id, all.filter(s => s.parentId === id)).filter(p => p.at > since)
-  for (const p of items) appendInbox({ sessionId: target.id, kind: 'rate', item: { ...p, sessionId: id, project: me.project } })
-  if (items.length) {
-    done[id] = items[items.length - 1].at
-    try { mkdirSync(MEMORY_DIR, { recursive: true }); writeFileSync(donePath, JSON.stringify(done, null, 1)) } catch {}
-  }
-  return items.length
 }

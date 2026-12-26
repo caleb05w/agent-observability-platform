@@ -6,7 +6,8 @@
     "icons": "node scripts/gen-icons.mjs",
     "dev": "vite",
     "build": "vite build",
-    "typecheck": "tsc --noEmit -p ."
+    "typecheck": "tsc --noEmit -p .",
+    "check": "tsc --noEmit -p . && vite build && node --test ../live/test/*.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",

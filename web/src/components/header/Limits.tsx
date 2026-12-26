@@ -1,6 +1,6 @@
 // Plan limits: the 5-hour limit as a bar in the session menu; in the bottom bar's "Plan" fact, one ring for the subscription
 // chosen in the usage card (Claude's weekly limit by default, or the ChatGPT plan's). Hover, click or focus on it opens the card, upward.
-import { useDeck } from '../../data/store'
+import { deck as d_, useDeckOn } from '../../data/store'
 import { Icon } from '../../icons/Icon'
 import { whenReset } from '../../lib/format'
 import type { CodexLimits, Limit, Subscription } from '../../lib/types'
@@ -29,7 +29,7 @@ function UsageRing({ percentUsed }: { percentUsed: number }) {
 }
 
 export function UsageRings() {
-  const deck = useDeck()
+  const deck = useDeckOn(() => [d_.limits, d_.limitsAt, d_.codexLimits])
   const claude = deck.limits.find(l => l.kind === 'seven_day')
   const gpt = codexMain(deck.codexLimits)
   // The chosen subscription, else Claude, else whichever has data.

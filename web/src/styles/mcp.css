@@ -20,10 +20,6 @@
 .srv .lead { height: 100%; }
 .srv.parent { cursor: pointer; }
 .srv:focus-visible { outline: 1px solid var(--line-strong); outline-offset: -1px; border-radius: 6px; }
-.srv .lg > :not(.cv) { grid-area: 1 / 1; transition: opacity 0.15s var(--ease-fast), transform 0.15s var(--ease-fast); }
-.srv:hover .lg > :not(.cv), .srv:focus-visible .lg > :not(.cv) { opacity: 0; transform: scale(0.8); }
-.srv:hover .lg .cv, .srv:focus-visible .lg .cv { opacity: 1; transform: none; }
-.srv.open .lg .cv svg { transform: rotate(90deg); }
 .srv.open .lead::after { content: ''; position: absolute; left: 8.5px; top: 27px; bottom: 0; width: 1px; background: var(--line-strong); }
 /* Tool rows and their "+N more" step in one level under the server, on the same columns. */
 .srv-more { display: flex; align-items: stretch; height: 36px; }

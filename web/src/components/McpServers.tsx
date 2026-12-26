@@ -1,7 +1,8 @@
 // MCP servers: every server this session used. Ones in use now at full strength, the rest greyed with when they were last used.
-import { useDeck } from '../data/store'
+import { memo } from 'react'
+import { deck as d_, useDeckOn } from '../data/store'
 import { Icon, AppIcon } from '../icons/Icon'
-import { tok, clock, MINUTE } from '../lib/format'
+import { tok, num, clock, MINUTE } from '../lib/format'
 import { serverColor, serverIcon, serverLabel } from '../lib/servers'
 import type { Model } from '../lib/tree'
 import { Appear, Fold, Rows } from './motion'
@@ -18,8 +19,8 @@ function ServerIcon({ name }: { name: string }) {
   return 'app' in i ? <AppIcon app={i.app} /> : <Icon name={i.icon} />
 }
 
-export function McpServers({ m, show }: { m: Model; show: boolean }) {
-  const deck = useDeck()
+export const McpServers = memo(function McpServers({ m, show }: { m: Model; show: boolean }) {
+  const deck = useDeckOn(() => [d_.mcpHist])
   const snap = m.snap
   const now = snap.updatedAt ?? Date.now()
   const calls: Record<string, number> = {}
@@ -54,7 +55,7 @@ export function McpServers({ m, show }: { m: Model; show: boolean }) {
               <div className="who"><div className="lead"><ServerIcon name={name} /></div><b>{serverLabel(name)}</b>{on || !h ? null : <span className="when">{clock(h.lastAt)}</span>}</div>
               <div className="share">{on && t ? <i style={{ '--c': serverColor(name), width: `${Math.min(100, t / allTok * 100).toFixed(1)}%` } as React.CSSProperties} /> : null}</div>
               <div className="num c-pct">{t ? (t / allTok * 100 < 1 ? '<1%' : Math.round(t / allTok * 100) + '%') : '—'}</div>
-              <div className="num c-calls">{totalCalls(name).toLocaleString('en-US')}</div>
+              <div className="num c-calls">{num(totalCalls(name))}</div>
               <div className="num c-tok">{t ? tok(t) : '—'}</div>
             </div></Fold>,
           ]
@@ -64,7 +65,7 @@ export function McpServers({ m, show }: { m: Model; show: boolean }) {
               <div className="who"><div className="lead"><span className="g" /></div><b>{x.name}</b></div>
               <div className="share" />
               <div className="num c-pct" />
-              <div className="num c-calls">{x.n.toLocaleString('en-US')}</div>
+              <div className="num c-calls">{num(x.n)}</div>
               <div className="num c-tok" />
             </div></Fold>,
           )
@@ -78,4 +79,4 @@ export function McpServers({ m, show }: { m: Model; show: boolean }) {
       </Rows></div>
     </Section>
   )}</Appear>
-}
+})

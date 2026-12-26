@@ -1,9 +1,13 @@
 // The page's state: what the server sent (polled every 1.5s) plus what you opened, folded and chose.
-// One mutable store; components re-render through useDeck() on every change.
-import { useSyncExternalStore } from 'react'
+// One mutable store. Your actions (deck.render) re-render every subscriber; data from a poll (deck.changed) only when
+// it really changed, and components that use useDeckOn() only when the data they watch changed.
+import { useRef, useSyncExternalStore } from 'react'
 import { api } from './api'
 import { readJSON, writeJSON, readSession, writeSession } from './storage'
 import { localId } from '../lib/ids'
+import { share } from '../lib/share'
+import { MINUTE } from '../lib/format'
+import { buildModel, type Model } from '../lib/tree'
 import { defaultSession } from '../lib/defaultSession'
 import { WINS, type Chat, type CodexLimits, type Subscription, type CostMath, type DoneEntry, type Grade, type Limit, type McpRow, type Orchestration, type Memory, type Run, type Session, type Snap, type Win, type Hours } from '../lib/types'
 
@@ -33,11 +37,20 @@ const SOCKET_RETRY_MAX_MS = 30_000
 // then at most one refetch per gap.
 const CHANGE_GAP_MS = 300
 const CHANGE_GAP_ALL_MS = 1000
-const SIDE_DATA_MS = 10_000 // math, history, MCP and memory refresh at most this often
+const SIDE_DATA_MS = 10_000 // math, history, MCP and memory refresh at most this often, and only after the session changed
+const SIDE_IDLE_MS = 60_000 // ...or after this long when nothing changed
+const MOD_ANSWER_MS = 4000 // after asking the mod for titles, grades or done lists, look for its answer this soon
 const LONG_HISTORY_MS = 60_000 // All sessions' 7d/30d Earlier agents (megabytes): at most this often
 // A session's data is fetched again only when its file changed (its updatedAt in /api/sessions), or after this long
 // (the server also corrects it from other sources: T3's run records, resolved agents, usage totals).
 const UNCHANGED_REFRESH_MS = 5000
+// The page keeps going when a request fails (the next poll tries again), but says so in the console, once per kind.
+const logged = new Set<string>()
+const logOnce = (what: string) => (e: unknown) => {
+  if (logged.has(what)) return
+  logged.add(what)
+  console.warn(`[deck] ${what} failed; the page keeps going and tries again on the next poll`, e)
+}
 const TITLE_WAIT_MS = 1500 // rows wait this long for short titles on first load, then show full ones
 const HIDE_SETTLE_MS = 4000 // a hidden session stays out this long after the server answered, until its list agrees
 const REMOVE_SETTLE_MS = 15_000 // a removed helper stays out this long, past the next history refresh (SIDE_DATA_MS)
@@ -101,10 +114,34 @@ class Deck {
 
   // ----- subscription -----
   private version = 0
+  ui = 0 // bumped by your actions only: every useDeckOn() component re-renders then
+  childV = 0 // bumped when childSnaps changes (the model reads helpers' own sessions)
   private subs = new Set<() => void>()
   subscribe = (f: () => void) => { this.subs.add(f); return () => { this.subs.delete(f) } }
   getVersion = () => this.version
-  render = () => { this.version++; for (const f of this.subs) f() }
+  render = () => { this.ui++; this.version++; for (const f of this.subs) f() }
+  // New data from the server (it differs from what we had): useDeck() components re-render, useDeckOn() ones only if
+  // what they watch changed.
+  changed = () => { this.version++; for (const f of this.subs) f() }
+  // Keep `v` in field `k`, reusing the parts that did not change (lib/share.ts). True when something changed.
+  private put<K extends keyof this>(k: K, v: this[K]): boolean {
+    const s = share(this[k], v)
+    if (s === this[k]) return false
+    this[k] = s
+    return true
+  }
+  // The session list, when the model of `snap` reads it (T3 helpers: delegated runs, or All sessions' helperMains);
+  // else null, so a session list that changes every poll doesn't rebuild a model that never looks at it.
+  get sessionIds() { return this.sessions.map(s => s.id).join(',') } // which sessions are listed (a string: compares by value)
+  sessionsFor(snap: Snap | null) { return snap && (snap.helperMains || snap.runs?.some(r => r.type === 'delegated')) ? this.sessions : null }
+  // The model of the shown snap, built once per snap (and rebuilt after your actions or a helper session loads).
+  private modelKey: unknown[] = []
+  private modelVal: Model | null = null
+  model(snap: Snap): Model {
+    const key = [snap, this.sessionsFor(snap), this.ui, this.childV]
+    if (!this.modelVal || key.some((v, i) => v !== this.modelKey[i])) { this.modelVal = buildModel(snap); this.modelKey = key }
+    return this.modelVal
+  }
 
   // ----- reading -----
   // Finished agents and MCP history of the shown session (empty while another session's are still loaded).
@@ -127,10 +164,11 @@ class Deck {
     if (!hit || Date.now() - hit.at > SIDE_DATA_MS) {
       this.orch.set(sessionId, { at: Date.now(), data: hit?.data ?? null })
       api.orchestration(sessionId).then(d => {
-        const was = JSON.stringify(this.orch.get(sessionId)?.data ?? null)
-        this.orch.set(sessionId, { at: Date.now(), data: d ?? null })
-        if (JSON.stringify(d ?? null) !== was) this.render()
-      }).catch(() => {})
+        const was = this.orch.get(sessionId)?.data ?? null
+        const data = share(was, d ?? null)
+        this.orch.set(sessionId, { at: Date.now(), data })
+        if (data !== was) this.render()
+      }).catch(logOnce('orchestration'))
     }
     return hit?.data ?? null
   }
@@ -138,7 +176,7 @@ class Deck {
   ensureChildSnap(id: string) {
     if (this.childSnaps.has(id)) return
     this.childSnaps.set(id, { sessionId: id })
-    api.session(id).then(d => { if (d) { this.childSnaps.set(id, d); this.render() } }).catch(() => {})
+    api.session(id).then(d => { if (d) { this.childSnaps.set(id, d); this.childV++; this.render() } }).catch(logOnce('session'))
   }
 
   // ----- loading -----
@@ -181,7 +219,7 @@ class Deck {
     this.socket = ws
     this.socketView = view
     ws.onopen = () => { this.socketUp = true; this.socketRetryMs = SOCKET_RETRY_MIN_MS }
-    ws.onmessage = e => { try { if (JSON.parse(String(e.data))?.type === 'change') this.onChange() } catch {} }
+    ws.onmessage = e => { try { if (JSON.parse(String(e.data))?.type === 'change') this.onChange() } catch (err) { logOnce('socket message')(err) } }
     ws.onclose = () => {
       if (this.socket !== ws) return // closed on purpose (view change, page hidden)
       this.socket = null
@@ -216,9 +254,11 @@ class Deck {
       const list = await api.sessions()
       if (stale()) return
       let every: (Session & { hidden?: boolean })[] = Array.isArray(list) ? list : list?.sessions ?? []
-      this.limits = list?.limits ?? []
-      this.limitsAt = list?.limitsAt ?? null
-      this.codexLimits = list?.codexLimits ?? null
+      const was = [this.loadedOnce, this.loadingFor, this.chosen, this.firstSnapAt]
+      let dirty = this.put('limits', list?.limits ?? [])
+      // When Claude's limits were reported: kept to the minute (it only marks old figures), so it doesn't change every poll.
+      dirty = this.put('limitsAt', list?.limitsAt ? Math.floor(list.limitsAt / MINUTE) * MINUTE : null) || dirty
+      dirty = this.put('codexLimits', list?.codexLimits ?? null) || dirty
       // Hidden sessions leave the menu and the lists, but still count in the All row's spend and weekly share.
       // A chat counts as working while its T3 helpers do, even between its own turns.
       const helpersWorking = new Map<string, number>()
@@ -227,7 +267,7 @@ class Deck {
       const sessions: Session[] = every.filter(s => !s.hidden && !this.hiding.has(s.id))
       if (this.chosen && this.chosen !== 'all' && every.some(s => s.id === this.chosen) && !sessions.some(s => s.id === this.chosen)) { this.chosen = 'all'; history.replaceState(null, '', '#all') }
       sessions.unshift(allSessionsRow(every))
-      this.sessions = sessions
+      dirty = this.put('sessions', sessions) || dirty
       // A helper's own session opens only from "View details": a reload never lands inside one.
       const asked = this.chosen && sessions.find(s => s.id === this.chosen)
       if (asked && asked.parentId) { this.chosen = asked.parentId; history.replaceState(null, '', '#' + this.chosen) }
@@ -245,17 +285,31 @@ class Deck {
       if (pick && !reuse) this.noteFetched(snapKey, stamp)
       // A newer poll, or a timeframe switch while this was loading: drop this answer.
       if (stale() || (pick?.id === 'all' && askedWin !== this.win)) return
-      this.snap = fresh
-      if (fresh) this.lastSnap = fresh
-      this.settleResolving()
+      // The server stamps All sessions with the time it answered. With nothing working that stamp is all that moved:
+      // keep the old one, so an idle poll changes nothing and re-renders nothing.
+      const same = fresh && this.snap && fresh.sessionId === this.snap.sessionId && !(fresh.runs ?? []).some((r: Run) => r.now !== 'done')
+      dirty = this.put('snap', same ? { ...fresh, updatedAt: this.snap!.updatedAt } : fresh) || dirty
+      if (this.snap) this.lastSnap = this.snap
+      dirty = this.settleResolving() || dirty
       if (this.snap && !this.firstSnapAt) { this.firstSnapAt = Date.now(); setTimeout(this.render, TITLE_WAIT_MS + 50) }
       this.loadedOnce = true
       if (this.loadingFor === 'first') this.loadingFor = null
       this.loadTaskSessions()
-      if (pick && (this.math?.id !== pick.id || Date.now() - this.mathAt > SIDE_DATA_MS)) this.loadSideData(pick.id, w, askedWin)
-      this.render()
-    } catch {}
+      // Side data: after the session changed (at most every SIDE_DATA_MS), else every SIDE_IDLE_MS.
+      const since = Date.now() - this.mathAt
+      const soon = !!this.sideSoonAt && Date.now() >= this.sideSoonAt
+      if (pick && (this.math?.id !== pick.id || (this.snap !== this.sideSnap && since > SIDE_DATA_MS) || since > SIDE_IDLE_MS || soon)) {
+        this.sideSnap = this.snap
+        this.sideSoonAt = 0
+        this.loadSideData(pick.id, w, askedWin)
+      }
+      if (dirty || [this.loadedOnce, this.loadingFor, this.chosen, this.firstSnapAt].some((v, i) => v !== was[i])) this.changed()
+    } catch (e) { logOnce('poll')(e) }
   }
+  private sideSnap: Snap | null = null // the snap the side data was last fetched for
+  private sideSoonAt = 0
+  // The page asked the mod for titles, grades or done lists: fetch the side data again a few seconds from now.
+  sideSoon() { if (!this.sideSoonAt) this.sideSoonAt = Date.now() + MOD_ANSWER_MS }
   // Delegated T3 tasks: keep their own sessions' snapshots (live ones whenever their file changed, finished ones once).
   private loadTaskSessions() {
     const asked = new Set<string>()
@@ -267,7 +321,7 @@ class Deck {
       if (this.childSnaps.has(s.id) && (!s.isLive || this.isFresh(key, s.updatedAt))) continue
       asked.add(s.id)
       this.noteFetched(key, s.updatedAt)
-      api.session(s.id).then(d => { if (d) this.childSnaps.set(s.id, d) }).catch(() => {})
+      api.session(s.id).then(d => { if (d && share(this.childSnaps.get(s.id), d) !== this.childSnaps.get(s.id)) { this.childSnaps.set(s.id, d); this.childV++; this.changed() } }).catch(logOnce('session'))
     }
   }
   // Everything besides the snapshot. All sessions answers for the timeframe asked; a late answer for an old one is dropped.
@@ -275,21 +329,23 @@ class Deck {
     this.mathAt = Date.now()
     const current = () => id !== 'all' || askedWin === this.win
     const isMap = (d: unknown) => !!d && typeof d === 'object' && !Array.isArray(d)
-    api.mcpHistory(id).then(rows => { this.mcpHist = { id, rows } }).catch(() => {})
-    api.memory(id).then(d => { this.memory = { id, ...d } }).catch(() => {})
+    // Each answer is kept only when it differs from what we have; then the page re-renders.
+    const got = <K extends keyof this>(k: K) => (v: this[K]) => { if (this.put(k, v)) this.changed() }
+    api.mcpHistory(id).then(rows => got('mcpHist')({ id, rows })).catch(logOnce('mcp-history'))
+    api.memory(id).then(d => got('memory')({ id, ...d })).catch(logOnce('memory'))
     // Long timeframes' history is large and changes slowly (agents finishing now come from the live data anyway).
     const histKey = id + w, long = id === 'all' && (askedWin === '7d' || askedWin === '30d')
     if (!long || this.agentHist?.id !== id || Date.now() - (this.historyAt.get(histKey) ?? 0) > LONG_HISTORY_MS) {
       this.historyAt.set(histKey, Date.now())
-      api.history(id, w).then(rows => { if (current()) this.agentHist = { id, rows } }).catch(() => {})
+      api.history(id, w).then(rows => { if (current()) got('agentHist')({ id, rows }) }).catch(logOnce('history'))
     }
-    if (id === 'all') api.chats(w).then(rows => { if (Array.isArray(rows) && askedWin === this.win) this.chats = { win: askedWin, rows } }).catch(() => {})
+    if (id === 'all') api.chats(w).then(rows => { if (Array.isArray(rows) && askedWin === this.win) got('chats')({ win: askedWin, rows }) }).catch(logOnce('chats'))
     // Titles render as soon as they come, so the first paint already has short titles.
-    api.titles().then(t => { if (isMap(t)) { const first = !this.titles; this.titles = t; if (first) this.render() } }).catch(() => {})
+    api.titles().then(t => { if (isMap(t)) got('titles')(t) }).catch(logOnce('titles'))
     // Without /api/done (older mod versions), finished agents' lists simply don't show.
-    api.done().then(d => { if (isMap(d)) this.done = d }).catch(() => {})
-    api.grades().then(g => { if (isMap(g)) this.grades = g }).catch(() => {})
-    api.math(id, w).then(m => { if (current()) this.math = m && { ...m, id } }).catch(() => {})
+    api.done().then(d => { if (isMap(d)) got('done')(d) }).catch(logOnce('done'))
+    api.grades().then(g => { if (isMap(g)) got('grades')(g) }).catch(logOnce('grades'))
+    api.math(id, w).then(m => { if (current()) got('math')(m && { ...m, id }) }).catch(logOnce('math'))
     // The usage graph follows the timeframe in both views (#82): one session sends it too.
     const hoursKey = id + '|' + askedWin
     api.hours(id, id === 'all' ? w : '&win=' + askedWin).then((d: Hours | null) => {
@@ -297,8 +353,8 @@ class Deck {
       const h = this.hours
       if (h?.key === hoursKey && h.start === d.start && h.usd.length === d.usd.length && h.usd.every((v, i) => v === d.usd[i]) && h.tokens.every((v, i) => v === d.tokens[i])) return
       this.hours = { ...d, key: hoursKey }
-      this.render()
-    }).catch(() => {})
+      this.changed()
+    }).catch(logOnce('usage-hours'))
   }
   start() {
     let timer = 0
@@ -406,9 +462,11 @@ class Deck {
     })
   }
   // Resolved runs the server now sends without attention no longer need the local override.
-  private settleResolving() {
-    if (!this.resolving.size || !this.snap) return
+  private settleResolving(): boolean {
+    if (!this.resolving.size || !this.snap) return false
+    const n = this.resolving.size
     for (const r of this.snap.runs ?? []) if (!r.attention) this.resolving.delete((r.sessionOf ?? this.snap.sessionId) + ':' + localId(r))
+    return this.resolving.size !== n
   }
   toggleHelper(name: string, wasOn: boolean) { this.toggling.set(name, { on: !wasOn, at: Date.now() }); this.post({ kind: 'toggle', name }); this.render() }
   winQuery() { return '&win=' + this.win + (this.win === 'active' ? '&s=' + this.activeIds.join(',') : '') }
@@ -444,7 +502,7 @@ class Deck {
   vote(d: { vsid: string; id: string; label: string; model?: string; kind: string; score: number }) {
     const sid = this.snap?.sessionId
     api.vote({ sessionId: d.vsid, id: d.id, label: d.label, model: d.model || undefined, kind: d.kind, score: d.score })
-      .then(() => sid ? api.memory(sid) : null).then(m => { if (m && sid) { this.memory = { id: sid, ...m }; this.render() } }).catch(() => {})
+      .then(() => sid ? api.memory(sid) : null).then(m => { if (m && sid) { this.memory = { id: sid, ...m }; this.render() } }).catch(logOnce('vote'))
   }
 }
 
@@ -460,7 +518,21 @@ function allSessionsRow(every: Session[]): Session {
 }
 
 export const deck = new Deck()
+// Re-render on every change: your actions and every new piece of data.
 export function useDeck() {
   useSyncExternalStore(deck.subscribe, deck.getVersion)
+  return deck
+}
+// Re-render on your actions, and on data only when one of the values `watch` returns changed (by reference; polled
+// data keeps its identity while it is unchanged, see lib/share.ts).
+export function useDeckOn(watch: () => readonly unknown[]) {
+  const last = useRef<{ ui: number; vals: readonly unknown[]; v: number } | null>(null)
+  const get = () => {
+    const vals = watch(), l = last.current
+    if (l && l.ui === deck.ui && vals.length === l.vals.length && vals.every((x, i) => x === l.vals[i])) return l.v
+    last.current = { ui: deck.ui, vals, v: (l?.v ?? 0) + 1 }
+    return last.current.v
+  }
+  useSyncExternalStore(deck.subscribe, get)
   return deck
 }

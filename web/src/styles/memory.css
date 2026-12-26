@@ -1,5 +1,4 @@
 /* Project memory: agents ranked by how you reacted to their work, and the rules learned. Also the thumbs buttons. */
-.c-score { width: 72px; text-align: right; }
 .mem { display: flex; align-items: center; gap: 10px; height: 36px; margin: 0 -8px; padding: 0 8px; cursor: pointer; border-radius: 6px; }
 .mem .name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mem .kind { flex: 0 6 auto; min-width: 0; color: var(--fg2); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -13,8 +12,6 @@
 .thumb.on.bad { color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, transparent); }
 .mem:hover, .mem.sel { background: var(--hover); }
 .mem:focus-visible { outline: 2px solid var(--fg3); outline-offset: -2px; }
-#sec-mem .head .c-dchev { margin-left: 10px; }
-.mem .c-dchev { flex: none; }
 .mem.sel .dchev svg { transform: rotate(180deg); }
 .mem:hover .dchev, .mem.sel .dchev { color: var(--fg); }
 .mem-det { padding: 4px 0 12px 28px; font-size: 12px; }
@@ -35,7 +32,6 @@
 .mem .score.up { color: var(--live); }
 .mem .score.down { color: var(--bad); }
 .mem .score.even { color: var(--fg2); }
-.mem-h { margin-top: 16px; color: var(--fg2); font-size: 12px; }
 .lessons { list-style: none; margin: 6px 0 0; padding: 0; }
 .lessons li { display: flex; gap: 10px; align-items: center; min-height: 36px; padding: 6px 0; }
 .lessons.rest { margin-top: 0; }

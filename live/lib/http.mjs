@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { readFileSync, statSync } from 'node:fs'
-import { gzipSync } from 'node:zlib'
+import { gzip } from 'node:zlib'
 import { livePath } from './paths.mjs'
 
 const GZIP_MIN_BYTES = 64 * 1024 // smaller bodies aren't worth compressing on a local connection
@@ -11,10 +11,14 @@ export function send(res, status, type, body) {
   res.end(body)
 }
 
-// A JSON body ready to send: its text, ETag, and gzip copy (made on first use).
+// A JSON body ready to send: its text, ETag, and gzip copy (made on first use, off the main thread: a big body
+// takes ~100 ms to compress).
+// The text is turned into bytes once, for the hash, the gzip copy and the reply.
 function prepare(text) {
-  return { text, etag: '"' + createHash('sha1').update(text).digest('base64url').slice(0, 22) + '"', gz: null }
+  const bytes = Buffer.from(text)
+  return { bytes, etag: '"' + createHash('sha1').update(bytes).digest('base64url').slice(0, 22) + '"', gz: null }
 }
+const gzipOf = p => p.gz ??= new Promise((resolve, reject) => gzip(p.bytes, { level: GZIP_LEVEL }, (e, out) => e ? reject(e) : resolve(out)))
 
 // JSON with an ETag, revalidated on every use ("no-cache"): a browser asking again with If-None-Match gets
 // 304 and reuses its copy, which fetch() returns as a normal 200. Large bodies go gzipped when accepted.
@@ -25,13 +29,18 @@ function sendPrepared(res, p) {
     res.writeHead(304, headers)
     return res.end()
   }
-  if (p.text.length >= GZIP_MIN_BYTES && /\bgzip\b/.test(req?.headers['accept-encoding'] ?? '')) {
-    p.gz ??= gzipSync(p.text, { level: GZIP_LEVEL })
-    res.writeHead(200, { ...headers, 'content-encoding': 'gzip' })
-    return res.end(p.gz)
+  if (p.bytes.length >= GZIP_MIN_BYTES && /\bgzip\b/.test(req?.headers['accept-encoding'] ?? '')) {
+    return gzipOf(p).then(gz => {
+      res.writeHead(200, { ...headers, 'content-encoding': 'gzip' })
+      res.end(gz)
+    }, () => {
+      p.gz = null
+      res.writeHead(200, headers)
+      res.end(p.bytes)
+    })
   }
   res.writeHead(200, headers)
-  res.end(p.text)
+  res.end(p.bytes)
 }
 
 // Cached results (the same object until their data changes) are serialised, hashed and gzipped once.
@@ -45,6 +54,28 @@ function preparedFor(value) {
 
 // `value` must not change after it is sent (it may be reused by identity).
 export const sendJson = (res, value) => sendPrepared(res, preparedFor(value))
+
+// A list whose items are reused from one answer to the next (earlier agents: megabytes for 30 days). Each item's
+// JSON is kept, so a list with one changed item costs one item's JSON. The text is what JSON.stringify(list) gives.
+// Items must not change once sent.
+const itemJson = new WeakMap()
+function listText(list) {
+  return '[' + list.map(x => {
+    if (x === null || typeof x !== 'object') return JSON.stringify(x) ?? 'null'
+    let t = itemJson.get(x)
+    if (t === undefined) itemJson.set(x, t = JSON.stringify(x))
+    return t
+  }).join(',') + ']'
+}
+export function sendJsonListOr(res, fallback, fn) {
+  let p
+  try {
+    const list = fn()
+    p = prepared.get(list)
+    if (!p) prepared.set(list, p = prepare(listText(list)))
+  } catch { p = prepare(fallback) }
+  sendPrepared(res, p)
+}
 
 // Runs `fn`; on any error sends `fallback` (already JSON text) instead.
 export function sendJsonOr(res, fallback, fn) {

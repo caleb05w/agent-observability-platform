@@ -42,27 +42,40 @@ export function watchSessions(onChange, dir = SESSIONS_DIR, { fsWatch = true } =
   for (const id of fileIds()) seen.set(id, versionOf(id))
 
   let pending = new Set(), timer = null
-  const note = id => {
+  // Adds the id to the next message if its file changed since last reported.
+  const collect = id => {
     const version = versionOf(id)
     if (seen.get(id) === version || (version === 'gone' && !seen.has(id))) return
     if (version === 'gone') seen.delete(id); else seen.set(id, version)
     pending.add(id)
+  }
+  // Every file's change since last reported, from a stat of each (no reads).
+  const sweep = () => {
+    const now = new Set(fileIds())
+    for (const id of now) collect(id)
+    for (const id of seen.keys()) if (!now.has(id)) collect(id)
+  }
+  // fs.watch can report files written together in separate batches more than DEBOUNCE_MS apart, so the message
+  // also takes every other change already on disk when it goes: writes made together go out together.
+  const schedule = () => {
+    if (!pending.size) return
     timer ??= setTimeout(() => {
+      sweep()
       const ids = pending
       pending = new Set()
       timer = null
       onChange(ids)
     }, DEBOUNCE_MS)
   }
+  const note = id => { collect(id); schedule() }
   const watcher = fsWatch ? watch(dir, (_event, name) => {
     const id = sessionIdOfFile(name)
     if (id) note(id)
   }) : null
   watcher?.on('error', () => {}) // the folder can vanish (a test, a manual clean-up); clients keep their poll
   const scan = setInterval(() => {
-    const now = new Set(fileIds())
-    for (const id of now) note(id)
-    for (const id of seen.keys()) if (!now.has(id)) note(id)
+    sweep()
+    schedule()
   }, SCAN_MS)
   return () => { clearTimeout(timer); clearInterval(scan); watcher?.close() }
 }

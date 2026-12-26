@@ -1,13 +1,14 @@
 // Saved helpers with their on/off switch.
-import { useDeck } from '../data/store'
+import { memo } from 'react'
+import { deck as d_, useDeckOn } from '../data/store'
 import { plural } from '../lib/format'
 import { Section } from './Section'
 
 // A switch shows the wanted state until the mod confirms it, or gives up after this long.
 const TOGGLE_TIMEOUT_MS = 6000
 
-export function Helpers() {
-  const deck = useDeck()
+export const Helpers = memo(function Helpers() {
+  const deck = useDeckOn(() => [d_.snap])
   const helpers = deck.snap?.helpers ?? []
   if (!helpers.length) return null
   return (
@@ -29,4 +30,4 @@ export function Helpers() {
       </div>
     </Section>
   )
-}
+})

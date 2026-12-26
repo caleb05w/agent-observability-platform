@@ -1,10 +1,10 @@
 // Agents: the agent map of live rows, the background helper row, Earlier agents, and (All sessions) Previous orchestrators.
 // Hovering a row lights its line and floats its card after a short wait; a click or Enter pins the card in place; Escape closes.
-import { useEffect } from 'react'
+import { memo, useEffect, useLayoutEffect } from 'react'
 import { AnimatePresence, m as M, useReducedMotion } from 'motion/react'
-import { useDeck } from '../../data/store'
+import { deck as d_, useDeckOn } from '../../data/store'
 import { Icon } from '../../icons/Icon'
-import { Appear, Rows, EASE } from '../motion'
+import { Appear, Rows, POP_IN, POP_OUT } from '../motion'
 import { isMainRow, lastActivity } from '../../lib/agents'
 import { plural } from '../../lib/format'
 import { askDone, askGrades, askTitles } from '../../lib/modAsks'
@@ -12,7 +12,7 @@ import { earlierAgents, visibleTree, type Model } from '../../lib/tree'
 import type { Run } from '../../lib/types'
 import { cards, chatRowItems, chatRun, earlierRowItems, liveRowItems, MAP_INSET, triageRowItems } from './rowItems'
 import { AgentCard } from '../card/AgentCard'
-import { hover, useHover } from './hover'
+import { hover, paintLit, useHover } from './hover'
 import { onRowClick, onRowKey } from './rowEvents'
 import { useReveal } from './useReveal'
 import { ShowMore } from '../common'
@@ -25,8 +25,8 @@ function EarlierToggle({ open, n, onToggle }: { open: boolean; n: number; onTogg
     <span className="cv"><Icon name="chev" /></span>Earlier agents <em>{n}</em></button>
 }
 
-export function Agents({ m, mainUsd, showAgents, showChats }: { m: Model; mainUsd: number; showAgents: boolean; showChats: boolean }) {
-  const deck = useDeck()
+export const Agents = memo(function Agents({ m, mainUsd, showAgents, showChats }: { m: Model; mainUsd: number; showAgents: boolean; showChats: boolean }) {
+  const deck = useDeckOn(() => [d_.agentHist, d_.chats, d_.sessionIds, d_.titles, d_.grades, d_.done, d_.childV])
   const snap = m.snap
   const sid = snap.sessionId
   const isAll = sid === 'all'
@@ -91,7 +91,10 @@ export function Agents({ m, mainUsd, showAgents, showChats }: { m: Model; mainUs
 
   const tops = m.roots.length, subs = m.tree.length - tops
   // A list's hover handling and its floating card. While a card is pinned, hovering does nothing (the pinned card stays the focus).
-  useHover() // the map lights the hovered row's line: re-render when it changes
+  // The map lights the hovered or pinned row's line on the DOM (paintLit): after each render, and on hover changes,
+  // which re-render nothing here.
+  useLayoutEffect(() => paintLit(document.getElementById('agents')))
+  useEffect(() => hover.subscribe(() => paintLit(document.getElementById('agents'))), [])
   const pinned = Object.values(deck.detailState).some(Boolean)
   useEffect(() => { if (pinned) hover.clear() }, [pinned])
   const listProps = (list: string) => ({
@@ -101,7 +104,10 @@ export function Agents({ m, mainUsd, showAgents, showChats }: { m: Model; mainUs
       const t = e.target as Element
       if (pinned || t.closest('.card')) return
       const row = t.closest<HTMLElement>('[data-run]')
-      if (row && e.currentTarget.contains(row)) hover.enter(list, row)
+      if (!row || !e.currentTarget.contains(row)) return
+      hover.enter(list, row)
+      // A Previous orchestrator's card comes from its session file: load it on hover.
+      if (list === 'chats' && row.dataset.run?.endsWith(':main')) deck.ensureChildSnap(row.dataset.run.slice(0, -':main'.length))
     },
     onMouseLeave: () => hover.clear(),
   })
@@ -128,20 +134,20 @@ export function Agents({ m, mainUsd, showAgents, showChats }: { m: Model; mainUs
       </Section>
     )}</Appear>
   </>
-}
+})
 
 // The card floating under the hovered row of this list (board #52): it grows out of the row and goes quickly.
 function HoverCard({ list }: { list: string }) {
   const h = useHover()
-  const deck = useDeck()
+  const deck = useDeckOn(() => [])
   const reduce = useReducedMotion()
   const c = h.card && h.card.list === list && !deck.detailOpen(h.card.id) ? h.card : null
   const p = c ? cards.get(c.id) : undefined
   const hid = reduce ? { opacity: 0 } : { opacity: 0, transform: 'translateY(-4px) scale(0.98)' }
   return <AnimatePresence>
     {c && p && <M.div key={c.id} className="card-float" style={{ top: c.top, left: c.inset }}
-      initial={hid} animate={{ opacity: 1, transform: 'translateY(0px) scale(1)' }} exit={{ opacity: 0, transition: { duration: 0.1, ease: EASE } }}
-      transition={{ duration: 0.16, ease: EASE }}>
+      initial={hid} animate={{ opacity: 1, transform: 'translateY(0px) scale(1)' }} exit={{ opacity: 0, transition: POP_OUT }}
+      transition={POP_IN}>
       <AgentCard r={p.r} end={p.end} after={p.after} />
     </M.div>}
   </AnimatePresence>

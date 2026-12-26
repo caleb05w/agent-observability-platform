@@ -191,3 +191,31 @@ test('shows Orca work under idle coordinators and includes a finished worker in 
   assert.deepEqual(finishedAgents().map(r => r.id), ['live-a:orca:earlier'])
   assert.equal(finishedAgents()[0].label, 'Check the overview')
 })
+
+test('with no worker running, Orca is asked again only when its stores changed, or once a minute', async () => {
+  let clock = 0, calls = 0, changed = false, result = new Map()
+  const read = createOrcaWorkerCache(() => { calls++; return result }, () => clock, { storesChanged: () => changed })
+  read()
+  await setImmediate()
+  assert.equal(calls, 1)
+  for (clock = 4000; clock < 60_000; clock += 4000) { read(); await setImmediate() }
+  assert.equal(calls, 1, 'Orca closed or idle: not asked every 4 s')
+  changed = true
+  read()
+  await setImmediate()
+  assert.equal(calls, 2, 'a new dispatch was written: asked at once')
+  changed = false
+  result = new Map([['claude-a', [{ id: 'orca:w', now: 'running' }]]])
+  clock += 4000
+  read()
+  await setImmediate()
+  assert.equal(calls, 2)
+  clock += 60_000
+  read()
+  await setImmediate()
+  assert.equal(calls, 3, 'asked again a minute later')
+  clock += 4000
+  read()
+  await setImmediate()
+  assert.equal(calls, 4, 'a worker is running: asked every 4 s')
+})

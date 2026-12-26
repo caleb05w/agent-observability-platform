@@ -4,9 +4,7 @@ import { deck } from './data/store'
 import { darkQuery, applyTheme } from './lib/theme'
 import { applySizeVars } from './lib/size'
 // Plain global CSS. The order matters for the cascade; responsive.css goes last so it wins.
-// Geist and Geist Mono (OFL), bundled into the page so it needs no network.
-import '@fontsource-variable/geist'
-import '@fontsource-variable/geist-mono'
+import './styles/fonts.css'
 import './styles/base.css'
 import './styles/header.css'
 import './styles/cost.css'

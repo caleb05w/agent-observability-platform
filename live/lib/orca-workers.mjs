@@ -1,6 +1,6 @@
 // Orca reports worker liveness. Its read-only stores tie each dispatch to the Claude chat that started it.
 import { execFile } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { existsSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { isDeepStrictEqual, promisify } from 'node:util'
@@ -10,6 +10,7 @@ import { SECOND } from './time.mjs'
 
 const exec = promisify(execFile)
 const REFRESH_MS = 4 * SECOND
+const IDLE_REFRESH_MS = 60 * SECOND // no worker running and Orca's stores unchanged (Orca closed, or idle)
 const CLI_TIMEOUT_MS = 2 * SECOND
 const DIR = process.env.ORCA_USER_DATA_PATH || join(homedir(), 'Library', 'Application Support', 'orca')
 const MAC_CLI = '/Applications/Orca.app/Contents/Resources/bin/orca'
@@ -152,20 +153,37 @@ async function loadWorkers() {
 }
 
 // Return the last complete snapshot immediately, even while Orca is starting, offline, or slow.
-export function createOrcaWorkerCache(load, now = Date.now) {
-  let rows = NO_WORKERS, pending = false, refreshAt = -Infinity
+// Asking Orca means running its command line. While a worker runs it is asked every REFRESH_MS. Otherwise only
+// once `storesChanged()` says Orca wrote to its stores (a new dispatch), or every IDLE_REFRESH_MS: with Orca closed
+// or idle nothing changes, and it is not run every few seconds for nothing.
+export function createOrcaWorkerCache(load, now = Date.now, { storesChanged = () => true } = {}) {
+  let rows = NO_WORKERS, pending = false, refreshAt = -Infinity, idleUntil = -Infinity
+  const running = () => [...rows.values()].some(runs => runs.some(r => r.now === 'running'))
   return () => {
-    if (!pending && now() >= refreshAt) {
+    if (!pending && now() >= refreshAt && (running() || now() >= idleUntil || storesChanged())) {
       pending = true
       Promise.resolve().then(load).then(result => {
         if (!isDeepStrictEqual(rows, result)) rows = result
       }, () => { rows = NO_WORKERS }).finally(() => {
         refreshAt = now() + REFRESH_MS
+        idleUntil = now() + IDLE_REFRESH_MS
         pending = false
       })
-    }
+    } else if (!pending && now() >= refreshAt) refreshAt = now() + REFRESH_MS // stores checked: look again then
     return rows
   }
 }
 
-export const orcaRunsBySession = createOrcaWorkerCache(loadWorkers)
+// Orca's stores' files (and their write-ahead logs): any write to them changes this.
+let storesSig = null
+function orcaStoresChanged() {
+  let sig = ''
+  for (const name of ['orchestration.db', 'orchestration.db-wal', 'agent-session-domain.db', 'agent-session-domain.db-wal']) {
+    try { const st = statSync(join(DIR, name)); sig += `${name}:${st.mtimeMs}:${st.size};` } catch {}
+  }
+  const changed = sig !== storesSig
+  storesSig = sig
+  return changed
+}
+
+export const orcaRunsBySession = createOrcaWorkerCache(loadWorkers, Date.now, { storesChanged: orcaStoresChanged })

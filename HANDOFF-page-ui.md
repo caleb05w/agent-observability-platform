@@ -1,3 +1,5 @@
+> Superseded: the current Page UI handoff is `design/live-map-mockup/HANDOFF-page-ui-2.md`. This file is the 2026-11-27 history only.
+
 # Handoff: Page UI lane (from helper a86950ffd01bd38d3, 2026-11-27)
 
 Read RULES-BOARD.md and AGENT-ROUTES.md first; the rules are there, not here (board read up to #20).

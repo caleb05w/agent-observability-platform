@@ -3,15 +3,13 @@
 // same value never move. A one-shot animation (WAAPI), so a row moving in the list never replays it. Off under
 // reduced motion.
 import { useLayoutEffect, useRef } from 'react'
-import { EASE } from './motion'
-
-const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+import { DUR, EASE_CSS, reduced } from './motion'
 
 function Ch({ c, play }: { c: string; play: boolean }) {
   const el = useRef<HTMLSpanElement>(null)
   // Only on mount, and only for a character that arrived after the number's first paint.
   useLayoutEffect(() => {
-    if (play && !reduced()) el.current?.animate([{ transform: 'translateY(70%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: `cubic-bezier(${EASE.join(',')})` })
+    if (play && !reduced()) el.current?.animate([{ transform: 'translateY(70%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: DUR.fold, easing: EASE_CSS })
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
   return <span ref={el} className="rc" aria-hidden="true">{c}</span>
 }

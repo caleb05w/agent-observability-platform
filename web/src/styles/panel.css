@@ -6,7 +6,8 @@
   padding: 0 var(--space-2) 0 0; border-radius: 6px; color: var(--fg); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sec-t:hover { background: var(--hover); }
 .sec-cv { width: 20px; height: 20px; flex: none; display: grid; place-items: center; color: var(--fg3); }
-.sec-cv svg { width: 16px; height: 16px; }
+.sec-cv svg { width: 16px; height: 16px; transition: transform var(--dur-2) var(--ease-out); }
+.sec-t[aria-expanded="true"] .sec-cv svg { transform: rotate(90deg); }
 .sec-t:hover .sec-cv { color: var(--fg); }
 .panel { position: relative; border: 1px solid var(--card-line); border-radius: var(--card-r); background: var(--bg); }
 /* Lists inside a panel run edge to edge; panels without a floating card clip their rows' hover to the corners. */

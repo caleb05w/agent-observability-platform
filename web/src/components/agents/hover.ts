@@ -29,3 +29,22 @@ export const hover = {
   clear() { clearTimeout(timer); if (state.id || state.card) set({ id: null, blk: null, card: null }) },
 }
 export const useHover = () => useSyncExternalStore(hover.subscribe, hover.get)
+
+// Light the map's rows on the DOM (board #56): the pinned row's block, else the hovered row's, keeps its line strong
+// (.blk-on); the pinned or hovered row, or every row of a lit orchestrator's tree, gets .hov. React leaves these two
+// classes alone, so Agents calls this after each of its renders and on every hover change, and a hover re-renders
+// nothing.
+export function paintLit(list: HTMLElement | null) {
+  if (!list) return
+  const rows = [...list.querySelectorAll<HTMLElement>('.row.map[data-run]')]
+  const sel = rows.find(r => r.classList.contains('sel'))
+  const selBlk = sel?.dataset.blk ?? null
+  const litBlk = selBlk ?? state.blk
+  const litId = sel?.dataset.run ?? state.id
+  const wholeTree = !!litBlk && litId === litBlk
+  for (const r of rows) {
+    const blk = r.dataset.blk ?? null, isSel = r === sel
+    r.classList.toggle('hov', isSel || (!selBlk && state.id === r.dataset.run) || (wholeTree && blk === litBlk))
+    r.classList.toggle('blk-on', !!litBlk && blk === litBlk)
+  }
+}

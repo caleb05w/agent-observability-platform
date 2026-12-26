@@ -2,7 +2,7 @@
 :root {
   /* Surfaces (board #72), from design-harness tools/surfaces.py: the page is its "inset" grey, each section one card
      panel. --bg is the card: every row, mark ring (--cut) and fill sits on a panel. */
-  --page: #f5f5f5;
+  --page: #ffffff; /* white page (board #83); dark keeps the harness inset value */
   --bg: #ffffff;
   --panel: #ffffff;
   --hover: rgba(0, 0, 0, 0.04);
@@ -47,7 +47,13 @@
   --menu-shadow: 0 4px 16px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.06);
   --sans: 'Geist Variable', 'Geist', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-  --ease-fast: cubic-bezier(0.62, 0.61, 0.02, 1); /* the page's one easing curve: every transition uses it */
+  /* Motion tokens: the page's only curves and durations (components/motion.tsx repeats them for motion run from JS). */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* anything arriving, leaving or changing state */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* anything moving across the page, and loops */
+  --dur-1: 100ms; /* leaving; tooltips */
+  --dur-2: 150ms; /* hover and state changes; menus and cards arriving */
+  --dur-3: 220ms; /* rows, sections and details unfolding */
+  --dur-loop: 1.6s; /* one beat of anything that keeps going while work goes on: the drifting stroke, the pulse, the spinning ring */
 }
 /* Dark: set on <html data-theme> (the OS scheme, or the Settings choice). */
 :root { color-scheme: light; }
@@ -109,8 +115,8 @@ svg { display: block; flex: none; }
 .fold { display: flow-root; }
 .fold.folding { overflow-x: visible; overflow-y: clip; }
 /* First paint of a session: the blocks rise in, 30ms apart, once. */
-#body.intro > * { animation: rise 0.32s var(--ease-fast) both; animation-delay: calc(var(--i, 0) * 30ms); }
+#body.intro > * { animation: rise var(--dur-3) var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 30ms); }
 #body.intro > :nth-child(2) { --i: 1; } #body.intro > :nth-child(3) { --i: 2; }
 #body.intro > :nth-child(4) { --i: 3; } #body.intro > :nth-child(n + 5) { --i: 4; }
-@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(4px); } }
 @keyframes fade-in { from { opacity: 0; } }

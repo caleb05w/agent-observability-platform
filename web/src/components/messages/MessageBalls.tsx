@@ -14,7 +14,8 @@
 // The traveller follows a path (offset-distance), one small dot for under a second.
 // Reduced motion: no bubble, no traveller; balls appear and go in place, rows still flash.
 // Switched off in the settings menu ("Message animation"): none of it shows.
-import { useEffect } from 'react'
+import { memo, useEffect } from 'react'
+import { EASE_CSS, reduced } from '../motion'
 import { cleanMsg } from '../../lib/format'
 import { sentMessages, targetsOf, type Sent } from '../../lib/routes'
 import type { Model } from '../../lib/tree'
@@ -35,17 +36,17 @@ function spring(response: number, damping: number) {
   const easing = `linear(${pts.join(', ')})`
   return { duration: dur * 1000, easing: CSS.supports('transition-timing-function', easing) ? easing : 'cubic-bezier(0.23, 1, 0.32, 1)' }
 }
-const POP = spring(0.34, 0.72) // a bubble or a ball arriving: a little bounce
+const POP = spring(0.34, 1) // a bubble or a ball arriving: no overshoot
 const MOVE_X = spring(0.4, 1) // the bubble's flight to the main row: no overshoot
 const MOVE_Y = spring(0.32, 1)
-const ROLL = spring(0.34, 0.86) // a ball rolling to a helper's row: short, settles with a hint of weight
+const ROLL = spring(0.34, 1) // a ball rolling to a helper's row: short, no overshoot
 const READ_MS = 1200 // the bubble stays this long so two lines can be read
 const ARRIVE = 0.45 // of a spring's length: by then it is there to the eye (the tail is long and slow)
 const END_SCALE = 0.12 // the bubble shrinks to about a ball
 const SPLIT_MS = 70 // several routes at once: a little apart, so they read as separate travellers on the trunk
 const MAX_BALLS = 3 // a stack shows this many (the newest), then "+n"
 const TRAVEL_BASE_MS = 260, TRAVEL_PER_PX = 1.5, TRAVEL_MAX_MS = 720 // the traveller: longer lines take a little longer
-const TRAVEL_EASE = 'cubic-bezier(0.77, 0, 0.175, 1)' // on-screen movement along a line: eases out of the logo and into the row
+const TRAVEL_EASE = 'cubic-bezier(0.77, 0, 0.175, 1)' // --ease-in-out: on-screen movement along a line: eases out of the logo and into the row
 const ELBOW_R = 6 // the corner where a traveller leaves the trunk for a row
 const TRAIL = [14, 28] // ms: two fainter dots follow the traveller, so its direction reads
 const GONE_MS = 140
@@ -53,8 +54,7 @@ const FRESH_MS = 30000 // only a message this new flies in from the corner; olde
 const FLASH_IN_MS = 110
 const FLASH_SETTLE_MS = 450
 const FLASH_MS = 1400
-const OUT = 'cubic-bezier(0.23, 1, 0.32, 1)'
-const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+const OUT = EASE_CSS
 /** Runs `then` when the animation finishes by itself (not when it is cancelled or its element removed). */
 const after = (a: Animation, then: () => void) => { a.finished.then(then, () => {}) }
 
@@ -325,7 +325,7 @@ function clearAll() {
   primedFor = ''
 }
 
-export function MessageBalls({ m, on }: { m: Model; on: boolean }) {
+export const MessageBalls = memo(function MessageBalls({ m, on }: { m: Model; on: boolean }) {
   useEffect(() => { if (on) sync(m); else if (primedFor) clearAll() })
   return null
-}
+})

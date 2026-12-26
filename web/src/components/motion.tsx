@@ -1,13 +1,17 @@
-// Motion pieces shared by every area. One curve (the page's one easing curve, --ease-fast in CSS), short durations, opacity + height/transform only.
+// Motion pieces shared by every area. The curve and the three durations are the page's motion tokens (base.css:
+// --ease-out, --dur-1/2/3), repeated here for motion that runs from JS; keep the two in step.
 // Nothing here animates on the 1.5s refresh: things animate once when they arrive and once when they leave.
 import { useRef } from 'react'
 import { AnimatePresence, m, useReducedMotion } from 'motion/react'
 
-export const EASE = [0.62, 0.61, 0.02, 1] as const
-const IN = { duration: 0.26, ease: EASE }
-const OUT = { duration: 0.18, ease: EASE }
-const POP_IN = { duration: 0.16, ease: EASE }
-const POP_OUT = { duration: 0.12, ease: EASE }
+export const EASE = [0.23, 1, 0.32, 1] as const // --ease-out
+export const EASE_CSS = `cubic-bezier(${EASE.join(',')})`
+export const DUR = { out: 100, state: 150, fold: 220 } as const // ms: --dur-1 (leaving), --dur-2 (state changes, menus), --dur-3 (unfolding)
+export const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+const IN = { duration: DUR.fold / 1000, ease: EASE }
+const OUT = { duration: DUR.state / 1000, ease: EASE }
+export const POP_IN = { duration: DUR.state / 1000, ease: EASE }
+export const POP_OUT = { duration: DUR.out / 1000, ease: EASE }
 
 /** A block that unfolds (height + fade) when it arrives and folds away when it leaves. Use inside <Rows> or <Appear>.
  *  `slide`: an agent row also comes down from above while it opens, pushing the rows below it down (board #55). */

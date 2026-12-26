@@ -9,6 +9,7 @@ import type { Run } from './types'
 const BATCH = 60
 function postInBatches(kind: string, items: unknown[]) {
   for (let i = 0; i < items.length; i += BATCH) deck.post({ kind, items: items.slice(i, i + BATCH) })
+  if (items.length) deck.sideSoon()
 }
 
 export function askTitles(list: TitleItem[]) {
@@ -22,7 +23,7 @@ export function askTitles(list: TitleItem[]) {
     deck.titlesAsked.add(key)
     items.push({ key, label: cleanMsg(r.label), brief: (isMainRow(r) ? cleanMsg(r.label) : String(r.brief ?? '')).slice(0, 600) })
   }
-  if (items.length) deck.post({ kind: 'title', items })
+  if (items.length) { deck.post({ kind: 'title', items }); deck.sideSoon() }
 }
 
 // What finished agents completed (shown as their checked list), for ones with a handed-back result.

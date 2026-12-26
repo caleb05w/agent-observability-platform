@@ -1,7 +1,7 @@
 /* The agent map (components/agents/Gut.tsx, rowItems.tsx; board #39–#50, #55).
    One straight line per orchestrator, down from its avatar. Each helper branches off it on its own row (--row-h, lib/size.ts): a dot on
    the line, a short stroke, then its avatar beside its title. Working = dashed stroke in the helper's role colour,
-   drifting; finished = solid soft green stroke with a --task-ok check on the line (#63). Every mark (dot, check, avatar) sits on a
+   drifting (.lane-w); finished = solid soft green stroke with a --task-ok check on the line (#63). Every mark (dot, check, avatar) sits on a
    2px ring of the row's own background (--cut), so a line never runs through a mark.
    Stepping back (hover, pinned card) mixes a solid lighter colour with the page colour; never opacity (#49). */
 .rows { position: relative; }
@@ -14,17 +14,23 @@
 .row.map .lead .logo.light { box-shadow: inset 0 0 0 1px var(--line-strong), 0 0 0 2px var(--cut); }
 .logo .role { box-shadow: 0 0 0 1.5px var(--cut, var(--bg)); }
 .gut { position: absolute; left: 0; top: 0; z-index: 1; overflow: visible; pointer-events: none; }
-.gut path { fill: none; stroke-width: 1.5; transition: stroke 0.15s var(--ease-fast), stroke-width 0.15s var(--ease-fast); }
+.gut path { fill: none; stroke-width: 1.5; transition: stroke var(--dur-2) var(--ease-out), stroke-width var(--dur-2) var(--ease-out); }
 .gut .trunk { stroke: var(--line-strong); }
 .gut .lane { stroke: var(--c); }
-.gut .lane.working { stroke-dasharray: 4 3; animation: lane-flow 1.4s linear infinite; }
+/* Working (#40): a 4px dash, 3px gap strip of HTML over the SVG's place for it (Gut.tsx WorkingLane). The dashes are a
+   background on a child one dash longer than the strip; the drift slides that child one dash along. Only transform
+   moves, so the compositor runs it and nothing repaints. It rests while off screen (.off) and in a hidden tab. */
+.gut > svg { position: relative; overflow: visible; }
+.lane-w { position: absolute; height: 1.5px; overflow: hidden; color: var(--c); transform-origin: left center; transition: color var(--dur-2) var(--ease-out), scale var(--dur-2) var(--ease-out); }
+.lane-w > i { position: absolute; inset: 0 0 0 -7px; background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 7px); animation: lane-drift var(--dur-loop) linear infinite; }
+.lane-w.off > i { animation-play-state: paused; }
+@keyframes lane-drift { to { transform: translateX(7px); } }
 /* Finished: solid soft green (#63), clearly apart from the dashed working stroke. */
 .gut .lane.fin { stroke: color-mix(in srgb, var(--task-ok) 45%, var(--bg)); }
 .gut .cut { fill: var(--cut); }
-.gut .node { fill: var(--cut); stroke: var(--c); stroke-width: 1.5; transition: stroke 0.15s var(--ease-fast); }
-.gut .merge circle { fill: var(--task-ok); transition: fill 0.15s var(--ease-fast); }
+.gut .node { fill: var(--cut); stroke: var(--c); stroke-width: 1.5; transition: stroke var(--dur-2) var(--ease-out); }
+.gut .merge circle { fill: var(--task-ok); transition: fill var(--dur-2) var(--ease-out); }
 .gut .merge svg { color: var(--cut); }
-@keyframes lane-flow { to { stroke-dashoffset: -7; } }
 
 /* Text: dark only for the orchestrator's name and a helper's action word; titles, numbers and costs are grey (#7, #48). */
 .row.map.orch .mid .name { font-weight: 500; color: var(--fg); }
@@ -44,6 +50,10 @@
 .rows:has(> .fold > .row.hov, > .fold > .sbox > .fold > .row.hov) > .fold > .sbox > .fold > .row:not(.blk-on) .gut .trunk { stroke: color-mix(in srgb, var(--line-strong) 45%, var(--bg)); }
 .rows:has(> .fold > .row.hov, > .fold > .sbox > .fold > .row.hov) > .fold > .row:not(.hov) .gut .lane,
 .rows:has(> .fold > .row.hov, > .fold > .sbox > .fold > .row.hov) > .fold > .sbox > .fold > .row:not(.hov) .gut .lane { stroke: color-mix(in srgb, var(--c) 30%, var(--bg)); }
+.rows:has(> .fold > .row.hov, > .fold > .sbox > .fold > .row.hov) > .fold > .row:not(.hov) .lane-w,
+.rows:has(> .fold > .row.hov, > .fold > .sbox > .fold > .row.hov) > .fold > .sbox > .fold > .row:not(.hov) .lane-w { color: color-mix(in srgb, var(--c) 30%, var(--bg)); }
+.rows:has(> .fold > .row.hov, > .fold > .sbox > .fold > .row.hov) > .fold > .row.hov .lane-w,
+.rows:has(> .fold > .row.hov, > .fold > .sbox > .fold > .row.hov) > .fold > .sbox > .fold > .row.hov .lane-w { scale: 1 1.5; }
 .rows:has(> .fold > .row.hov, > .fold > .sbox > .fold > .row.hov) > .fold > .row:not(.hov) .gut .lane.fin,
 .rows:has(> .fold > .row.hov, > .fold > .sbox > .fold > .row.hov) > .fold > .sbox > .fold > .row:not(.hov) .gut .lane.fin { stroke: color-mix(in srgb, var(--task-ok) 20%, var(--bg)); }
 .rows:has(> .fold > .row.hov, > .fold > .sbox > .fold > .row.hov) > .fold > .row:not(.hov) .gut .node,
@@ -79,8 +89,8 @@
 .gut .draw { transform-box: fill-box; transform-origin: left center; }
 .gut .merge { transform-box: fill-box; transform-origin: center; }
 @media (prefers-reduced-motion: reduce) {
-  .gut .lane.working { animation: none; }
-  .gut path, .gut .node, .gut .merge circle { transition: none; }
+  .lane-w > i { animation: none; }
+  .gut path, .gut .node, .gut .merge circle, .lane-w { transition: none; }
 }
 
 /* Each orchestrator's block stands a little apart from the one above. */
@@ -95,7 +105,7 @@
 .row.map.sub > .balls { left: calc(var(--map-trunk) - 4px); top: calc(var(--row-mid) - 4px); }
 .row:is(.map, .triage) > .balls[data-more]::after { content: none; }
 .row:is(.map, .triage) > .balls > .ball { position: absolute; inset: 0; width: 8px; height: 8px; margin: 0; pointer-events: auto;
-  background: var(--mark, var(--working)); box-shadow: 0 0 0 1.5px var(--cut); animation: mark-pulse 1.6s var(--ease-fast) infinite; }
+  background: var(--mark, var(--working)); box-shadow: 0 0 0 1.5px var(--cut); animation: mark-pulse var(--dur-loop) var(--ease-in-out) infinite; }
 .row:is(.map, .triage) > .balls > .ball:not(:last-child) { display: none; }
 .row:is(.map, .triage) > .balls > .ball::before { inset: -6px; }
 .row:is(.map, .triage) > .balls > .ball::after { box-shadow: 0 0 0 3px color-mix(in srgb, var(--mark, var(--working)) 26%, transparent), 0 0 10px color-mix(in srgb, var(--mark, var(--working)) 65%, transparent); }

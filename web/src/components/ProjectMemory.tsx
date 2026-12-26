@@ -1,6 +1,6 @@
 // Project memory: every agent you reacted to, ranked (praise moves it up, frustration down), and the rules learned.
-import { useEffect } from 'react'
-import { useDeck } from '../data/store'
+import { memo, useEffect } from 'react'
+import { deck as d_, useDeckOn } from '../data/store'
 import { Icon } from '../icons/Icon'
 import { Logo, ShowMore, Title } from './common'
 import { ago, plural } from '../lib/format'
@@ -24,8 +24,8 @@ function NameCell({ a }: { a: MemAgent }) {
   return t !== a.label ? <Title t={t} /> : <>{a.label}</>
 }
 
-export function ProjectMemory({ m, show }: { m: Model; show: boolean }) {
-  const deck = useDeck()
+export const ProjectMemory = memo(function ProjectMemory({ m, show }: { m: Model; show: boolean }) {
+  const deck = useDeckOn(() => [d_.memory, d_.grades, d_.titles])
   const snap = m.snap
   const mem = deck.memory?.id === snap.sessionId ? deck.memory : null
   const hist = deck.agentRows
@@ -127,4 +127,4 @@ export function ProjectMemory({ m, show }: { m: Model; show: boolean }) {
       </div>}</Appear>
     </section>
   </Appear>
-}
+})

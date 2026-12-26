@@ -47,3 +47,5 @@ Each line is a yes/no check at ~550px, light theme, unless it says otherwise.
 - [ ] "Earlier agents" row has a top hairline and its label sits right after the chevron, like "+N more". (#80)
 - [ ] A working orchestrator row shows its current request after the name, grey, one line, truncated. (#81)
 - [ ] Usage graph is a running total (tokens + cost), its top-right totals equal the header, hover shows time/tokens/cost. (#82)
+- [ ] Light page background is white; panels still round (6px) with light borders. (#83)
+- [ ] No animation uses a hand-typed duration/easing; working rails pause off-screen; reduced motion stops loops. (#84)

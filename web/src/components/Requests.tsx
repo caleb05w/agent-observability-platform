@@ -1,7 +1,8 @@
 // Tasks: each of your recent requests and where it went, as a small tree in the Agents row style:
 // the request (one line) and its state, the agents it went to, and the subagents they started for it.
 // Clicking an agent scrolls to its row (or Earlier agents); the row itself stays as it was.
-import { useDeck } from '../data/store'
+import { memo } from 'react'
+import { deck as d_, useDeckOn } from '../data/store'
 import { Logo, ModelName, ShowMore, Title } from './common'
 import { Appear, Fold, Rows } from './motion'
 import { Section } from './Section'
@@ -60,7 +61,7 @@ function treeOf(a: Ask, next: Ask | undefined, runs: Run[], childRuns: (r: Run) 
 }
 
 function AgentLine({ n }: { n: Node }) {
-  const deck = useDeck()
+  const deck = d_
   const r = n.run
   const model = r?.model ?? n.route?.model
   const raw = n.route && /^thread:|%3A/.test(n.route.label) ? 'Earlier helper' : n.route?.label ?? ''
@@ -73,8 +74,8 @@ function AgentLine({ n }: { n: Node }) {
   return n.open ? <button className="req-a" onClick={() => deck.reveal(n.open!)}>{body}</button> : <span className="req-a">{body}</span>
 }
 
-export function Requests({ m, show }: { m: Model; show: boolean }) {
-  const deck = useDeck()
+export const Requests = memo(function Requests({ m, show }: { m: Model; show: boolean }) {
+  const deck = useDeckOn(() => [d_.agentHist, d_.titles, d_.childV])
   const snap = m.snap
   const asks = snap.sessionId === 'all' ? [] : [snap.lastAsk, ...(snap.recentAsks ?? [])].filter(isAsk)
     .filter((a, i, l) => l.findIndex(x => x.at === a.at) === i).sort((a, b) => b.at - a.at)
@@ -96,4 +97,4 @@ export function Requests({ m, show }: { m: Model; show: boolean }) {
     <Appear>{more && asks.length > TOP && <div className="req-list"><Rows>{asks.slice(TOP).map((a, i) => block(a, i + TOP))}</Rows></div>}</Appear>
     {asks.length > TOP && <ShowMore open={more} hiddenCount={asks.length - TOP} onToggle={() => deck.toggleAsks()} />}
   </Section>}</Appear>
-}
+})

@@ -1,50 +1,51 @@
 // Session names: T3 Code's name for the chat, else the transcript's title, else the first message.
-import { statSync } from 'node:fs'
 import { withT3Db } from './t3-db.mjs'
 import { SECOND } from './time.mjs'
-import { cleanText, contentText, linesOf, mainTranscript } from './transcripts.mjs'
+import { indexGet, indexSet } from './transcript-index.mjs'
+import { cleanText, contentText, incrementalReader, mainTranscript } from './transcripts.mjs'
 
 const FIRST_MESSAGE_CHARS = 120
 
 // The last title Claude Code saved (one you or T3 set, else the one it made up), else your first message.
-// Only the bytes added since the last read are read, and only complete lines are parsed.
+// Only the bytes added since the last read are read, and only complete lines are parsed; what was read is kept on
+// disk (transcript-index), so after a restart only the bytes added since are read.
 // Also collects the tasks handed to T3 helpers.
-const titleCache = new Map()
-function readTitle(path) {
-  const size = statSync(path).size
-  const hit = titleCache.get(path)
-  if (hit && hit.size === size) return hit
-  const from = hit && size >= hit.offset ? hit.offset : 0 // a file that shrank was rewritten: start over
-  const fresh = from === 0
-  let title = fresh ? null : hit.title, custom = fresh ? false : hit.custom, first = fresh ? null : hit.first
-  const delegated = fresh ? new Set() : hit.delegated
-  const state = {}
-  for (const line of linesOf(path, from, state)) {
-    if (line.includes('delegate_task"') && line.includes('"tool_use"')) {
-      try {
-        for (const c of JSON.parse(line).message?.content ?? []) {
-          if (c.type === 'tool_use' && /delegate_task$/.test(c.name) && c.input?.title) delegated.add(String(c.input.title))
-        }
-      } catch {}
-      continue
-    }
-    if (!first && line.includes('"type":"user"') && !line.includes('"isSidechain":true')) {
-      try {
-        const t = cleanText(contentText(JSON.parse(line).message?.content, ' '))
-        if (t && !t.startsWith('<') && !/^(Delegated task|\[SYSTEM)/.test(t)) first = t.replace(/\s+/g, ' ').slice(0, FIRST_MESSAGE_CHARS)
-      } catch {}
-      continue
-    }
-    if (!line.includes('-title"')) continue
+const freshTitle = () => ({ title: null, custom: false, first: null, delegated: new Set() })
+function foldTitle(t, line) {
+  if (line.includes('delegate_task"') && line.includes('"tool_use"')) {
     try {
-      const d = JSON.parse(line)
-      if (d.type === 'custom-title' && d.customTitle) { title = d.customTitle; custom = true }
-      else if (d.type === 'ai-title' && !custom && d.aiTitle) title = d.aiTitle
+      for (const c of JSON.parse(line).message?.content ?? []) {
+        if (c.type === 'tool_use' && /delegate_task$/.test(c.name) && c.input?.title) t.delegated.add(String(c.input.title))
+      }
     } catch {}
+    return
   }
-  const entry = { size, offset: state.end ?? from, title, custom, delegated, first }
-  titleCache.set(path, entry)
-  return entry
+  if (!t.first && line.includes('"type":"user"') && !line.includes('"isSidechain":true')) {
+    try {
+      const text = cleanText(contentText(JSON.parse(line).message?.content, ' '))
+      if (text && !text.startsWith('<') && !/^(Delegated task|\[SYSTEM)/.test(text)) t.first = text.replace(/\s+/g, ' ').slice(0, FIRST_MESSAGE_CHARS)
+    } catch {}
+    return
+  }
+  if (!line.includes('-title"')) return
+  try {
+    const d = JSON.parse(line)
+    if (d.type === 'custom-title' && d.customTitle) { t.title = d.customTitle; t.custom = true }
+    else if (d.type === 'ai-title' && !t.custom && d.aiTitle) t.title = d.aiTitle
+  } catch {}
+}
+export const titleReader = incrementalReader(freshTitle, foldTitle, {
+  restore: path => {
+    const saved = indexGet('title', path)
+    return saved ? { offset: saved.offset, size: saved.size, data: { ...saved.data, delegated: new Set(saved.data.delegated) } } : null
+  },
+  saved: (path, e) => indexSet('title', path, { offset: e.offset, size: e.size, data: { ...e.data, delegated: [...e.data.delegated] } }),
+})
+const readTitle = path => titleReader.read(path)
+// Reads a session's title in chunks (a first read of a big transcript), so displayTitle then reads little.
+export async function readTitleAsync(sessionId) {
+  const path = mainTranscript(sessionId)
+  if (path) await titleReader.readAsync(path)
 }
 
 function transcriptTitle(sessionId) {

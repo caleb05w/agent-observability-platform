@@ -1,5 +1,5 @@
 // The pieces of one agent row: the row frame and what sits beside its title.
-import { useDeck } from '../../data/store'
+import { deck as d_, useDeckOn } from '../../data/store'
 import { Icon } from '../../icons/Icon'
 import { Title } from '../common'
 import { Ring } from '../Ring'
@@ -64,7 +64,7 @@ export function RowAction({ r }: { r: Run }) {
 // "Saving…" shows until the mod confirms, or gives up after this long.
 const SAVE_TIMEOUT_MS = 8000
 function SaveButton({ r }: { r: Run }) {
-  const deck = useDeck()
+  const deck = useDeckOn(() => [d_.grades])
   if (r.savedAs) deck.saving.delete(r.id)
   const t = deck.saving.get(r.id)
   if (t && Date.now() - t > SAVE_TIMEOUT_MS) deck.saving.delete(r.id)
